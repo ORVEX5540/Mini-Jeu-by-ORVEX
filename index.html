@@ -15,7 +15,7 @@ body{background:var(--bg);color:var(--tx);display:flex;height:100vh;overflow:hid
 .cr{border:2px solid var(--cc);background:var(--cb);color:var(--cc);font-weight:bold;padding:10px 28px;border-radius:25px}
 .view{display:flex;flex-direction:column;align-items:center;justify-content:space-between;flex:1;width:100%}
 .hid{display:none!important}
-.stage{position:relative;display:flex;align-items:center;justify-content:center;width:100%;max-width:560px;margin:auto 0}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:560px;margin:auto 0}
 .wb{position:relative;width:320px;height:320px}
 .pt{position:absolute;top:-12px;left:50%;transform:translateX(-50%);border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid #f1c40f;z-index:10}
 canvas{border-radius:50%;border:4px solid var(--bd);transition:transform 4s cubic-bezier(.15,.85,.2,1)}
@@ -25,6 +25,7 @@ canvas{border-radius:50%;border:4px solid var(--bd);transition:transform 4s cubi
 .arr-l{left:15px}
 .coin{width:140px;height:140px;border-radius:50%;background:#f1c40f;border:6px solid #b7950b;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#2c2614;transition:transform .6s}
 .flip{transform:rotateY(720deg)}
+.cmb{margin-top:16px;font-weight:900;color:#f39c12;font-size:15px;min-height:20px;letter-spacing:.5px}
 .msg{font-weight:bold;min-height:24px;margin-bottom:15px;text-align:center}
 .ctl{display:flex;align-items:center;gap:12px}
 input{background:var(--ib);border:1px solid var(--bd);color:var(--tx);font-weight:bold;width:70px;padding:10px;border-radius:6px;text-align:center}
@@ -58,6 +59,7 @@ input{background:var(--ib);border:1px solid var(--bd);color:var(--tx);font-weigh
         <div class="stage">
             <button class="arr arr-l" id="to1" title="Retour à la roue">⬅</button>
             <div class="coin" id="coin">PILE</div>
+            <div class="cmb" id="cmb"></div>
         </div>
         <div class="msg" id="m2">Mise : 15 crédits • Gain : 20 crédits</div>
         <div class="ctl">
@@ -92,7 +94,8 @@ spin.onclick=()=>{
         else{m1.textContent=`Dommage ! Tombé sur le ${win}`;m1.style.color="#e74c3c"}
     },4000);
 };
-const g1=document.getElementById('g1'),g2=document.getElementById('g2'),coin=document.getElementById('coin'),m2=document.getElementById('m2'),bp=document.getElementById('bp'),bf=document.getElementById('bf');
+const g1=document.getElementById('g1'),g2=document.getElementById('g2'),coin=document.getElementById('coin'),m2=document.getElementById('m2'),bp=document.getElementById('bp'),bf=document.getElementById('bf'),cmb=document.getElementById('cmb');
+let streak=0;
 document.getElementById('to2').onclick=()=>{if(!busy){g1.classList.add('hid');g2.classList.remove('hid')}};
 document.getElementById('to1').onclick=()=>{if(!busy){g2.classList.add('hid');g1.classList.remove('hid')}};
 function flip(ch){
@@ -101,8 +104,17 @@ function flip(ch){
     add(-15);busy=1;bp.disabled=bf.disabled=1;coin.classList.add('flip');m2.textContent="Lancer...";m2.style.color="";
     setTimeout(()=>{
         coin.classList.remove('flip');const r=Math.random()<.5?'PILE':'FACE';coin.textContent=r;busy=0;bp.disabled=bf.disabled=0;
-        if(r===ch){add(20);m2.textContent=`🎉 Gagné ! ${r} (+20 crédits)`;m2.style.color="#2ecc71"}
-        else{m2.textContent=`Perdu ! Tombé sur ${r}`;m2.style.color="#e74c3c"}
+        if(r===ch){
+            streak=Math.min(streak+1,5);
+            const gain=20+(streak-1)*5;
+            add(gain);
+            const lbl=streak>1?` • 🔥 Combot X${streak}${streak===5?' (MAX)':''}`:'';
+            cmb.textContent=streak>1?`🔥 Combot X${streak}${streak===5?' MAX':''}`:'';
+            m2.textContent=`🎉 Gagné ! ${r} (+${gain} crédits)${lbl}`;m2.style.color="#2ecc71";
+        }else{
+            streak=0;cmb.textContent='';
+            m2.textContent=`Perdu ! Tombé sur ${r}`;m2.style.color="#e74c3c";
+        }
     },600);
 }
 bp.onclick=()=>flip('PILE');bf.onclick=()=>flip('FACE');
