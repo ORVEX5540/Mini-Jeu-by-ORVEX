@@ -57,11 +57,11 @@ input{background:var(--ib);border:1px solid var(--bd);color:var(--tx);font-weigh
     <div class="vw hid" id="shop">
         <h2 style="margin-top:15px">🛒 Boutique ORVEX</h2>
         <div class="gd">
-            <div class="it"><h4>Badge VIP</h4><p>Titre exclusif</p><button class="bt" onclick="buy(200,'Badge VIP')">200 Crédits</button></div>
-            <div class="it"><h4>Couronne d'Or</h4><p>Symbole royal</p><button class="bt" onclick="buy(500,'Couronne d\'Or')">500 Crédits</button></div>
+            <div class="it"><h4>Badge VIP</h4><p>Titre exclusif</p><button class="bt buy-btn" data-cost="200" data-name="Badge VIP">200 Crédits</button></div>
+            <div class="it"><h4>Couronne d'Or</h4><p>Symbole royal</p><button class="bt buy-btn" data-cost="500" data-name="Couronne d'Or">500 Crédits</button></div>
         </div>
         <div class="ms" id="ms">Dépensez vos crédits ici !</div>
-        <button class="bt" onclick="go('g1')">⬅ Retour</button>
+        <button class="bt" id="back">⬅ Retour</button>
     </div>
 </main>
 <div class="fd" id="fd"><div class="ld"></div></div>
