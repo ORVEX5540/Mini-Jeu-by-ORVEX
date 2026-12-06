@@ -9,7 +9,12 @@ for(let i=0;i<32;i++){
     x.save();x.translate(160,160);x.rotate(a+arc/2);x.textAlign="right";x.fillStyle="#fff";x.font="bold 11px sans-serif";x.fillText(i+1,146,4);x.restore();
 }
 
-const go=v=>['g1','g2','shop'].forEach(k=>$(k).classList.toggle('hid',k!==v));
+const go=v=>{if(!bz)['menu','g1','g2','shop'].forEach(k=>$(k).classList.toggle('hid',k!==v))};
+
+$('open-g1').onclick=()=>go('g1');
+$('open-g2').onclick=()=>go('g2');
+$('home-logo').onclick=()=>go('menu');
+$('back').onclick=()=>go('menu');
 
 $('sp').onclick=()=>{
     if(bz)return;const n=parseInt($('bet').value);
@@ -23,9 +28,6 @@ $('sp').onclick=()=>{
         else{$('m1').textContent=`Dommage ! Tombé sur ${w}`;$('m1').style.color="#e74c3c"}
     },4000);
 };
-
-$('to2').onclick=()=>{if(!bz)go('g2')};
-$('to1').onclick=()=>{if(!bz)go('g1')};
 
 function fl(ch){
     if(bz)return;if(cr<15){$('m2').textContent="❌ 15 crédits requis !";$('m2').style.color="#e74c3c";return}
@@ -41,8 +43,7 @@ function fl(ch){
 }
 $('bp').onclick=()=>fl('PILE');$('bf').onclick=()=>fl('FACE');
 
-$('bs').onclick=()=>{if(bz||!$('shop').classList.contains('hid'))return;bz=1;$('fd').classList.add('on');setTimeout(()=>{go('shop');$('fd').classList.remove('on');bz=0},3450)};
-$('back').onclick=()=>go('g1');
+$('bs').onclick=()=>{if(bz||!$('shop').classList.contains('hid'))return;bz=1;$('fd').classList.add('on');setTimeout(()=>{bz=0;go('shop');$('fd').classList.remove('on')},3450)};
 
 document.querySelectorAll('.buy-btn').forEach(btn=>{
     btn.onclick=()=>{
