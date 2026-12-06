@@ -27,9 +27,8 @@ body { background: #121212; color: #fff; display: flex; flex-direction: column; 
 .modal { background: #202327; border: 1px solid #3c4043; border-radius: 16px; padding: 25px; width: 90%; max-width: 380px; text-align: center; }
 .modal h2 { margin-bottom: 12px; color: #f1c40f; }
 .modal p { color: #ccc; margin-bottom: 20px; }
-.modal-btn { padding: 10px 20px; background: #2ecc71; color: #121212; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; margin-bottom: 12px; width: 100%; font-size: 1rem; }
 .modal-close { padding: 10px 20px; background: #3c4043; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; }
-#yt-wrap { position: fixed; bottom: 82px; left: 78px; width: 200px; height: 113px; border-radius: 8px; overflow: hidden; border: 1px solid #333; z-index: 15; }
+#yt-box { position: fixed; bottom: 82px; left: 78px; width: 220px; height: 124px; border-radius: 10px; overflow: hidden; border: 2px solid #333; z-index: 15; box-shadow: 0 4px 15px rgba(0,0,0,0.6); }
 </style>
 </head>
 <body>
@@ -38,13 +37,12 @@ body { background: #121212; color: #fff; display: flex; flex-direction: column; 
 <button class="nav-btn" id="settingsBtn" title="Paramètres"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 </aside>
 <div class="modal-overlay" id="shopModal"><div class="modal"><h2>🏪 Boutique</h2><p>Dépensez vos crédits gagnés ici ! (Bientôt disponible)</p><button class="modal-close" onclick="closeModals()">Fermer</button></div></div>
-<div class="modal-overlay" id="settingsModal"><div class="modal"><h2>⚙️ Paramètres</h2><button class="modal-btn" id="musicBtn">🎷 Musique Jazz : ON</button><button class="modal-close" onclick="closeModals()">Fermer</button></div></div>
+<div class="modal-overlay" id="settingsModal"><div class="modal"><h2>⚙️ Paramètres</h2><p>Utilisez le lecteur vidéo en bas à gauche pour lancer ou mettre en pause la musique jazz.</p><button class="modal-close" onclick="closeModals()">Fermer</button></div></div>
 <div class="header">Crédits : <span id="credits">0</span></div>
 <div class="wheel-container"><div class="pointer"></div><div id="wheel"></div></div>
 <div id="message">Choisissez un numéro entre 1 et 32 en bas !</div>
 <div class="bottom-bar"><label for="betNumber">Votre numéro (1-32) :</label><input type="number" id="betNumber" min="1" max="32" placeholder="1-32"><button id="spinBtn">Lancer la roue</button></div>
-<div id="yt-wrap"><div id="yt-player"></div></div>
-<script src="https://youtube.com"></script>
+<div id="yt-box"><iframe width="220" height="124" src="https://youtube.com" title="Casino Jazz" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
 <script>
 const wheel = document.getElementById('wheel'), spinBtn = document.getElementById('spinBtn'), betInput = document.getElementById('betNumber'), messageEl = document.getElementById('message'), creditsEl = document.getElementById('credits');
 const shopModal = document.getElementById('shopModal'), settingsModal = document.getElementById('settingsModal');
@@ -52,27 +50,6 @@ document.getElementById('shopBtn').onclick = () => shopModal.classList.add('acti
 document.getElementById('settingsBtn').onclick = () => settingsModal.classList.add('active');
 function closeModals() { shopModal.classList.remove('active'); settingsModal.classList.remove('active'); }
 window.onclick = (e) => { if (e.target === shopModal || e.target === settingsModal) closeModals(); };
-
-let ytPlayer, musicOn = true, started = false;
-function onYouTubeIframeAPIReady() {
-ytPlayer = new YT.Player('yt-player', {
-width: '200', height: '113',
-videoId: 'PaFHwTjy1yE',
-playerVars: { autoplay: 1, loop: 1, playlist: 'PaFHwTjy1yE', playsinline: 1 },
-events: { onReady: (e) => { e.target.setVolume(50); e.target.playVideo(); } }
-});
-}
-document.addEventListener('click', () => {
-if (!started && ytPlayer && ytPlayer.playVideo) { ytPlayer.unMute(); ytPlayer.playVideo(); started = true; }
-}, { once: true });
-const musicBtn = document.getElementById('musicBtn');
-musicBtn.onclick = () => {
-if (!ytPlayer) return;
-musicOn = !musicOn;
-if (musicOn) { ytPlayer.unMute(); ytPlayer.playVideo(); musicBtn.textContent = '🎷 Musique Jazz : ON'; musicBtn.style.background = '#2ecc71'; }
-else { ytPlayer.pauseVideo(); musicBtn.textContent = '🔇 Musique Jazz : OFF'; musicBtn.style.background = '#e74c3c'; }
-};
-
 for (let i = 1; i <= 32; i++) {
 const d = document.createElement('div'); d.className = 'num'; d.textContent = i;
 d.style.transform = `rotate(${(i - 0.5) * 11.25}deg)`; wheel.appendChild(d);
