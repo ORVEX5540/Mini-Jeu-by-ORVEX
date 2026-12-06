@@ -26,8 +26,7 @@ canvas { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 25px rgb
 .modal { background: #202327; border: 1px solid #3c4043; border-radius: 16px; padding: 25px; width: 90%; max-width: 380px; text-align: center; }
 .modal h2 { margin-bottom: 12px; color: #f1c40f; }
 .modal p { color: #ccc; margin-bottom: 20px; }
-.modal-btn { padding: 10px 20px; background: #2ecc71; color: #121212; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; margin-bottom: 15px; width: 100%; font-size: 1rem; }
-.modal-close { padding: 10px 20px; background: #3c4043; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; }
+.modal-close { padding: 10px 20px; background: #3c4043; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
 </style>
 </head>
 <body>
@@ -36,7 +35,7 @@ canvas { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 25px rgb
 <button class="nav-btn" id="settingsBtn" title="Paramètres"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 </aside>
 <div class="modal-overlay" id="shopModal"><div class="modal"><h2>🏪 Boutique</h2><p>Dépensez vos crédits gagnés ici ! (Bientôt disponible)</p><button class="modal-close" onclick="closeModals()">Fermer</button></div></div>
-<div class="modal-overlay" id="settingsModal"><div class="modal"><h2>⚙️ Paramètres</h2><button class="modal-btn" id="musicToggle">🎷 Musique Jazz : ON</button><button class="modal-close" onclick="closeModals()">Fermer</button></div></div>
+<div class="modal-overlay" id="settingsModal"><div class="modal"><h2>⚙️ Paramètres</h2><p>Options du jeu de roulette.</p><button class="modal-close" onclick="closeModals()">Fermer</button></div></div>
 <div class="header">Crédits : <span id="credits">0</span></div>
 <div class="wheel-container"><div class="pointer"></div><canvas id="wheel" width="500" height="500"></canvas></div>
 <div id="message">Choisissez un numéro entre 1 et 32 en bas !</div>
@@ -50,67 +49,6 @@ document.getElementById('shopBtn').onclick = () => shopModal.classList.add('acti
 document.getElementById('settingsBtn').onclick = () => settingsModal.classList.add('active');
 function closeModals() { shopModal.classList.remove('active'); settingsModal.classList.remove('active'); }
 window.onclick = (e) => { if (e.target === shopModal || e.target === settingsModal) closeModals(); };
-
-// Générateur de Jazz Swing (Contrebasse Walking Bass + Piano + Cymbale Ride)
-let audioCtx = null, musicOn = true, beat = 0, musicStarted = false;
-const walkBass = [73.42,87.31,98.00,110.00, 98.00,123.47,146.83,130.81, 65.41,82.41,98.00,116.54, 110.00,98.00,87.31,82.41];
-const jazzChords = [
-    [293.66,349.23,440.00,523.25,659.25], // Dm9
-    [392.00,493.88,622.25,698.46,880.00], // G13
-    [261.63,329.63,392.00,493.88,587.33], // Cmaj9
-    [220.00,277.18,329.63,392.00,523.25]  // A7#9
-];
-function playJazzTone(freq, dur, type, vol, delay = 0) {
-    if (!audioCtx || !musicOn) return;
-    const t = audioCtx.currentTime + delay;
-    const osc = audioCtx.createOscillator(), filter = audioCtx.createBiquadFilter(), gain = audioCtx.createGain();
-    osc.type = type; osc.frequency.setValueAtTime(freq, t);
-    filter.type = 'lowpass'; filter.frequency.setValueAtTime(type === 'triangle' ? 450 : 1200, t);
-    gain.gain.setValueAtTime(0.001, t);
-    gain.gain.linearRampToValueAtTime(vol, t + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
-    osc.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
-    osc.start(t); osc.stop(t + dur);
-}
-function playRide(delay = 0, vol = 0.015) {
-    if (!audioCtx || !musicOn) return;
-    const t = audioCtx.currentTime + delay;
-    const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.08, audioCtx.sampleRate);
-    const data = buf.getChannelData(0);
-    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-    const noise = audioCtx.createBufferSource(), filter = audioCtx.createBiquadFilter(), gain = audioCtx.createGain();
-    noise.buffer = buf; filter.type = 'highpass'; filter.frequency.setValueAtTime(7500, t);
-    gain.gain.setValueAtTime(vol, t); gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
-    noise.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
-    noise.start(t);
-}
-function startJazzMusic() {
-    if (musicStarted) return; musicStarted = true;
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const tempo = 480; // Rythme swing détendu
-    setInterval(() => {
-        if (!musicOn) return;
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        // Contrebasse walking bass sur chaque temps
-        playJazzTone(walkBass[beat % walkBass.length], 0.44, 'triangle', 0.14);
-        // Cymbale ride swing (temps + contretemps ternaire)
-        playRide(0, 0.018);
-        if (beat % 2 === 1) playRide(0.31, 0.011);
-        // Accords piano jazz syncopés (comping)
-        const chord = jazzChords[Math.floor(beat / 4) % jazzChords.length];
-        if (beat % 4 === 0) chord.forEach(f => playJazzTone(f, 0.6, 'sine', 0.022, 0));
-        if (beat % 4 === 2) chord.forEach(f => playJazzTone(f, 0.35, 'sine', 0.018, 0.31));
-        beat++;
-    }, tempo);
-}
-document.addEventListener('click', startJazzMusic, { once: true });
-const musicToggle = document.getElementById('musicToggle');
-musicToggle.onclick = () => {
-    startJazzMusic(); musicOn = !musicOn;
-    musicToggle.textContent = musicOn ? '🎷 Musique Jazz : ON' : '🔇 Musique Jazz : OFF';
-    musicToggle.style.background = musicOn ? '#2ecc71' : '#e74c3c';
-};
-
 const totalSegments = 32, arcSize = (2 * Math.PI) / totalSegments;
 let currentRotation = 0, credits = 0, isSpinning = false;
 for (let i = 0; i < totalSegments; i++) {
@@ -131,10 +69,13 @@ messageEl.style.color = '#fff'; messageEl.textContent = 'La roue tourne...';
 const win = Math.floor(Math.random() * totalSegments) + 1;
 const deg = 360 / totalSegments, target = 270 - ((win - 1) * deg + deg / 2);
 currentRotation += 1800 + ((target - (currentRotation % 360) + 360) % 360);
-canvas.style.transform = rotate(${currentRotation}deg);
+canvas.style.transform = `rotate(${currentRotation}deg)`;
 setTimeout(() => {
 isSpinning = false; spinBtn.disabled = false; betInput.disabled = false;
-if (chosen === win) { credits += 100; creditsEl.textContent = credits; messageEl.style.color = '#2ecc71'; messageEl.textContent = 🎉 Bravo ! C'est le ${win} ! +100 crédits !; }
-else { messageEl.style.color = '#e74c3c'; messageEl.textContent = Perdu ! C'est tombé sur le ${win}.; }
+if (chosen === win) { credits += 100; creditsEl.textContent = credits; messageEl.style.color = '#2ecc71'; messageEl.textContent = `🎉 Bravo ! C'est le ${win} ! +100 crédits !`; }
+else { messageEl.style.color = '#e74c3c'; messageEl.textContent = `Perdu ! C'est tombé sur le ${win}.`; }
 }, 4000);
 };
+</script>
+</body>
+</html>
