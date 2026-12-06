@@ -28,9 +28,14 @@ body { background: #121212; color: #fff; display: flex; flex-direction: column; 
 .modal h2 { margin-bottom: 12px; color: #f1c40f; }
 .modal p { color: #ccc; margin-bottom: 20px; }
 .modal-close { padding: 10px 20px; background: #3c4043; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; }
+#loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 50; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+#loader.active { opacity: 1; pointer-events: auto; }
+.spinner { width: 64px; height: 64px; border: 6px solid #222; border-top-color: #f1c40f; border-radius: 50%; animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 </style>
 </head>
 <body>
+<div id="loader"><div class="spinner"></div></div>
 <aside class="sidebar">
 <button class="nav-btn" id="shopBtn" title="Boutique"><svg viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M10 21v-5a2 2 0 0 1 4 0v5"/></svg></button>
 <button class="nav-btn" id="settingsBtn" title="Paramètres"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -43,8 +48,18 @@ body { background: #121212; color: #fff; display: flex; flex-direction: column; 
 <div class="bottom-bar"><label for="betNumber">Votre numéro (1-32) :</label><input type="number" id="betNumber" min="1" max="32" placeholder="1-32"><button id="spinBtn">Lancer la roue</button></div>
 <script>
 const wheel = document.getElementById('wheel'), spinBtn = document.getElementById('spinBtn'), betInput = document.getElementById('betNumber'), messageEl = document.getElementById('message'), creditsEl = document.getElementById('credits');
-const shopModal = document.getElementById('shopModal'), settingsModal = document.getElementById('settingsModal');
-document.getElementById('shopBtn').onclick = () => shopModal.classList.add('active');
+const shopModal = document.getElementById('shopModal'), settingsModal = document.getElementById('settingsModal'), loader = document.getElementById('loader');
+let loadingShop = false;
+document.getElementById('shopBtn').onclick = () => {
+if (loadingShop) return;
+loadingShop = true;
+loader.classList.add('active');
+setTimeout(() => {
+loader.classList.remove('active');
+shopModal.classList.add('active');
+loadingShop = false;
+}, 5000);
+};
 document.getElementById('settingsBtn').onclick = () => settingsModal.classList.add('active');
 function closeModals() { shopModal.classList.remove('active'); settingsModal.classList.remove('active'); }
 window.onclick = (e) => { if (e.target === shopModal || e.target === settingsModal) closeModals(); };
