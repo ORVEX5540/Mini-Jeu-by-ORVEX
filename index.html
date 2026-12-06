@@ -16,14 +16,19 @@
             min-height: 100vh;
             margin: 0;
         }
-        .header {
-            text-align: center;
-            margin-bottom: 20px;
-        }
         .credits {
-            font-size: 24px;
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            font-size: 16px;
             color: #ffd700;
             font-weight: bold;
+            border: 2px solid #ffd700;
+            background-color: rgba(255, 215, 0, 0.1);
+            padding: 8px 14px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+            z-index: 100;
         }
         .wheel-container {
             position: relative;
@@ -79,15 +84,13 @@
             font-size: 18px;
             min-height: 27px;
             font-weight: bold;
+            text-align: center;
         }
     </style>
 </head>
 <body>
 
-    <div class="header">
-        <h1>🎡 La Roue 1 à 32</h1>
-        <div class="credits">Crédits : <span id="credit-count">50</span> 💰</div>
-    </div>
+    <div class="credits">Crédits : <span id="credit-count">50</span> 💰</div>
 
     <div class="wheel-container">
         <div class="pointer"></div>
@@ -112,23 +115,21 @@
 
         const totalSegments = 32;
         const arc = (2 * Math.PI) / totalSegments;
-        let credits = 50; // Crédits de départ
+        let credits = 50;
         let currentRotation = 0;
         let isSpinning = false;
 
-        // Dessiner la roue
         function drawWheel() {
             for (let i = 0; i < totalSegments; i++) {
                 const angle = i * arc;
                 ctx.beginPath();
                 ctx.fillStyle = i % 2 === 0 ? '#0f3460' : '#16213e';
-                if (i === 0) ctx.fillStyle = '#e94560'; // Case 1 en rouge pour le repère
+                if (i === 0) ctx.fillStyle = '#e94560';
                 ctx.moveTo(160, 160);
                 ctx.arc(160, 160, 160, angle, angle + arc);
                 ctx.fill();
                 ctx.stroke();
 
-                // Écrire les numéros
                 ctx.save();
                 ctx.translate(160, 160);
                 ctx.rotate(angle + arc / 2);
@@ -158,7 +159,6 @@
                 return;
             }
 
-            // Déduire le coût du tour
             credits -= 10;
             creditDisplay.textContent = credits;
             isSpinning = true;
@@ -166,15 +166,12 @@
             messageDisplay.textContent = "La roue tourne...";
             messageDisplay.style.color = "white";
 
-            // Calculer le résultat aléatoire
             const winningNumber = Math.floor(Math.random() * 32) + 1;
             const segmentAngle = 360 / totalSegments;
             
-            // Calcul de l'angle pour aligner le numéro gagnant avec la flèche en haut (270 degrés sur le canvas)
             const targetAngle = 270 - ((winningNumber - 1) * segmentAngle) - (segmentAngle / 2);
-            const extraSpins = 360 * 5; // 5 tours complets minimum
+            const extraSpins = 360 * 5;
             
-            // Ajuster la rotation pour qu'elle avance toujours
             const currentMod = currentRotation % 360;
             let rotationDelta = targetAngle - currentMod;
             if (rotationDelta < 0) rotationDelta += 360;
@@ -182,7 +179,6 @@
             currentRotation += extraSpins + rotationDelta;
             canvas.style.transform = `rotate(${currentRotation}deg)`;
 
-            // Vérifier le résultat après les 4 secondes d'animation
             setTimeout(() => {
                 isSpinning = false;
                 spinBtn.disabled = false;
