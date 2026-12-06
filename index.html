@@ -1,68 +1,114 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Roulette 1-32</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
-body{background:#121212;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:0 0 100px 68px;overflow:hidden;transition:.3s}
-body.brick{background:#4a1c17 linear-gradient(335deg,#6e261e 23px,transparent 23px),linear-gradient(155deg,#5c1f18 23px,transparent 23px),linear-gradient(335deg,#6e261e 23px,transparent 23px),linear-gradient(155deg,#5c1f18 23px,transparent 23px);background-size:58px 58px;background-position:0 2px,4px 35px,29px 31px,34px 6px}
-.side{position:fixed;inset:0 auto 0 0;width:68px;background:#202327;border-right:1px solid #2e3238;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20px 0;z-index:20}
-.sb-bot{display:flex;flex-direction:column;gap:16px}
-.btn{background:none;border:none;color:#e3e3e3;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}.btn:hover{background:#2f3339}
-.btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.top{position:fixed;top:20px;left:calc(50% + 34px);transform:translateX(-50%);background:#1e1e1e;padding:12px 25px;border-radius:30px;border:2px solid #f1c40f;font-size:1.3rem;font-weight:700;z-index:10}.top span{color:#f1c40f}
-.box{position:relative;width:340px;height:340px;margin:20px auto}
-.ptr{position:absolute;top:-15px;left:50%;transform:translateX(-50%);border:15px solid transparent;border-top:30px solid #f1c40f;z-index:5}
-#whl{width:100%;height:100%;border-radius:50%;border:8px solid #2c3e50;position:relative;transition:transform 4s cubic-bezier(.17,.67,.12,.99);background:repeating-conic-gradient(#e74c3c 0 11.25deg,#2c3e50 11.25deg 22.5deg);box-shadow:0 0 25px #000}
-.num{position:absolute;inset:0;text-align:center;font-weight:700;font-size:13px;padding-top:10px}
-#msg{margin-top:20px;font-size:1.2rem;min-height:30px;text-align:center;font-weight:700;text-shadow:0 2px 4px #000}
-.bot{position:fixed;inset:auto 0 0 68px;background:#1e1e1e;border-top:2px solid #333;padding:15px;display:flex;justify-content:center;align-items:center;gap:15px;z-index:10}
-.bot input{width:90px;padding:10px;font-size:1.1rem;text-align:center;border-radius:8px;border:2px solid #444;background:#2c2c2c;color:#fff}
-.bot button{padding:10px 25px;font-size:1.1rem;font-weight:700;background:#2ecc71;color:#121212;border:none;border-radius:8px;cursor:pointer}.bot button:disabled{background:#555;color:#888}
-.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:30;place-items:center}.ov.on{display:grid}
-.mod{background:#202327;border:1px solid #3c4043;border-radius:16px;padding:25px;width:90%;max-width:380px;text-align:center}
-.mod h2{margin-bottom:12px;color:#f1c40f}.mod p{color:#ccc;margin-bottom:15px}
-.mod input{width:100%;padding:10px;margin-bottom:10px;border-radius:8px;border:1px solid #555;background:#121212;color:#2ecc71;font-family:monospace;font-size:1rem}
-.mod .ex{padding:10px;background:#f1c40f;color:#121212;border:none;border-radius:8px;cursor:pointer;font-weight:700;width:100%;margin-bottom:10px}
-.mod .cl{padding:10px;background:#3c4043;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:700;width:100%}
-#shp{display:none;position:fixed;inset:0;background:#16181c;z-index:40;flex-direction:column;padding:30px;overflow-y:auto}#shp.on{display:flex}
-.st{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2e3238;padding-bottom:20px;margin-bottom:30px}.st h1{color:#f1c40f}
-.sw{background:#202327;border:2px solid #f1c40f;padding:8px 18px;border-radius:20px;font-weight:700;color:#f1c40f}
-.sb{padding:10px 20px;background:#e74c3c;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:700}
-.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;max-width:900px;width:100%;margin:0 auto}
-.sc{background:#202327;border:1px solid #333;border-radius:14px;padding:20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
-.pv{width:100%;height:90px;border-radius:8px;border:2px solid #444;background:#4a1c17 linear-gradient(335deg,#6e261e 23px,transparent 23px),linear-gradient(155deg,#5c1f18 23px,transparent 23px),linear-gradient(335deg,#6e261e 23px,transparent 23px),linear-gradient(155deg,#5c1f18 23px,transparent 23px);background-size:58px 58px;background-position:0 2px,4px 35px,29px 31px,34px 6px}
-.bb{width:100%;padding:10px;border:none;border-radius:8px;font-weight:700;font-size:1rem;cursor:pointer;background:#f1c40f;color:#121212}.bb.ow{background:#2ecc71}.bb.eq{background:#3c4043;color:#fff}
-#ld{position:fixed;inset:0;background:#000;z-index:50;opacity:0;pointer-events:none;transition:opacity .3s}#ld.on{opacity:1;pointer-events:auto}
-.sp{position:absolute;bottom:25px;right:25px;width:32px;height:32px;border:4px solid #222;border-top-color:#f1c40f;border-radius:50%;animation:sp .9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-</style></head><body>
-<div id="ld"><div class="sp"></div></div>
-<aside class="side">
-<button class="btn" id="sB" title="Boutique"><svg viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M10 21v-5a2 2 0 0 1 4 0v5"/></svg></button>
-<div class="sb-bot">
-<button class="btn" id="aB" title="Panel Admin"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></button>
-<button class="btn" id="pB" title="Paramètres"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
-</div>
-</aside>
-<div id="shp"><div class="st"><h1>🏪 Boutique</h1><div class="sw">Crédits : <span id="sc">0</span></div><button class="sb" id="cS">← Retour au jeu</button></div>
-<div class="sg"><div class="sc"><div class="pv"></div><h3>Fond en brique</h3><p style="color:#aaa;font-size:.9rem">Donne un style mur de briques rouges à l'arrière-plan.</p><button class="bb" id="bB">Acheter (100 crédits)</button><div id="sm" style="font-size:.85rem;min-height:18px;color:#e74c3c"></div></div></div></div>
-<div class="ov" id="aM"><div class="mod"><h2>🛡️ Panel Admin</h2><p>Commande : <b>/give 100 crd</b></p><input id="aIn" placeholder="/give 100 crd"><div id="aMsg" style="font-size:.85rem;min-height:18px;margin-bottom:10px"></div><button class="ex" id="aEx">Exécuter</button><button class="cl" onclick="aM.classList.remove('on')">Fermer</button></div></div>
-<div class="ov" id="pM"><div class="mod"><h2>⚙️ Paramètres</h2><p>Options du jeu de roulette.</p><button class="cl" onclick="pM.classList.remove('on')">Fermer</button></div></div>
-<div class="top">Crédits : <span id="cr">0</span></div>
-<div class="box"><div class="ptr"></div><div id="whl"></div></div>
-<div id="msg">Choisissez un numéro entre 1 et 32 en bas !</div>
-<d<script>
-const $=id=>document.getElementById(id),whl=$('whl'),spn=$('spn'),bet=$('bet'),msg=$('msg'),cr=$('cr'),shp=$('shp'),sc=$('sc'),pM=$('pM'),aM=$('aM'),ld=$('ld'),bB=$('bB'),sm=$('sm'),aIn=$('aIn'),aMsg=$('aMsg');
-let ldS=0,rot=0,c=0,sp=0,own=0,eq=0;
-const up=v=>{c=v;cr.textContent=c;sc.textContent=c};
-$('sB').onclick=()=>{if(ldS)return;ldS=1;sm.textContent='';ld.classList.add('on');setTimeout(()=>{ld.classList.remove('on');shp.classList.add('on');ldS=0},3000)};
-$('cS').onclick=()=>shp.classList.remove('on');
-bB.onclick=()=>{if(!own){if(c<100){sm.style.color='#e74c3c';sm.textContent='Crédits insuffisants (100 requis) !';return}up(c-100);own=1;eq=1;document.body.classList.add('brick');bB.textContent='Équipé (Cliquer pour retirer)';bB.className='bb eq';sm.style.color='#2ecc71';sm.textContent='Fond en brique débloqué et équipé !'}else{eq=!eq;document.body.classList.toggle('brick',eq);bB.textContent=eq?'Équipé (Cliquer pour retirer)':'Équiper';bB.className=eq?'bb eq':'bb ow';sm.textContent=''}};
-$('aB').onclick=()=>{aMsg.textContent='';aM.classList.add('on')};
-const runCmd=()=>{let m=aIn.value.trim().match(/^\/give\s+(\d+)\s+crd$/i);if(m){let n=parseInt(m[1]);up(c+n);aMsg.style.color='#2ecc71';aMsg.textContent='+'+n+' crédits ajoutés !';aIn.value=''}else{aMsg.style.color='#e74c3c';aMsg.textContent='Commande invalide (ex: /give 100 crd)'}};
-$('aEx').onclick=runCmd;aIn.onkeydown=e=>{if(e.key==='Enter')runCmd()};
-$('pB').onclick=()=>pM.classList.add('on');
-window.onclick=e=>{if(e.target===pM)pM.classList.remove('on');if(e.target===aM)aM.classList.remove('on')};
-for(let i=1;i<=32;i++){let d=document.createElement('div');d.className='num';d.textContent=i;d.style.transform='rotate('+((i-.5)*11.25)+'deg)';whl.appendChild(d)}
-spn.onclick=()=>{if(sp)return;let v=parseInt(bet.value);if(isNaN(v)||v<1||v>32){msg.style.color='#e74c3c';msg.textContent='⚠️ Entrez un numéro entre 1 et 32 !';return}sp=1;spn.disabled=1;bet.disabled=1;msg.style.color='#fff';msg.textContent='La roue tourne...';let w=Math.floor(Math.random()*32)+1,t=360-((w-.5)*11.25);rot+=1800+((t-(rot%360)+360)%360);whl.style.transform='rotate('+rot+'deg)';setTimeout(()=>{sp=0;spn.disabled=0;bet.disabled=0;if(v===w){up(c+100);msg.style.color='#2ecc71';msg.textContent='🎉 Bravo ! C\'est le '+w+' ! +100 crédits !'}else{msg.style.color='#e74c3c';msg.textContent='Perdu ! C\'est tombé sur le '+w+'.'}},4000)};
-</script>
-</body>
-</html>
-iv class="bot"><label for="bet">Votre numéro (1-32) :</label><input type="number" id="bet" min="1" max="32" placeholder="1-32"><button id="spn">Lancer la roue</button></div>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Roulette 1-32</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+    body{background:#121212;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:0 0 100px 68px;overflow:hidden;transition:.3s}
+    body.brick{background:#4a1c17 linear-gradient(335deg,#6e261e 23px,transparent 23px),linear-gradient(155deg,#5c1f18 23px,transparent 23px),linear-gradient(335deg,#6e261e 23px,transparent 23px),linear-gradient(155deg,#5c1f18 23px,transparent 23px);background-size:58px 58px;background-position:0 2px,4px 35px,29px 31px,34px 6px}
+    .side{position:fixed;inset:0 auto 0 0;width:68px;background:#202327;border-right:1px solid #2e3238;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20px 0;z-index:20}
+    .sb-bot{display:flex;flex-direction:column;gap:16px}
+    .btn{background:none;border:none;color:#e3e3e3;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}.btn:hover{background:#2f3339}
+    .btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .top{position:fixed;top:20px;left:calc(50% + 34px);transform:translateX(-50%);background:#1e1e1e;padding:12px 25px;border-radius:30px;border:2px solid #f1c40f;font-size:1.3rem;font-weight:700;z-index:10}.top span{color:#f1c40f}
+    .box{position:relative;width:340px;height:340px;margin:20px auto}
+    .ptr{position:absolute;top:-15px;left:50%;transform:translateX(-50%);border:15px solid transparent;border-top:30px solid #f1c40f;z-index:5}
+    #whl{width:100%;height:100%;border-radius:50%;border:8px solid #2c3e50;position:relative;transition:transform 4s cubic-bezier(.17,.67,.12,.99);background:repeating-conic-gradient(#e74c3c 0 11.25deg,#2c3e50 11.25deg 22.5deg);box-shadow:0 0 25px #000}
+    .num{position:absolute;inset:0;text-align:center;font-weight:700;font-size:13px;padding-top:10px}
+    #msg{margin-top:20px;font-size:1.2rem;min-height:30px;text-align:center;font-weight:700;text-shadow:0 2px 4px #000}
+    .bot{position:fixed;inset:auto 0 0 68px;background:#1e1e1e;border-top:2px solid #333;padding:15px;display:flex;justify-content:center;align-items:center;gap:15px;z-index:10}
+    .bot input{width:90px;padding:10px;font-size:1.1rem;text-align:center;border-radius:8px;border:2px solid #444;background:#2c2c2c;color:#fff}
+    .bot button{padding:10px 25px;font-size:1.1rem;font-weight:700;background:#2ecc71;color:#121212;border:none;border-radius:8px;cursor:pointer}.bot button:disabled{background:#555;color:#888}
+    .ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:30;place-items:center}.ov.on{display:grid}
+    .mod{background:#202327;border:1px solid #3c4043;border-radius:16px;padding:25px;width:90%;max-width:380px;text-align:center}
+    .mod h2{margin-bottom:12px;color:#f1c40f}.mod p{color:#ccc;margin-bottom:15px}
+    .mod input{width:100%;padding:10px;margin-bottom:10px;border-radius:8px;border:1px solid #555;background:#121212;color:#2ecc71;font-family:monospace;font-size:1rem}
+    .mod .ex{padding:10px;background:#f1c40f;color:#121212;border:none;border-radius:8px;cursor:pointer;font-weight:700;width:100%;margin-bottom:10px}
+    .mod .cl{padding:10px;background:#3c4043;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:700;width:100%}
+    #shp{display:none;position:fixed;inset:0;background:#16181c;z-index:40;flex-direction:column;padding:30px;overflow-y:auto}#shp.on{display:flex}
+    .st{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2e3238;padding-bottom:20px;margin-bottom:30px}.st h1{color:#f1c40f}
+    .sw{background:#202327;border:2px solid #f1c40f;padding:8px 18px;border-radius:20px;font-weight:700;color:#f1c40f}
+    .sb{padding:10px 20px;background:#e74c3c;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:700}
+    .sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;max-width:900px;width:100%;margin:0 auto}
+    .sc{background:#202327;border:1px solid #333;border-radius:14px;padding:20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+    .pv{width:100%;height:90px;border-radius:8px;border:2px solid #444;background:#4a1c17 linear-gradient(335deg,#6e261e 23px,transparent 23px),linear-gradient(155deg,#5c1f18 23px,transparent 23px),linear-gradient(335deg,#6e261e 23px,transparent 23px),linear-gradient(155deg,#5c1f18 23px,transparent 23px);background-size:58px 58px;background-position:0 2px,4px 35px,29px 31px,34px 6px}
+    .bb{width:100%;padding:10px;border:none;border-radius:8px;font-weight:700;font-size:1rem;cursor:pointer;background:#f1c40f;color:#121212}.bb.ow{background:#2ecc71}.bb.eq{background:#3c4043;color:#fff}
+    #ld{position:fixed;inset:0;background:#000;z-index:50;opacity:0;pointer-events:none;transition:opacity .3s}#ld.on{opacity:1;pointer-events:auto}
+    .sp{position:absolute;bottom:25px;right:25px;width:32px;height:32px;border:4px solid #222;border-top-color:#f1c40f;border-radius:50%;animation:sp .9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+  </style>
+</head>
+<body>
+  <div id="ld"><div class="sp"></div></div>
+  <aside class="side">
+    <button class="btn" id="sB" title="Boutique"><svg viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M10 21v-5a2 2 0 0 1 4 0v5"/></svg></button>
+    <div class="sb-bot">
+      <button class="btn" id="aB" title="Panel Admin"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></button>
+      <button class="btn" id="pB" title="Paramètres"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    </div>
+  </aside>
+
+  <div id="shp">
+    <div class="st">
+      <h1>🏪 Boutique</h1>
+      <div class="sw">Crédits : <span id="sc">0</span></div>
+      <button class="sb" id="cS">← Retour au jeu</button>
+    </div>
+    <div class="sg">
+      <div class="sc">
+        <div class="pv"></div>
+        <h3>Fond en brique</h3>
+        <p style="color:#aaa;font-size:.9rem">Donne un style mur de briques rouges à l'arrière-plan.</p>
+        <button class="bb" id="bB">Acheter (100 crédits)</button>
+        <div id="sm" style="font-size:.85rem;min-height:18px;color:#e74c3c"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ov" id="aM">
+    <div class="mod">
+      <h2>🛡️ Panel Admin</h2>
+      <p>Commande : <b>/give 100 crd</b></p>
+      <input id="aIn" placeholder="/give 100 crd">
+      <div id="aMsg" style="font-size:.85rem;min-height:18px;margin-bottom:10px"></div>
+      <button class="ex" id="aEx">Exécuter</button>
+      <button class="cl" onclick="aM.classList.remove('on')">Fermer</button>
+    </div>
+  </div>
+
+  <div class="ov" id="pM">
+    <div class="mod">
+      <h2>⚙️ Paramètres</h2>
+      <p>Options du jeu de roulette.</p>
+      <button class="cl" onclick="pM.classList.remove('on')">Fermer</button>
+    </div>
+  </div>
+
+  <div class="top">Crédits : <span id="cr">0</span></div>
+  <div class="box">
+    <div class="ptr"></div>
+    <div id="whl"></div>
+  </div>
+  <div id="msg">Choisissez un numéro entre 1 et 32 en bas !</div>
+
+  <div class="bot">
+    <label for="bet">Votre numéro (1-32) :</label>
+    <input type="number" id="bet" min="1" max="32" placeholder="1-32">
+    <button id="spn">Lancer la roue</button>
+  </div>
+
+  <script>
+    const $=id=>document.getElementById(id),whl=$("whl"),spn=$("spn"),bet=$("bet"),msg=$("msg"),cr=$("cr"),shp=$("shp"),sc=$("sc"),pM=$("pM"),aM=$("aM"),ld=$("ld"),bB=$("bB"),sm=$("sm"),aIn=$("aIn"),aMsg=$("aMsg");
+    let ldS=0,rot=0,c=0,sp=0,own=0,eq=0;
+    const up=v=>{c=v;cr.textContent=c;sc.textContent=c};
+    $("sB").onclick=()=>{if(ldS)return;ldS=1;sm.textContent="";ld.classList.add("on");setTimeout(()=>{ld.classList.remove("on");shp.classList.add("on");ldS=0},3000)};
+    $("cS").onclick=()=>shp.classList.remove("on");
+    bB.onclick=()=>{if(!own){if(c<100){sm.style.color="#e74c3c";sm.textContent="Crédits insuffisants (100 requis) !";return}up(c-100);own=1;eq=1;document.body.classList.add("brick");bB.textContent="Équipé (Cliquer pour retirer)";bB.className="bb eq";sm.style.color="#2ecc71";sm.textContent="Fond en brique débloqué et équipé !"}else{eq=!eq;document.body.classList.toggle("brick",eq);bB.textContent=eq?"Équipé (Cliquer pour retirer)":"Équiper";bB.className=eq?"bb eq":"bb ow";sm.textContent=""}};
+    $("aB").onclick=()=>{aMsg.textContent="";aM.classList.add("on")};
+    const runCmd=()=>{let m=aIn.value.trim().match(/^\/give\s+(\d+)\s+crd$/i);if(m){let n=parseInt(m[1]);up(c+n);aMsg.style.color="#2ecc71";aMsg.textContent="+"+n+" crédits ajoutés !";aIn.value=""}else{aMsg.style.color="#e74c3c";aMsg.textContent="Commande invalide (ex: /give 100 crd)"}};
+    $("aEx").onclick=runCmd;aIn.onkeydown=e=>{if(e.key==="Enter")runCmd()};
+    $("pB").onclick=()=>pM.classList.add("on");
+    window.onclick=e=>{if(e.target===pM)pM.classList.remove("on");if(e.target===aM)aM.classList.remove("on")};
+for(let i=1;i<=32;i++){let d=document.createElement("div");d.className="num";d.textContent=i;d.style.transform="rotate("+((i-.5)*11.25)+"deg)";whl.appendChild(d)}
+spn.onclick=()=>{if(sp)return;let v=parseInt(bet.value);if(isNaN(v)||v<1||v>32){msg.style.color="#e74c3c";msg.textContent="⚠️ Entrez un numéro entre 1 et 32 !";return}sp=1;spn.disabled=1;bet.disabled=1;msg.style.color="#fff";msg.textContent="La roue tourne...";let w=Math.floor(Math.random()*32)+1,t=360-((w-.5)*11.25);rot+=1800+((t-(rot%360)+360)%360);whl.style.transform="rotate("+rot+"deg)";setTimeout(()=>{sp=0;spn.disabled=0;bet.disabled=0;if(v===w){up(c+100);msg.style.color="#2ecc71";msg.textContent="🎉 Bravo ! C'est le "+w+" ! +100 crédits !"}else{msg.style.color="#e74c3c";msg.textContent="Perdu ! C'est tombé sur le "+w+"."}},4000)};
