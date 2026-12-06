@@ -1,177 +1,110 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mini-Jeux Crédits</title>
-    <style>
-        :root { --bg: #141414; --sidebar: #202124; --border: #2c2d32; --text: #fff; --hover: #303134; --in-bg: #26272b; --in-bd: #3f4147; --cr-bg: #2c2614; --cr-col: #f1c40f; --cr-bd: #f1c40f; --mod: #212226; }
-        body.light { --bg: #f4f6f8; --sidebar: #fff; --border: #dcdfe4; --text: #1a1a1a; --hover: #e8eaed; --in-bg: #fff; --in-bd: #c4c7cc; --cr-bg: #fff8db; --cr-col: #b78a00; --cr-bd: #e6b800; --mod: #fff; }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; overflow: hidden; transition: 0.25s; }
-        .sidebar { width: 64px; background: var(--sidebar); display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 20px 0; border-right: 1px solid var(--border); }
-        .sidebar-top { display: flex; flex-direction: column; align-items: center; gap: 22px; }
-        .g-logo { font-size: 26px; font-weight: 900; background: linear-gradient(135deg, #4285F4, #34A853, #FBBC05, #EA4335); -webkit-background-clip: text; -webkit-text-fill-color: transparent; user-select: none; }
-        .sidebar-btn { background: none; border: none; color: var(--text); cursor: pointer; padding: 10px; border-radius: 50%; display: flex; }
-        .sidebar-btn:hover { background: var(--hover); }
-        .main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 25px 20px 40px; }
-        .credits { border: 2px solid var(--cr-bd); background: var(--cr-bg); color: var(--cr-col); font-size: 16px; font-weight: bold; padding: 10px 28px; border-radius: 25px; }
-        .game-view { display: flex; flex-direction: column; align-items: center; justify-content: space-between; flex: 1; width: 100%; padding-top: 20px; }
-        .hidden { display: none !important; }
-        .stage { display: flex; flex-direction: column; align-items: center; gap: 28px; margin: auto 0; }
-        .wheel-row { display: flex; align-items: center; gap: 20px; }
-        .wheel-box { position: relative; width: 340px; height: 340px; }
-        .pointer { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); border-left: 13px solid transparent; border-right: 13px solid transparent; border-top: 24px solid #f1c40f; z-index: 10; }
-        canvas { border-radius: 50%; border: 4px solid var(--border); transition: transform 4s cubic-bezier(0.15, 0.85, 0.2, 1); }
-        .arrow-btn { background: var(--in-bg); border: 1px solid var(--border); color: var(--text); width: 44px; height: 44px; border-radius: 50%; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
-        .arrow-btn:hover { background: var(--hover); transform: scale(1.08); }
-        .coin { width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(145deg, #f1c40f, #d4ac0d); border: 6px solid #b7950b; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; color: #2c2614; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: transform 0.6s; }
-        .coin.flip { transform: rotateY(720deg); }
-        .msg { font-size: 16px; font-weight: bold; min-height: 24px; text-align: center; }
-        .controls { display: flex; align-items: center; gap: 12px; }
-        input { background: var(--in-bg); border: 1px solid var(--in-bd); color: var(--text); font-size: 15px; font-weight: bold; width: 75px; padding: 10px; border-radius: 6px; text-align: center; }
-        .btn-green { background: #27ae60; color: #fff; font-size: 15px; font-weight: bold; padding: 11px 22px; border: none; border-radius: 6px; cursor: pointer; }
-        .btn-green:hover:not(:disabled) { background: #2ecc71; }
-        .btn-green:disabled { background: #6b7280; cursor: not-allowed; }
-        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); align-items: center; justify-content: center; z-index: 50; }
-        .modal.active { display: flex; }
-        .modal-box { background: var(--mod); border: 1px solid var(--border); padding: 24px; border-radius: 12px; width: 290px; text-align: center; }
-        .modal-box h3 { margin-bottom: 16px; font-size: 18px; }
-        .m-btn { display: block; width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid var(--border); border-radius: 8px; font-weight: bold; cursor: pointer; background: var(--in-bg); color: var(--text); }
-        .m-btn:hover { background: var(--hover); }
-    </style>
+<meta charset="UTF-8"><title>Mini-Jeux</title>
+<style>
+:root{--bg:#141414;--sb:#202124;--bd:#2c2d32;--tx:#fff;--hv:#303134;--ib:#26272b;--cb:#2c2614;--cc:#f1c40f}
+body.light{--bg:#f4f6f8;--sb:#fff;--bd:#dcdfe4;--tx:#1a1a1a;--hv:#e8eaed;--ib:#fff;--cb:#fff8db;--cc:#b78a00}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:var(--bg);color:var(--tx);display:flex;height:100vh;overflow:hidden;transition:.2s}
+.sb{width:64px;background:var(--sb);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:20px 0;border-right:1px solid var(--bd)}
+.g{font-size:26px;font-weight:900;background:linear-gradient(135deg,#4285F4,#34A853,#FBBC05,#EA4335);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:20px}
+.ic{background:0;border:0;color:var(--tx);cursor:pointer;padding:10px;border-radius:50%;font-size:20px}
+.ic:hover{background:var(--hv)}
+.main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:25px 20px 40px}
+.cr{border:2px solid var(--cc);background:var(--cb);color:var(--cc);font-weight:bold;padding:10px 28px;border-radius:25px}
+.view{display:flex;flex-direction:column;align-items:center;justify-content:space-between;flex:1;width:100%}
+.hid{display:none!important}
+.row{display:flex;align-items:center;gap:20px;margin:auto 0}
+.wb{position:relative;width:320px;height:320px}
+.pt{position:absolute;top:-12px;left:50%;transform:translateX(-50%);border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid #f1c40f;z-index:10}
+canvas{border-radius:50%;border:4px solid var(--bd);transition:transform 4s cubic-bezier(.15,.85,.2,1)}
+.arr{background:var(--ib);border:1px solid var(--bd);color:var(--tx);width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
+.coin{width:140px;height:140px;border-radius:50%;background:#f1c40f;border:6px solid #b7950b;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#2c2614;transition:transform .6s}
+.flip{transform:rotateY(720deg)}
+.msg{font-weight:bold;min-height:24px;margin-bottom:15px}
+.ctl{display:flex;align-items:center;gap:12px}
+input{background:var(--ib);border:1px solid var(--bd);color:var(--tx);font-weight:bold;width:70px;padding:10px;border-radius:6px;text-align:center}
+.btn{background:#27ae60;color:#fff;font-weight:bold;padding:11px 22px;border:0;border-radius:6px;cursor:pointer}
+.btn:disabled{background:#6b7280}
+.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);align-items:center;justify-content:center;z-index:50}
+.mod.act{display:flex}
+.box{background:var(--sb);border:1px solid var(--bd);padding:24px;border-radius:12px;width:280px;text-align:center}
+.mb{display:block;width:100%;padding:10px;margin-top:10px;border:1px solid var(--bd);border-radius:8px;font-weight:bold;cursor:pointer;background:var(--ib);color:var(--tx)}
+</style>
 </head>
 <body>
-    <aside class="sidebar">
-        <div class="sidebar-top">
-            <div class="g-logo">G</div>
-            <button class="sidebar-btn" id="dollar-btn" title="Crédits">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            </button>
+<aside class="sb">
+    <div style="text-align:center"><div class="g">G</div><button class="ic">$</button></div>
+    <button class="ic" id="set">⚙️</button>
+</aside>
+<main class="main">
+    <div class="cr">Crédits : <span id="cr">0</span></div>
+    <div class="view" id="g1">
+        <div class="row">
+            <div class="wb"><div class="pt"></div><canvas id="w" width="320" height="320"></canvas></div>
+            <button class="arr" id="to2">➔</button>
         </div>
-        <button class="sidebar-btn" id="settings-btn" title="Paramètres">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </button>
-    </aside>
-
-    <main class="main">
-        <div class="credits">Crédits : <span id="cr">0</span></div>
-
-        <!-- JEU 1 : LA ROUE -->
-        <div class="game-view" id="game1">
-            <div class="stage">
-                <div class="wheel-row">
-                    <div class="wheel-box"><div class="pointer"></div><canvas id="wheel" width="340" height="340"></canvas></div>
-                    <button class="arrow-btn" id="to-game2" title="Jeu suivant">➔</button>
-                </div>
-                <div class="msg" id="msg1">Choisissez un numéro et lancez la roue !</div>
-            </div>
-            <div class="controls">
-                <label for="bet">Votre numéro (1-32) :</label>
-                <input type="number" id="bet" min="1" max="32" value="7">
-                <button class="btn-green" id="spin">Lancer la roue</button>
-            </div>
-        </div>
-
-        <!-- JEU 2 : PILE OU FACE -->
-        <div class="game-view hidden" id="game2">
-            <div class="stage">
-                <div class="wheel-row">
-                    <button class="arrow-btn" id="to-game1" title="Retour à la roue">⬅</button>
-                    <div class="coin" id="coin">PILE</div>
-                </div>
-                <div class="msg" id="msg2">Pile ou Face ? (+20 crédits si vous gagnez)</div>
-            </div>
-            <div class="controls">
-                <button class="btn-green" id="btn-pile">Choisir PILE</button>
-                <button class="btn-green" id="btn-face">Choisir FACE</button>
-            </div>
-        </div>
-    </main>
-
-    <div class="modal" id="modal">
-        <div class="modal-box">
-            <h3>Paramètres</h3>
-            <button class="m-btn" id="theme-btn">☀️ Passer en mode clair</button>
-            <button class="m-btn" id="close-btn">Fermer</button>
+        <div class="msg" id="m1">Choisissez un numéro et lancez la roue !</div>
+        <div class="ctl">
+            <label>Numéro (1-32) :</label><input type="number" id="bet" min="1" max="32" value="7">
+            <button class="btn" id="spin">Lancer la roue</button>
         </div>
     </div>
-
-    <script>
-        const c = document.getElementById('wheel'), ctx = c.getContext('2d'), spin = document.getElementById('spin');
-        const bet = document.getElementById('bet'), cr = document.getElementById('cr'), msg1 = document.getElementById('msg1');
-        const arc = (2 * Math.PI) / 32;
-        let credits = parseInt(localStorage.getItem('wheelCredits')) || 0, rot = 0, busy = false;
-        cr.textContent = credits;
-
-        function addCredits(n) {
-            credits += n; cr.textContent = credits;
-            localStorage.setItem('wheelCredits', credits);
-        }
-
-        for (let i = 0; i < 32; i++) {
-            const a = i * arc;
-            ctx.beginPath(); ctx.fillStyle = i % 2 === 0 ? '#e74c3c' : '#2c313a';
-            ctx.moveTo(170, 170); ctx.arc(170, 170, 170, a, a + arc); ctx.fill();
-            ctx.strokeStyle = '#18191c'; ctx.lineWidth = 1.5; ctx.stroke();
-            ctx.save(); ctx.translate(170, 170); ctx.rotate(a + arc / 2);
-            ctx.textAlign = "right"; ctx.fillStyle = "#fff"; ctx.font = "bold 11px Arial";
-            ctx.fillText(i + 1, 156, 4); ctx.restore();
-        }
-
-        spin.onclick = () => {
-            if (busy) return;
-            const n = parseInt(bet.value);
-            if (isNaN(n) || n < 1 || n > 32) { msg1.textContent = "⚠️ Numéro invalide (1-32)."; msg1.style.color = "#e6b800"; return; }
-            busy = true; spin.disabled = true; msg1.textContent = "La roue tourne..."; msg1.style.color = "";
-            const win = Math.floor(Math.random() * 32) + 1, seg = 360 / 32;
-            const target = 270 - ((win - 1) * seg) - (seg / 2);
-            let delta = target - (rot % 360);
-            if (delta < 0) delta += 360;
-            rot += (360 * 6) + delta;
-            c.style.transform = `rotate(${rot}deg)`;
-
-            setTimeout(() => {
-                busy = false; spin.disabled = false;
-                if (win === n) {
-                    addCredits(100);
-msg1.textContent = 🎉 Bravo ! C'est le ${win} ! +100 crédits !; msg1.style.color = "#2ecc71";
-} else {
-msg1.textContent = Dommage ! C'est tombé sur le ${win}.; msg1.style.color = "#e74c3c";
+    <div class="view hid" id="g2">
+        <div class="row">
+            <button class="arr" id="to1">⬅</button>
+            <div class="coin" id="coin">PILE</div>
+        </div>
+        <div class="msg" id="m2">Pile ou Face ? (+20 crédits)</div>
+        <div class="ctl">
+            <button class="btn" id="bp">PILE</button><button class="btn" id="bf">FACE</button>
+        </div>
+    </div>
+</main>
+<div class="mod" id="mod">
+    <div class="box">
+        <h3>Paramètres</h3>
+        <button class="mb" id="thm">☀️ Mode clair</button>
+        <button class="mb" id="cls">Fermer</button>
+    </div>
+</div>
+<script>
+const c=document.getElementById('w'),ctx=c.getContext('2d'),spin=document.getElementById('spin'),bet=document.getElementById('bet'),cr=document.getElementById('cr'),m1=document.getElementById('m1'),arc=Math.PI/16;
+let credits=parseInt(localStorage.getItem('wheelCredits'))||0,rot=0,busy=0;cr.textContent=credits;
+function add(n){credits+=n;cr.textContent=credits;localStorage.setItem('wheelCredits',credits)}
+for(let i=0;i<32;i++){
+    const a=i*arc;ctx.beginPath();ctx.fillStyle=i%2?'#2c313a':'#e74c3c';ctx.moveTo(160,160);ctx.arc(160,160,160,a,a+arc);ctx.fill();ctx.stroke();
+    ctx.save();ctx.translate(160,160);ctx.rotate(a+arc/2);ctx.textAlign="right";ctx.fillStyle="#fff";ctx.font="bold 11px sans-serif";ctx.fillText(i+1,146,4);ctx.restore();
 }
-}, 4000);
+spin.onclick=()=>{
+    if(busy)return;const n=parseInt(bet.value);
+    if(isNaN(n)||n<1||n>32){m1.textContent="⚠️ Numéro invalide";m1.style.color="#e6b800";return}
+    busy=1;spin.disabled=1;m1.textContent="La roue tourne...";m1.style.color="";
+    const win=Math.floor(Math.random()*32)+1,seg=360/32,tgt=270-((win-1)*seg)-(seg/2);
+    let d=tgt-(rot%360);if(d<0)d+=360;rot+=2160+d;c.style.transform=`rotate(${rot}deg)`;
+    setTimeout(()=>{
+        busy=0;spin.disabled=0;
+        if(win===n){add(100);m1.textContent=`🎉 Bravo ! ${win} (+100 crédits)`;m1.style.color="#2ecc71"}
+        else{m1.textContent=`Dommage ! Tombé sur le ${win}`;m1.style.color="#e74c3c"}
+    },4000);
 };
-// Changement de jeu
-const g1 = document.getElementById('game1'), g2 = document.getElementById('game2');
-document.getElementById('to-game2').onclick = () => { if (!busy) { g1.classList.add('hidden'); g2.classList.remove('hidden'); } };
-document.getElementById('to-game1').onclick = () => { if (!busy) { g2.classList.add('hidden'); g1.classList.remove('hidden'); } };
-// Jeu 2 : Pile ou Face
-const coin = document.getElementById('coin'), msg2 = document.getElementById('msg2');
-const bPile = document.getElementById('btn-pile'), bFace = document.getElementById('btn-face');
-function flipCoin(choice) {
-if (busy) return;
-busy = true; bPile.disabled = bFace.disabled = true;
-coin.classList.add('flip'); msg2.textContent = "La pièce tourne..."; msg2.style.color = "";
-setTimeout(() => {
-coin.classList.remove('flip');
-const res = Math.random() < 0.5 ? 'PILE' : 'FACE';
-coin.textContent = res;
-busy = false; bPile.disabled = bFace.disabled = false;
-if (res === choice) {
-addCredits(20);
-msg2.textContent = 🎉 Gagné ! C'est ${res} ! +20 crédits !; msg2.style.color = "#2ecc71";
-} else {
-msg2.textContent = Perdu ! C'est tombé sur ${res}.; msg2.style.color = "#e74c3c";
+const g1=document.getElementById('g1'),g2=document.getElementById('g2'),coin=document.getElementById('coin'),m2=document.getElementById('m2'),bp=document.getElementById('bp'),bf=document.getElementById('bf');
+document.getElementById('to2').onclick=()=>{if(!busy){g1.classList.add('hid');g2.classList.remove('hid')}};
+document.getElementById('to1').onclick=()=>{if(!busy){g2.classList.add('hid');g1.classList.remove('hid')}};
+function flip(ch){
+    if(busy)return;busy=1;bp.disabled=bf.disabled=1;coin.classList.add('flip');m2.textContent="Lancer...";m2.style.color="";
+    setTimeout(()=>{
+        coin.classList.remove('flip');const r=Math.random()<.5?'PILE':'FACE';coin.textContent=r;busy=0;bp.disabled=bf.disabled=0;
+        if(r===ch){add(20);m2.textContent=`🎉 Gagné ! ${r} (+20 crédits)`;m2.style.color="#2ecc71"}
+        else{m2.textContent=`Perdu ! Tombé sur ${r}`;m2.style.color="#e74c3c"}
+    },600);
 }
-}, 600);
-}
-bPile.onclick = () => flipCoin('PILE');
-bFace.onclick = () => flipCoin('FACE');
-// Paramètres
-const modal = document.getElementById('modal'), themeBtn = document.getElementById('theme-btn');
-document.getElementById('settings-btn').onclick = () => modal.classList.add('active');
-document.getElementById('close-btn').onclick = () => modal.classList.remove('active');
-themeBtn.onclick = () => {
-const isLight = document.body.classList.toggle('light');
-themeBtn.textContent = isLight ? '🌙 Passer en mode sombre' : '☀️ Passer en mode clair';
-};s
+bp.onclick=()=>flip('PILE');bf.onclick=()=>flip('FACE');
+const mod=document.getElementById('mod'),thm=document.getElementById('thm');
+document.getElementById('set').onclick=()=>mod.classList.add('act');
+document.getElementById('cls').onclick=()=>mod.classList.remove('act');
+thm.onclick=()=>{const l=document.body.classList.toggle('light');thm.textContent=l?'🌙 Mode sombre':'☀️ Mode clair'};
+</script>
+</body>
+</html>
