@@ -120,3 +120,21 @@ ctx.fillStyle = (i % 2 === 0) ? '#e74c3c' : '#2c3e50'; ctx.fill();
 ctx.lineWidth = 2; ctx.strokeStyle = '#121212'; ctx.stroke();
 ctx.save(); ctx.translate(r, r); ctx.rotate(angle + arcSize / 2);
 ctx.textAlign = "right"; ctx.fillStyle = "#fff"; ctx.font = "bold 18px Arial";
+ctx.fillText((i + 1).toString(), r - 20, 6); ctx.restore();
+}
+spinBtn.onclick = () => {
+if (isSpinning) return;
+const chosen = parseInt(betInput.value);
+if (isNaN(chosen) || chosen < 1 || chosen > 32) { messageEl.style.color = '#e74c3c'; messageEl.textContent = '⚠️ Entrez un numéro entre 1 et 32 !'; return; }
+isSpinning = true; spinBtn.disabled = true; betInput.disabled = true;
+messageEl.style.color = '#fff'; messageEl.textContent = 'La roue tourne...';
+const win = Math.floor(Math.random() * totalSegments) + 1;
+const deg = 360 / totalSegments, target = 270 - ((win - 1) * deg + deg / 2);
+currentRotation += 1800 + ((target - (currentRotation % 360) + 360) % 360);
+canvas.style.transform = rotate(${currentRotation}deg);
+setTimeout(() => {
+isSpinning = false; spinBtn.disabled = false; betInput.disabled = false;
+if (chosen === win) { credits += 100; creditsEl.textContent = credits; messageEl.style.color = '#2ecc71'; messageEl.textContent = 🎉 Bravo ! C'est le ${win} ! +100 crédits !; }
+else { messageEl.style.color = '#e74c3c'; messageEl.textContent = Perdu ! C'est tombé sur le ${win}.; }
+}, 4000);
+};
