@@ -6,7 +6,17 @@
 <title>Roulette 1 - 32</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
-body { background: #121212; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding-left: 68px; padding-bottom: 100px; overflow: hidden; }
+body { background: #121212; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding-left: 68px; padding-bottom: 100px; overflow: hidden; transition: background 0.3s; }
+body.brick-bg {
+background-color: #4a1c17;
+background-image:
+linear-gradient(335deg, #6e261e 23px, transparent 23px),
+linear-gradient(155deg, #5c1f18 23px, transparent 23px),
+linear-gradient(335deg, #6e261e 23px, transparent 23px),
+linear-gradient(155deg, #5c1f18 23px, transparent 23px);
+background-size: 58px 58px;
+background-position: 0px 2px, 4px 35px, 29px 31px, 34px 6px;
+}
 .sidebar { position: fixed; top: 0; left: 0; width: 68px; height: 100vh; background: #202327; border-right: 1px solid #2e3238; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 20px 0; z-index: 20; }
 .nav-btn { background: transparent; border: none; color: #e3e3e3; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
 .nav-btn:hover { background: #2f3339; }
@@ -17,7 +27,7 @@ body { background: #121212; color: #fff; display: flex; flex-direction: column; 
 .pointer { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); border-left: 15px solid transparent; border-right: 15px solid transparent; border-top: 30px solid #f1c40f; z-index: 5; }
 #wheel { width: 100%; height: 100%; border-radius: 50%; border: 8px solid #2c3e50; position: relative; transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99); background: repeating-conic-gradient(#e74c3c 0deg 11.25deg, #2c3e50 11.25deg 22.5deg); box-shadow: 0 0 25px rgba(0,0,0,0.8); }
 .num { position: absolute; width: 100%; height: 100%; text-align: center; font-weight: bold; font-size: 13px; padding-top: 10px; }
-#message { margin-top: 20px; font-size: 1.2rem; min-height: 30px; text-align: center; font-weight: bold; }
+#message { margin-top: 20px; font-size: 1.2rem; min-height: 30px; text-align: center; font-weight: bold; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
 .bottom-bar { position: fixed; bottom: 0; left: 68px; width: calc(100% - 68px); background: #1e1e1e; border-top: 2px solid #333; padding: 15px 20px; display: flex; justify-content: center; align-items: center; gap: 15px; z-index: 10; }
 .bottom-bar input { width: 90px; padding: 10px; font-size: 1.1rem; text-align: center; border-radius: 8px; border: 2px solid #444; background: #2c2c2c; color: #fff; }
 .bottom-bar button { padding: 10px 25px; font-size: 1.1rem; font-weight: bold; background: #2ecc71; color: #121212; border: none; border-radius: 8px; cursor: pointer; }
@@ -28,6 +38,18 @@ body { background: #121212; color: #fff; display: flex; flex-direction: column; 
 .modal h2 { margin-bottom: 12px; color: #f1c40f; }
 .modal p { color: #ccc; margin-bottom: 20px; }
 .modal-close { padding: 10px 20px; background: #3c4043; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; }
+#shopScreen { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #16181c; z-index: 40; flex-direction: column; padding: 30px; overflow-y: auto; }
+#shopScreen.active { display: flex; }
+.shop-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2e3238; padding-bottom: 20px; margin-bottom: 30px; }
+.shop-top h1 { color: #f1c40f; font-size: 1.8rem; }
+.shop-wallet { background: #202327; border: 2px solid #f1c40f; padding: 8px 18px; border-radius: 20px; font-weight: bold; color: #f1c40f; }
+.shop-back { padding: 10px 20px; background: #e74c3c; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 1rem; }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; max-width: 900px; width: 100%; margin: 0 auto; }
+.shop-card { background: #202327; border: 1px solid #333; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+.brick-preview { width: 100%; height: 90px; border-radius: 8px; border: 2px solid #444; background-color: #4a1c17; background-image: linear-gradient(335deg, #6e261e 23px, transparent 23px), linear-gradient(155deg, #5c1f18 23px, transparent 23px), linear-gradient(335deg, #6e261e 23px, transparent 23px), linear-gradient(155deg, #5c1f18 23px, transparent 23px); background-size: 58px 58px; background-position: 0px 2px, 4px 35px, 29px 31px, 34px 6px; }
+.buy-btn { width: 100%; padding: 10px; border: none; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; background: #f1c40f; color: #121212; transition: 0.2s; }
+.buy-btn.owned { background: #2ecc71; }
+.buy-btn.equipped { background: #3c4043; color: #fff; }
 #loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 50; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
 #loader.active { opacity: 1; pointer-events: auto; }
 .spinner { position: absolute; bottom: 25px; right: 25px; width: 32px; height: 32px; border: 4px solid #222; border-top-color: #f1c40f; border-radius: 50%; animation: spin 0.9s linear infinite; }
@@ -40,34 +62,74 @@ body { background: #121212; color: #fff; display: flex; flex-direction: column; 
 <button class="nav-btn" id="shopBtn" title="Boutique"><svg viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M10 21v-5a2 2 0 0 1 4 0v5"/></svg></button>
 <button class="nav-btn" id="settingsBtn" title="Paramètres"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 </aside>
-<div class="modal-overlay" id="shopModal"><div class="modal"><h2>🏪 Boutique</h2><p>Dépensez vos crédits gagnés ici ! (Bientôt disponible)</p><button class="modal-close" onclick="closeModals()">Fermer</button></div></div>
+
+<div id="shopScreen">
+<div class="shop-top">
+<h1>🏪 Boutique</h1>
+<div class="shop-wallet">Crédits : <span id="shopCredits">0</span></div>
+<button class="shop-back" id="closeShopBtn">← Retour au jeu</button>
+</div>
+<div class="shop-grid">
+<div class="shop-card">
+<div class="brick-preview"></div>
+<h3>Fond en brique</h3>
+<p style="color:#aaa;font-size:0.9rem;">Donne un style mur de briques rouges à l'arrière-plan.</p>
+<button class="buy-btn" id="buyBrickBtn">Acheter (100 crédits)</button>
+<div id="shopMsg" style="font-size:0.85rem;min-height:18px;color:#e74c3c;"></div>
+</div>
+</div>
+</div>
+
 <div class="modal-overlay" id="settingsModal"><div class="modal"><h2>⚙️ Paramètres</h2><p>Options du jeu de roulette.</p><button class="modal-close" onclick="closeModals()">Fermer</button></div></div>
 <div class="header">Crédits : <span id="credits">0</span></div>
 <div class="wheel-container"><div class="pointer"></div><div id="wheel"></div></div>
 <div id="message">Choisissez un numéro entre 1 et 32 en bas !</div>
 <div class="bottom-bar"><label for="betNumber">Votre numéro (1-32) :</label><input type="number" id="betNumber" min="1" max="32" placeholder="1-32"><button id="spinBtn">Lancer la roue</button></div>
+
 <script>
 const wheel = document.getElementById('wheel'), spinBtn = document.getElementById('spinBtn'), betInput = document.getElementById('betNumber'), messageEl = document.getElementById('message'), creditsEl = document.getElementById('credits');
-const shopModal = document.getElementById('shopModal'), settingsModal = document.getElementById('settingsModal'), loader = document.getElementById('loader');
-let loadingShop = false;
+const shopScreen = document.getElementById('shopScreen'), shopCreditsEl = document.getElementById('shopCredits'), settingsModal = document.getElementById('settingsModal'), loader = document.getElementById('loader');
+const buyBrickBtn = document.getElementById('buyBrickBtn'), shopMsg = document.getElementById('shopMsg');
+let loadingShop = false, rot = 0, credits = 0, spinning = false, brickOwned = false, brickEquipped = false;
+
+function updateCredits(val) { credits = val; creditsEl.textContent = credits; shopCreditsEl.textContent = credits; }
+
 document.getElementById('shopBtn').onclick = () => {
 if (loadingShop) return;
-loadingShop = true;
+loadingShop = true; shopMsg.textContent = '';
 loader.classList.add('active');
 setTimeout(() => {
 loader.classList.remove('active');
-shopModal.classList.add('active');
+shopScreen.classList.add('active');
 loadingShop = false;
 }, 3000);
 };
+document.getElementById('closeShopBtn').onclick = () => shopScreen.classList.remove('active');
+
+buyBrickBtn.onclick = () => {
+if (!brickOwned) {
+if (credits < 100) { shopMsg.style.color = '#e74c3c'; shopMsg.textContent = 'Crédits insuffisants (100 requis) !'; return; }
+updateCredits(credits - 100);
+brickOwned = true; brickEquipped = true;
+document.body.classList.add('brick-bg');
+buyBrickBtn.textContent = 'Équipé (Cliquer pour retirer)';
+buyBrickBtn.className = 'buy-btn equipped';
+shopMsg.style.color = '#2ecc71'; shopMsg.textContent = 'Fond en brique débloqué et équipé !';
+} else {
+brickEquipped = !brickEquipped;
+document.body.classList.toggle('brick-bg', brickEquipped);
+buyBrickBtn.textContent = brickEquipped ? 'Équipé (Cliquer pour retirer)' : 'Équiper';
+buyBrickBtn.className = brickEquipped ? 'buy-btn equipped' : 'buy-btn owned';
+shopMsg.textContent = '';
+}
+};
 document.getElementById('settingsBtn').onclick = () => settingsModal.classList.add('active');
-function closeModals() { shopModal.classList.remove('active'); settingsModal.classList.remove('active'); }
-window.onclick = (e) => { if (e.target === shopModal || e.target === settingsModal) closeModals(); };
+function closeModals() { settingsModal.classList.remove('active'); }
+window.onclick = (e) => { if (e.target === settingsModal) closeModals(); };
 for (let i = 1; i <= 32; i++) {
 const d = document.createElement('div'); d.className = 'num'; d.textContent = i;
-d.style.transform = `rotate(${(i - 0.5) * 11.25}deg)`; wheel.appendChild(d);
+d.style.transform = rotate(${(i - 0.5) * 11.25}deg); wheel.appendChild(d);
 }
-let rot = 0, credits = 0, spinning = false;
 spinBtn.onclick = () => {
 if (spinning) return;
 const chosen = parseInt(betInput.value);
@@ -77,13 +139,10 @@ messageEl.style.color = '#fff'; messageEl.textContent = 'La roue tourne...';
 const win = Math.floor(Math.random() * 32) + 1;
 const target = 360 - ((win - 0.5) * 11.25);
 rot += 1800 + ((target - (rot % 360) + 360) % 360);
-wheel.style.transform = `rotate(${rot}deg)`;
+wheel.style.transform = rotate(${rot}deg);
 setTimeout(() => {
 spinning = false; spinBtn.disabled = false; betInput.disabled = false;
-if (chosen === win) { credits += 100; creditsEl.textContent = credits; messageEl.style.color = '#2ecc71'; messageEl.textContent = `🎉 Bravo ! C'est le ${win} ! +100 crédits !`; }
-else { messageEl.style.color = '#e74c3c'; messageEl.textContent = `Perdu ! C'est tombé sur le ${win}.`; }
+if (chosen === win) { updateCredits(credits + 100); messageEl.style.color = '#2ecc71'; messageEl.textContent = 🎉 Bravo ! C'est le ${win} ! +100 crédits !; }
+else { messageEl.style.color = '#e74c3c'; messageEl.textContent = Perdu ! C'est tombé sur le ${win}.; }
 }, 4000);
 };
-</script>
-</body>
-</html>
