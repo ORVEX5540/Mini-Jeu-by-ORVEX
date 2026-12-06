@@ -29,7 +29,7 @@ body { background: #121212; color: #fff; display: flex; flex-direction: column; 
 .modal p { color: #ccc; margin-bottom: 20px; }
 .modal-btn { padding: 10px 20px; background: #2ecc71; color: #121212; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; margin-bottom: 12px; width: 100%; font-size: 1rem; }
 .modal-close { padding: 10px 20px; background: #3c4043; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; }
-#yt-wrap { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; bottom: 0; left: 0; }
+#yt-wrap { position: fixed; bottom: 82px; left: 78px; width: 200px; height: 113px; border-radius: 8px; overflow: hidden; border: 1px solid #333; z-index: 15; }
 </style>
 </head>
 <body>
@@ -56,19 +56,20 @@ window.onclick = (e) => { if (e.target === shopModal || e.target === settingsMod
 let ytPlayer, musicOn = true, started = false;
 function onYouTubeIframeAPIReady() {
 ytPlayer = new YT.Player('yt-player', {
+width: '200', height: '113',
 videoId: 'PaFHwTjy1yE',
-playerVars: { autoplay: 1, loop: 1, playlist: 'PaFHwTjy1yE', controls: 0 },
-events: { onReady: (e) => { e.target.setVolume(50); } }
+playerVars: { autoplay: 1, loop: 1, playlist: 'PaFHwTjy1yE', playsinline: 1 },
+events: { onReady: (e) => { e.target.setVolume(50); e.target.playVideo(); } }
 });
 }
 document.addEventListener('click', () => {
-if (!started && ytPlayer && ytPlayer.playVideo) { ytPlayer.playVideo(); started = true; }
+if (!started && ytPlayer && ytPlayer.playVideo) { ytPlayer.unMute(); ytPlayer.playVideo(); started = true; }
 }, { once: true });
 const musicBtn = document.getElementById('musicBtn');
 musicBtn.onclick = () => {
 if (!ytPlayer) return;
 musicOn = !musicOn;
-if (musicOn) { ytPlayer.playVideo(); musicBtn.textContent = '🎷 Musique Jazz : ON'; musicBtn.style.background = '#2ecc71'; }
+if (musicOn) { ytPlayer.unMute(); ytPlayer.playVideo(); musicBtn.textContent = '🎷 Musique Jazz : ON'; musicBtn.style.background = '#2ecc71'; }
 else { ytPlayer.pauseVideo(); musicBtn.textContent = '🔇 Musique Jazz : OFF'; musicBtn.style.background = '#e74c3c'; }
 };
 
