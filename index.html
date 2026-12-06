@@ -1,405 +1,81 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Roulette 1 - 32</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: #121212;
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            padding-left: 68px;
-            padding-bottom: 100px;
-            overflow-x: hidden;
-        }
-
-        .sidebar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 68px;
-            height: 100vh;
-            background-color: #202327;
-            border-right: 1px solid #2e3238;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            padding: 20px 0;
-            z-index: 20;
-        }
-
-        .sidebar-top, .sidebar-bottom {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 24px;
-        }
-
-        .nav-btn {
-            background: transparent;
-            border: none;
-            color: #e3e3e3;
-            cursor: pointer;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background-color 0.2s, transform 0.1s;
-        }
-
-        .nav-btn:hover {
-            background-color: #2f3339;
-        }
-
-        .nav-btn:active {
-            transform: scale(0.92);
-        }
-
-        .nav-btn svg {
-            width: 24px;
-            height: 24px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .header {
-            position: fixed;
-            top: 20px;
-            left: calc(50% + 34px);
-            transform: translateX(-50%);
-            background: #1e1e1e;
-            padding: 12px 25px;
-            border-radius: 30px;
-            border: 2px solid #f1c40f;
-            font-size: 1.3rem;
-            font-weight: bold;
-            box-shadow: 0 4px 15px rgba(241, 196, 15, 0.2);
-            z-index: 10;
-            white-space: nowrap;
-        }
-
-        .header span {
-            color: #f1c40f;
-        }
-
-        .wheel-container {
-            position: relative;
-            width: 340px;
-            height: 340px;
-            margin: 20px auto;
-        }
-
-        .pointer {
-            position: absolute;
-            top: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 0;
-            border-left: 15px solid transparent;
-            border-right: 15px solid transparent;
-            border-top: 30px solid #f1c40f;
-            z-index: 5;
-            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.5));
-        }
-
-        canvas {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            box-shadow: 0 0 25px rgba(0, 0, 0, 0.8), 0 0 0 8px #2c3e50;
-            transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
-        }
-
-        #message {
-            margin-top: 20px;
-            font-size: 1.2rem;
-            min-height: 30px;
-            text-align: center;
-            font-weight: bold;
-            padding: 0 15px;
-        }
-
-        .bottom-bar {
-            position: fixed;
-            bottom: 0;
-            left: 68px;
-            width: calc(100% - 68px);
-            background-color: #1e1e1e;
-            border-top: 2px solid #333;
-            padding: 15px 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 15px;
-            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.5);
-            z-index: 10;
-        }
-
-        .bottom-bar label {
-            font-size: 1rem;
-            color: #ccc;
-        }
-
-        .bottom-bar input {
-            width: 90px;
-            padding: 10px;
-            font-size: 1.1rem;
-            text-align: center;
-            border-radius: 8px;
-            border: 2px solid #444;
-            background-color: #2c2c2c;
-            color: white;
-            outline: none;
-        }
-
-        .bottom-bar input:focus {
-            border-color: #f1c40f;
-        }
-
-        .bottom-bar button {
-            padding: 10px 25px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            background-color: #2ecc71;
-            color: #121212;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background 0.2s, transform 0.1s;
-        }
-
-        .bottom-bar button:hover:not(:disabled) {
-            background-color: #27ae60;
-        }
-
-        .bottom-bar button:active:not(:disabled) {
-            transform: scale(0.96);
-        }
-
-        .bottom-bar button:disabled {
-            background-color: #555;
-            color: #888;
-            cursor: not-allowed;
-        }
-
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            z-index: 30;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        .modal {
-            background: #202327;
-            border: 1px solid #3c4043;
-            border-radius: 16px;
-            padding: 25px;
-            width: 90%;
-            max-width: 380px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-        }
-
-        .modal h2 {
-            margin-bottom: 12px;
-            color: #f1c40f;
-        }
-
-        .modal p {
-            color: #ccc;
-            margin-bottom: 20px;
-            line-height: 1.5;
-        }
-
-        .modal-close {
-            padding: 10px 20px;
-            background: #3c4043;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        .modal-close:hover {
-            background: #4e5357;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roulette 1 - 32</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+body { background: #121212; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding-left: 68px; padding-bottom: 100px; overflow-x: hidden; }
+.sidebar { position: fixed; top: 0; left: 0; width: 68px; height: 100vh; background: #202327; border-right: 1px solid #2e3238; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 20px 0; z-index: 20; }
+.nav-btn { background: transparent; border: none; color: #e3e3e3; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+.nav-btn:hover { background: #2f3339; }
+.nav-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.header { position: fixed; top: 20px; left: calc(50% + 34px); transform: translateX(-50%); background: #1e1e1e; padding: 12px 25px; border-radius: 30px; border: 2px solid #f1c40f; font-size: 1.3rem; font-weight: bold; z-index: 10; }
+.header span { color: #f1c40f; }
+.wheel-container { position: relative; width: 340px; height: 340px; margin: 20px auto; }
+.pointer { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); border-left: 15px solid transparent; border-right: 15px solid transparent; border-top: 30px solid #f1c40f; z-index: 5; }
+canvas { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 25px rgba(0,0,0,0.8), 0 0 0 8px #2c3e50; transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
+#message { margin-top: 20px; font-size: 1.2rem; min-height: 30px; text-align: center; font-weight: bold; }
+.bottom-bar { position: fixed; bottom: 0; left: 68px; width: calc(100% - 68px); background: #1e1e1e; border-top: 2px solid #333; padding: 15px 20px; display: flex; justify-content: center; align-items: center; gap: 15px; z-index: 10; }
+.bottom-bar input { width: 90px; padding: 10px; font-size: 1.1rem; text-align: center; border-radius: 8px; border: 2px solid #444; background: #2c2c2c; color: #fff; }
+.bottom-bar button { padding: 10px 25px; font-size: 1.1rem; font-weight: bold; background: #2ecc71; color: #121212; border: none; border-radius: 8px; cursor: pointer; }
+.bottom-bar button:disabled { background: #555; color: #888; }
+.modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 30; align-items: center; justify-content: center; }
+.modal-overlay.active { display: flex; }
+.modal { background: #202327; border: 1px solid #3c4043; border-radius: 16px; padding: 25px; width: 90%; max-width: 380px; text-align: center; }
+.modal h2 { margin-bottom: 12px; color: #f1c40f; }
+.modal p { color: #ccc; margin-bottom: 20px; }
+.modal-close { padding: 10px 20px; background: #3c4043; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+</style>
 </head>
 <body>
-
-    <aside class="sidebar">
-        <div class="sidebar-top">
-            <button class="nav-btn" id="shopBtn" title="Boutique">
-                <svg viewBox="0 0 24 24">
-                    <path d="M3 9l2-5h14l2 5"></path>
-                    <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"></path>
-                    <path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"></path>
-                    <path d="M10 21v-5a2 2 0 0 1 4 0v5"></path>
-                </svg>
-            </button>
-        </div>
-
-        <div class="sidebar-bottom">
-            <button class="nav-btn" id="settingsBtn" title="Paramètres">
-                <svg viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="3"></circle>
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                </svg>
-            </button>
-        </div>
-    </aside>
-
-    <div class="modal-overlay" id="shopModal">
-        <div class="modal">
-            <h2>🏪 Boutique</h2>
-            <p>Dépensez vos crédits gagnés à la roulette ici ! (Bientôt disponible)</p>
-            <button class="modal-close" onclick="closeModals()">Fermer</button>
-        </div>
-    </div>
-
-    <div class="modal-overlay" id="settingsModal">
-        <div class="modal">
-            <h2>⚙️ Paramètres</h2>
-            <p>Ajustez les options de votre jeu de roulette.</p>
-            <button class="modal-close" onclick="closeModals()">Fermer</button>
-        </div>
-    </div>
-
-    <div class="header">
-        Crédits : <span id="credits">0</span>
-    </div>
-
-    <div class="wheel-container">
-        <div class="pointer"></div>
-        <canvas id="wheel" width="500" height="500"></canvas>
-    </div>
-
-    <div id="message">Choisissez un numéro entre 1 et 32 en bas !</div>
-
-    <div class="bottom-bar">
-        <label for="betNumber">Votre numéro (1-32) :</label>
-        <input type="number" id="betNumber" min="1" max="32" placeholder="1-32">
-        <button id="spinBtn">Lancer la roue</button>
-    </div>
-
-    <script>
-        const canvas = document.getElementById('wheel');
-        const ctx = canvas.getContext('2d');
-        const spinBtn = document.getElementById('spinBtn');
-        const betInput = document.getElementById('betNumber');
-        const messageEl = document.getElementById('message');
-        const creditsEl = document.getElementById('credits');
-
-        const shopBtn = document.getElementById('shopBtn');
-        const settingsBtn = document.getElementById('settingsBtn');
-        const shopModal = document.getElementById('shopModal');
-        const settingsModal = document.getElementById('settingsModal');
-
-        shopBtn.addEventListener('click', () => shopModal.classList.add('active'));
-        settingsBtn.addEventListener('click', () => settingsModal.classList.add('active'));
-function closeModals() {
-shopModal.classList.remove('active');
-settingsModal.classList.remove('active');
-}
-window.addEventListener('click', (e) => {
-if (e.target === shopModal || e.target === settingsModal) {
-closeModals();
-}
-});
-const totalSegments = 32;
-const arcSize = (2 * Math.PI) / totalSegments;
-let currentRotation = 0;
-let credits = 0;
-let isSpinning = false;
-function drawWheel() {
-const centerX = canvas.width / 2;
-const centerY = canvas.height / 2;
-const radius = canvas.width / 2;
+<aside class="sidebar">
+<button class="nav-btn" id="shopBtn" title="Boutique"><svg viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M10 21v-5a2 2 0 0 1 4 0v5"/></svg></button>
+<button class="nav-btn" id="settingsBtn" title="Paramètres"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+</aside>
+<div class="modal-overlay" id="shopModal"><div class="modal"><h2>🏪 Boutique</h2><p>Dépensez vos crédits gagnés ici ! (Bientôt disponible)</p><button class="modal-close" onclick="closeModals()">Fermer</button></div></div>
+<div class="modal-overlay" id="settingsModal"><div class="modal"><h2>⚙️ Paramètres</h2><p>Options du jeu de roulette.</p><button class="modal-close" onclick="closeModals()">Fermer</button></div></div>
+<div class="header">Crédits : <span id="credits">0</span></div>
+<div class="wheel-container"><div class="pointer"></div><canvas id="wheel" width="500" height="500"></canvas></div>
+<div id="message">Choisissez un numéro entre 1 et 32 en bas !</div>
+<div class="bottom-bar"><label for="betNumber">Votre numéro (1-32) :</label><input type="number" id="betNumber" min="1" max="32" placeholder="1-32"><button id="spinBtn">Lancer la roue</button></div>
+<script>
+const canvas = document.getElementById('wheel'), ctx = canvas.getContext('2d');
+const spinBtn = document.getElementById('spinBtn'), betInput = document.getElementById('betNumber');
+const messageEl = document.getElementById('message'), creditsEl = document.getElementById('credits');
+const shopModal = document.getElementById('shopModal'), settingsModal = document.getElementById('settingsModal');
+document.getElementById('shopBtn').onclick = () => shopModal.classList.add('active');
+document.getElementById('settingsBtn').onclick = () => settingsModal.classList.add('active');
+function closeModals() { shopModal.classList.remove('active'); settingsModal.classList.remove('active'); }
+window.onclick = (e) => { if (e.target === shopModal || e.target === settingsModal) closeModals(); };
+const totalSegments = 32, arcSize = (2 * Math.PI) / totalSegments;
+let currentRotation = 0, credits = 0, isSpinning = false;
 for (let i = 0; i < totalSegments; i++) {
-const angle = i * arcSize;
-const number = i + 1;
-ctx.beginPath();
-ctx.moveTo(centerX, centerY);
-ctx.arc(centerX, centerY, radius, angle, angle + arcSize);
-ctx.fillStyle = (i % 2 === 0) ? '#e74c3c' : '#2c3e50';
-ctx.fill();
-ctx.lineWidth = 2;
-ctx.strokeStyle = '#121212';
-ctx.stroke();
-ctx.save();
-ctx.translate(centerX, centerY);
-ctx.rotate(angle + arcSize / 2);
-ctx.textAlign = "right";
-ctx.fillStyle = "#ffffff";
-ctx.font = "bold 18px Arial";
-ctx.fillText(number.toString(), radius - 20, 6);
-ctx.restore();
+const angle = i * arcSize, r = canvas.width / 2;
+ctx.beginPath(); ctx.moveTo(r, r); ctx.arc(r, r, r, angle, angle + arcSize);
+ctx.fillStyle = (i % 2 === 0) ? '#e74c3c' : '#2c3e50'; ctx.fill();
+ctx.lineWidth = 2; ctx.strokeStyle = '#121212'; ctx.stroke();
+ctx.save(); ctx.translate(r, r); ctx.rotate(angle + arcSize / 2);
+ctx.textAlign = "right"; ctx.fillStyle = "#fff"; ctx.font = "bold 18px Arial";
+ctx.fillText((i + 1).toString(), r - 20, 6); ctx.restore();
 }
-}
-drawWheel();
-spinBtn.addEventListener('click', () => {
+spinBtn.onclick = () => {
 if (isSpinning) return;
-const chosenNumber = parseInt(betInput.value);
-if (isNaN(chosenNumber) || chosenNumber < 1 || chosenNumber > 32) {
-messageEl.style.color = '#e74c3c';
-messageEl.textContent = '⚠️ Entrez un numéro valide entre 1 et 32 !';
-return;
-}
-isSpinning = true;
-spinBtn.disabled = true;
-betInput.disabled = true;
-messageEl.style.color = '#ffffff';
-messageEl.textContent = 'La roue tourne...';
-const winningNumber = Math.floor(Math.random() * totalSegments) + 1;
-const winningIndex = winningNumber - 1;
-const segmentAngleDeg = 360 / totalSegments;
-const targetAngle = 270 - (winningIndex * segmentAngleDeg + segmentAngleDeg / 2);
-const currentMod = currentRotation % 360;
-let delta = (targetAngle - currentMod + 360) % 360;
-currentRotation += 1800 + delta;
-canvas.style.transform = rotate(${currentRotation}deg);
+const chosen = parseInt(betInput.value);
+if (isNaN(chosen) || chosen < 1 || chosen > 32) { messageEl.style.color = '#e74c3c'; messageEl.textContent = '⚠️ Entrez un numéro entre 1 et 32 !'; return; }
+isSpinning = true; spinBtn.disabled = true; betInput.disabled = true;
+messageEl.style.color = '#fff'; messageEl.textContent = 'La roue tourne...';
+const win = Math.floor(Math.random() * totalSegments) + 1;
+const deg = 360 / totalSegments, target = 270 - ((win - 1) * deg + deg / 2);
+currentRotation += 1800 + ((target - (currentRotation % 360) + 360) % 360);
+canvas.style.transform = `rotate(${currentRotation}deg)`;
 setTimeout(() => {
-isSpinning = false;
-spinBtn.disabled = false;
-betInput.disabled = false;
-if (chosenNumber === winningNumber) {
-credits += 100;
-creditsEl.textContent = credits;
-messageEl.style.color = '#2ecc71';
-messageEl.textContent = 🎉 Bravo ! C'est tombé sur le ${winningNumber} ! Vous gagnez 100 crédits !;
-} else {
-messageEl.style.color = '#e74c3c';
-messageEl.textContent = Perdu ! La roue s'est arrêtée sur le ${winningNumber}.;
-}
+isSpinning = false; spinBtn.disabled = false; betInput.disabled = false;
+if (chosen === win) { credits += 100; creditsEl.textContent = credits; messageEl.style.color = '#2ecc71'; messageEl.textContent = `🎉 Bravo ! C'est le ${win} ! +100 crédits !`; }
+else { messageEl.style.color = '#e74c3c'; messageEl.textContent = `Perdu ! C'est tombé sur le ${win}.`; }
 }, 4000);
-});
+};
+</script>
+</body>
+</html>
