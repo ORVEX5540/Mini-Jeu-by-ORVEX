@@ -5,195 +5,159 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Roue de la Fortune (1-32)</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #1a1a2e;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-        }
-        .credits {
-            position: fixed;
-            top: 15px;
-            left: 15px;
-            font-size: 16px;
-            color: #ffd700;
-            font-weight: bold;
-            border: 2px solid #ffd700;
-            background-color: rgba(255, 215, 0, 0.1);
-            padding: 8px 14px;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
-            z-index: 100;
-        }
-        .wheel-container {
-            position: relative;
-            width: 320px;
-            height: 320px;
-            margin: 20px;
-        }
-        .pointer {
-            position: absolute;
-            top: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 0;
-            border-left: 15px solid transparent;
-            border-right: 15px solid transparent;
-            border-top: 25px solid #ff4757;
-            z-index: 10;
-        }
-        canvas {
-            border-radius: 50%;
-            box-shadow: 0 0 20px rgba(0,0,0,0.5);
-            transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
-        }
-        .controls {
-            margin-top: 20px;
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-        input, button {
-            padding: 10px 15px;
-            font-size: 16px;
-            border-radius: 5px;
-            border: none;
-        }
-        input {
-            width: 80px;
-            text-align: center;
-        }
-        button {
-            background-color: #2ed573;
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        button:disabled {
-            background-color: #57606f;
-            cursor: not-allowed;
-        }
-        #message {
-            margin-top: 20px;
-            font-size: 18px;
-            min-height: 27px;
-            font-weight: bold;
-            text-align: center;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; background: #141414; color: #fff; display: flex; min-height: 100vh; overflow: hidden; }
+        .sidebar { width: 56px; background: #212226; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 20px 0; border-right: 1px solid #2c2d32; }
+        .sidebar-btn { background: none; border: none; color: #d1d5db; cursor: pointer; padding: 10px; border-radius: 8px; }
+        .sidebar-btn:hover { background: #2f3136; color: #fff; }
+        .main-content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 25px 20px 40px; }
+        .credits-box { border: 2px solid #f1c40f; background: #2c2614; color: #f1c40f; font-size: 16px; font-weight: bold; padding: 10px 28px; border-radius: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+        .center-stage { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+        .wheel-container { position: relative; width: 340px; height: 340px; }
+        .pointer { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); border-left: 13px solid transparent; border-right: 13px solid transparent; border-top: 24px solid #f1c40f; z-index: 10; }
+        canvas { border-radius: 50%; border: 4px solid #2b2d31; box-shadow: 0 0 25px rgba(0,0,0,0.7); transition: transform 4s cubic-bezier(0.15, 0.85, 0.2, 1); }
+        #message { font-size: 16px; font-weight: bold; min-height: 24px; text-align: center; }
+        .bottom-controls { display: flex; align-items: center; gap: 12px; }
+        input { background: #26272b; border: 1px solid #3f4147; color: #fff; font-size: 15px; font-weight: bold; width: 75px; padding: 10px; border-radius: 6px; text-align: center; }
+        .spin-btn { background: #27ae60; color: #111; font-size: 15px; font-weight: bold; padding: 11px 22px; border: none; border-radius: 6px; cursor: pointer; }
+        .spin-btn:hover:not(:disabled) { background: #2ecc71; }
+        .spin-btn:disabled { background: #4b5563; color: #9ca3af; cursor: not-allowed; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); align-items: center; justify-content: center; z-index: 50; }
+        .modal.active { display: flex; }
+        .modal-content { background: #212226; border: 1px solid #3f4147; padding: 24px; border-radius: 12px; width: 300px; text-align: center; }
+        .modal-content h3 { margin-bottom: 12px; color: #f1c40f; }
+        .modal-content p { font-size: 14px; color: #d1d5db; margin-bottom: 20px; }
+        .modal-btn { padding: 8px 16px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin: 0 5px; }
+        .btn-gold { background: #f1c40f; color: #141414; }
+        .btn-close { background: #3f4147; color: #fff; }
     </style>
 </head>
 <body>
+    <aside class="sidebar">
+        <button class="sidebar-btn" id="shop-btn" title="Boutique">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </button>
+        <button class="sidebar-btn" id="settings-btn" title="Paramètres">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+    </aside>
 
-    <div class="credits">Crédits : <span id="credit-count">50</span> 💰</div>
+    <main class="main-content">
+        <div class="credits-box">Crédits : <span id="credit-count">100</span></div>
+        <div class="center-stage">
+            <div class="wheel-container">
+                <div class="pointer"></div>
+                <canvas id="wheel" width="340" height="340"></canvas>
+            </div>
+            <div id="message">Choisissez un numéro et lancez la roue !</div>
+        </div>
+        <div class="bottom-controls">
+            <label for="bet-number">Votre numéro (1-32) :</label>
+            <input type="number" id="bet-number" min="1" max="32" value="7">
+            <button class="spin-btn" id="spin-btn">Lancer la roue</button>
+        </div>
+    </main>
 
-    <div class="wheel-container">
-        <div class="pointer"></div>
-        <canvas id="wheel" width="320" height="320"></canvas>
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h3 id="modal-title">Boutique</h3>
+            <p id="modal-desc"></p>
+            <button class="modal-btn btn-gold" id="modal-action-btn"></button>
+            <button class="modal-btn btn-close" id="modal-close-btn">Fermer</button>
+        </div>
     </div>
-
-    <div class="controls">
-        <label for="bet-number">Votre chiffre (1-32) :</label>
-        <input type="number" id="bet-number" min="1" max="32" value="1">
-        <button id="spin-btn">Tourner (10 crédits)</button>
-    </div>
-
-    <div id="message">Choisissez un nombre et lancez la roue !</div>
 
     <script>
-        const canvas = document.getElementById('wheel');
-        const ctx = canvas.getContext('2d');
-        const spinBtn = document.getElementById('spin-btn');
-        const betInput = document.getElementById('bet-number');
-        const creditDisplay = document.getElementById('credit-count');
-        const messageDisplay = document.getElementById('message');
+        const canvas = document.getElementById('wheel'), ctx = canvas.getContext('2d');
+        const spinBtn = document.getElementById('spin-btn'), betInput = document.getElementById('bet-number');
+        const creditDisplay = document.getElementById('credit-count'), messageDisplay = document.getElementById('message');
+        const totalSegments = 32, arc = (2 * Math.PI) / totalSegments;
+        let credits = parseInt(localStorage.getItem('wheelCredits')) || 100, currentRotation = 0, isSpinning = false;
+        creditDisplay.textContent = credits;
 
-        const totalSegments = 32;
-        const arc = (2 * Math.PI) / totalSegments;
-        let credits = 50;
-        let currentRotation = 0;
-        let isSpinning = false;
-
-        function drawWheel() {
-            for (let i = 0; i < totalSegments; i++) {
-                const angle = i * arc;
-                ctx.beginPath();
-                ctx.fillStyle = i % 2 === 0 ? '#0f3460' : '#16213e';
-                if (i === 0) ctx.fillStyle = '#e94560';
-                ctx.moveTo(160, 160);
-                ctx.arc(160, 160, 160, angle, angle + arc);
-                ctx.fill();
-                ctx.stroke();
-
-                ctx.save();
-                ctx.translate(160, 160);
-                ctx.rotate(angle + arc / 2);
-                ctx.textAlign = "right";
-                ctx.fillStyle = "#fff";
-                ctx.font = "bold 12px Arial";
-                ctx.fillText(i + 1, 145, 4);
-                ctx.restore();
-            }
+        function updateCredits(amount) {
+            credits = amount;
+            creditDisplay.textContent = credits;
+            localStorage.setItem('wheelCredits', credits);
         }
 
-        drawWheel();
+        for (let i = 0; i < totalSegments; i++) {
+            const angle = i * arc;
+            ctx.beginPath();
+            ctx.fillStyle = i % 2 === 0 ? '#e74c3c' : '#2c313a';
+            ctx.moveTo(170, 170);
+            ctx.arc(170, 170, 170, angle, angle + arc);
+            ctx.fill();
+            ctx.strokeStyle = '#18191c';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            ctx.save();
+            ctx.translate(170, 170);
+            ctx.rotate(angle + arc / 2);
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#fff";
+            ctx.font = "bold 11px Arial";
+            ctx.fillText(i + 1, 156, 4);
+            ctx.restore();
+        }
 
         spinBtn.addEventListener('click', () => {
             if (isSpinning) return;
-
             const chosenNumber = parseInt(betInput.value);
             if (isNaN(chosenNumber) || chosenNumber < 1 || chosenNumber > 32) {
-                messageDisplay.textContent = "⚠️ Choisissez un nombre valide entre 1 et 32.";
-                messageDisplay.style.color = "#ffa502";
+                messageDisplay.textContent = "⚠️ Choisissez un numéro valide entre 1 et 32.";
+                messageDisplay.style.color = "#f1c40f";
                 return;
             }
-
             if (credits < 10) {
-                messageDisplay.textContent = "❌ Vous n'avez plus assez de crédits !";
-                messageDisplay.style.color = "#ff4757";
+                messageDisplay.textContent = "❌ Crédits insuffisants ! Cliquez sur l'icône en haut à gauche.";
+                messageDisplay.style.color = "#e74c3c";
                 return;
             }
-
-            credits -= 10;
-            creditDisplay.textContent = credits;
+            updateCredits(credits - 10);
             isSpinning = true;
             spinBtn.disabled = true;
             messageDisplay.textContent = "La roue tourne...";
-            messageDisplay.style.color = "white";
+            messageDisplay.style.color = "#fff";
 
             const winningNumber = Math.floor(Math.random() * 32) + 1;
             const segmentAngle = 360 / totalSegments;
-            
             const targetAngle = 270 - ((winningNumber - 1) * segmentAngle) - (segmentAngle / 2);
-            const extraSpins = 360 * 5;
-            
-            const currentMod = currentRotation % 360;
-            let rotationDelta = targetAngle - currentMod;
+            let rotationDelta = targetAngle - (currentRotation % 360);
             if (rotationDelta < 0) rotationDelta += 360;
-            
-            currentRotation += extraSpins + rotationDelta;
+            currentRotation += (360 * 6) + rotationDelta;
             canvas.style.transform = `rotate(${currentRotation}deg)`;
 
             setTimeout(() => {
                 isSpinning = false;
                 spinBtn.disabled = false;
-
                 if (winningNumber === chosenNumber) {
-                    credits += 100;
-                    creditDisplay.textContent = credits;
-                    messageDisplay.textContent = `🎉 BRAVO ! C'est tombé sur le ${winningNumber} ! Vous gagnez 100 crédits !`;
-                    messageDisplay.style.color = "#2ed573";
+                    updateCredits(credits + 100);
+                    messageDisplay.textContent = `🎉 Bravo ! C'est le ${winningNumber} ! +100 crédits !`;
+                    messageDisplay.style.color = "#2ecc71";
                 } else {
-                    messageDisplay.textContent = `Dommage ! C'est tombé sur le ${winningNumber}. Réessayez !`;
-                    messageDisplay.style.color = "#ff6b81";
+                    messageDisplay.textContent = `Dommage ! C'est tombé sur le ${winningNumber}.`;
+                    messageDisplay.style.color = "#e74c3c";
                 }
             }, 4000);
         });
-    </script>
-</body>
-</html>
+
+        const modal = document.getElementById('modal'), modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc'), modalActionBtn = document.getElementById('modal-action-btn');
+        let modalMode = 'shop';
+
+        document.getElementById('shop-btn').onclick = () => {
+            modalMode = 'shop'; modalTitle.textContent = 'Boutique';
+            modalDesc.textContent = 'Besoin de crédits pour continuer à jouer ?';
+            modalActionBtn.textContent = '+50 Crédits gratuits'; modal.classList.add('active');
+        };
+        document.getElementById('settings-btn').onclick = () => {
+            modalMode = 'settings'; modalTitle.textContent = 'Paramètres';
+            modalDesc.textContent = 'Réinitialiser votre solde à 100 crédits de départ ?';
+            modalActionBtn.textContent = 'Réinitialiser (100)'; modal.classList.add('active');
+        };
+        modalActionBtn.onclick = () => {
+            updateCredits(modalMode === 'shop' ? credits + 50 : 100);
+            modal.classList.remove('active');
+        };
+document.getElementById('modal-close-btn').onclick = () => modal.classList.remove('active');
