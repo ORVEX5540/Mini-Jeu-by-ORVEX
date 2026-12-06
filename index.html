@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8"><title>Mini-Jeux by ORVEX</title>
 <style>
-:root{--bg:#141414;--sb:#202124;--bd:#2c2d32;--tx:#fff;--hv:#303134;--ib:#26272b;--cb:#2c2614;--cc:#f1c40f}
-body.light{--bg:#f4f6f8;--sb:#fff;--bd:#dcdfe4;--tx:#1a1a1a;--hv:#e8eaed;--ib:#fff;--cb:#fff8db;--cc:#b78a00}
+:root{--bg:#141414;--sb:#202124;--bd:#2c2d32;--tx:#fff;--hv:#303134;--ib:#26272b;--cb:#2c2614;--cc:#f1c40f;--fd:#000;--sp:#fff}
+body.light{--bg:#f4f6f8;--sb:#fff;--bd:#dcdfe4;--tx:#1a1a1a;--hv:#e8eaed;--ib:#fff;--cb:#fff8db;--cc:#b78a00;--fd:#fff;--sp:#141414}
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
 body{background:var(--bg);color:var(--tx);display:flex;height:100vh;overflow:hidden;transition:.2s}
-.sb{width:64px;background:var(--sb);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:20px 0;border-right:1px solid var(--bd)}
+.sb{width:64px;background:var(--sb);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:20px 0;border-right:1px solid var(--bd);z-index:10}
 .g{font-size:26px;font-weight:900;background:linear-gradient(135deg,#4285F4,#34A853,#FBBC05,#EA4335);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:20px}
 .ic{background:0;border:0;color:var(--tx);cursor:pointer;padding:10px;border-radius:50%;font-size:20px}
 .ic:hover{background:var(--hv)}
@@ -21,107 +21,103 @@ body{background:var(--bg);color:var(--tx);display:flex;height:100vh;overflow:hid
 canvas{border-radius:50%;border:4px solid var(--bd);transition:transform 4s cubic-bezier(.15,.85,.2,1)}
 .arr{position:absolute;background:var(--ib);border:1px solid var(--bd);color:var(--tx);width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
 .arr:hover{background:var(--hv);transform:scale(1.08)}
-.arr-r{right:15px}
-.arr-l{left:15px}
+.arr-r{right:15px}.arr-l{left:15px}
 .coin{width:140px;height:140px;border-radius:50%;background:#f1c40f;border:6px solid #b7950b;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#2c2614;transition:transform .6s}
 .flip{transform:rotateY(720deg)}
-.cmb{margin-top:16px;font-weight:900;color:#f39c12;font-size:15px;min-height:20px;letter-spacing:.5px}
+.cmb{margin-top:16px;font-weight:900;color:#f39c12;font-size:15px;min-height:20px}
 .msg{font-weight:bold;min-height:24px;margin-bottom:15px;text-align:center}
 .ctl{display:flex;align-items:center;gap:12px}
 input{background:var(--ib);border:1px solid var(--bd);color:var(--tx);font-weight:bold;width:70px;padding:10px;border-radius:6px;text-align:center}
 .btn{background:#27ae60;color:#fff;font-weight:bold;padding:11px 22px;border:0;border-radius:6px;cursor:pointer}
 .btn:disabled{background:#6b7280;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;width:100%;max-width:440px;margin:auto 0}
+.item{background:var(--sb);border:1px solid var(--bd);padding:18px;border-radius:12px;text-align:center}
+.item h4{margin-bottom:8px}.item p{font-size:13px;opacity:.75;margin-bottom:12px}
 .mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);align-items:center;justify-content:center;z-index:50}
 .mod.act{display:flex}
 .box{background:var(--sb);border:1px solid var(--bd);padding:24px;border-radius:12px;width:280px;text-align:center}
 .mb{display:block;width:100%;padding:10px;margin-top:10px;border:1px solid var(--bd);border-radius:8px;font-weight:bold;cursor:pointer;background:var(--ib);color:var(--tx)}
+.fade{position:fixed;inset:0;background:var(--fd);opacity:0;pointer-events:none;transition:opacity .45s;z-index:100}
+.fade.on{opacity:1;pointer-events:all}
+.ld{position:fixed;bottom:28px;right:28px;width:36px;height:36px;border:4px solid rgba(128,128,128,.3);border-top-color:var(--sp);border-radius:50%;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
 <aside class="sb">
-    <div style="text-align:center"><div class="g">G</div><button class="ic">$</button></div>
+    <div style="text-align:center"><div class="g">G</div><button class="ic" id="sb-shop">$</button></div>
     <button class="ic" id="set">⚙️</button>
 </aside>
 <main class="main">
     <div class="cr">Crédits : <span id="cr">0</span></div>
     <div class="view" id="g1">
-        <div class="stage">
-            <div class="wb"><div class="pt"></div><canvas id="w" width="320" height="320"></canvas></div>
-            <button class="arr arr-r" id="to2" title="Jeu suivant">➔</button>
-        </div>
+        <div class="stage"><div class="wb"><div class="pt"></div><canvas id="w" width="320" height="320"></canvas></div><button class="arr arr-r" id="to2">➔</button></div>
         <div class="msg" id="m1">Choisissez un numéro et lancez la roue !</div>
-        <div class="ctl">
-            <label>Numéro (1-32) :</label><input type="number" id="bet" min="1" max="32" value="7">
-            <button class="btn" id="spin">Lancer la roue</button>
-        </div>
+        <div class="ctl"><label>Numéro (1-32) :</label><input type="number" id="bet" min="1" max="32" value="7"><button class="btn" id="spin">Lancer la roue</button></div>
     </div>
     <div class="view hid" id="g2">
-        <div class="stage">
-            <button class="arr arr-l" id="to1" title="Retour à la roue">⬅</button>
-            <div class="coin" id="coin">PILE</div>
-            <div class="cmb" id="cmb"></div>
-        </div>
+        <div class="stage"><button class="arr arr-l" id="to1">⬅</button><div class="coin" id="coin">PILE</div><div class="cmb" id="cmb"></div></div>
         <div class="msg" id="m2">Mise : 15 crédits • Gain : 20 crédits</div>
-        <div class="ctl">
-            <button class="btn" id="bp">PILE (15)</button><button class="btn" id="bf">FACE (15)</button>
+        <div class="ctl"><button class="btn" id="bp">PILE (15)</button><button class="btn" id="bf">FACE (15)</button></div>
+    </div>
+    <div class="view hid" id="shop">
+        <h2 style="margin-top:15px">🛒 Boutique ORVEX</h2>
+        <div class="grid">
+            <div class="item"><h4>Badge VIP</h4><p>Titre exclusif</p><button class="btn" onclick="buy(200,'Badge VIP')">200 Crédits</button></div>
+            <div class="item"><h4>Couronne d'Or</h4><p>Symbole royal</p><button class="btn" onclick="buy(500,'Couronne d\'Or')">500 Crédits</button></div>
         </div>
+        <div class="msg" id="ms">Dépensez vos crédits ici !</div>
+        <button class="btn" id="back">⬅ Retour</button>
     </div>
 </main>
-<div class="mod" id="mod">
-    <div class="box">
-        <h3>Paramètres</h3>
-        <button class="mb" id="thm">☀️ Mode clair</button>
-        <button class="mb" id="cls">Fermer</button>
-    </div>
-</div>
+<div class="fade" id="fade"><div class="ld"></div></div>
+<div class="mod" id="mod"><div class="box"><h3>Paramètres</h3><button class="mb" id="thm">☀️ Mode clair</button><button class="mb" id="cls">Fermer</button></div></div>
 <script>
-const c=document.getElementById('w'),ctx=c.getContext('2d'),spin=document.getElementById('spin'),bet=document.getElementById('bet'),cr=document.getElementById('cr'),m1=document.getElementById('m1'),arc=Math.PI/16;
-let credits=parseInt(localStorage.getItem('wheelCredits'))||0,rot=0,busy=0;cr.textContent=credits;
-function add(n){credits+=n;cr.textContent=credits;localStorage.setItem('wheelCredits',credits)}
+const $=id=>document.getElementById(id),c=$('w'),ctx=c.getContext('2d'),arc=Math.PI/16;
+let credits=parseInt(localStorage.getItem('wheelCredits'))||0,rot=0,busy=0,streak=0;$('cr').textContent=credits;
+function add(n){credits+=n;$('cr').textContent=credits;localStorage.setItem('wheelCredits',credits)}
 for(let i=0;i<32;i++){
     const a=i*arc;ctx.beginPath();ctx.fillStyle=i%2?'#2c313a':'#e74c3c';ctx.moveTo(160,160);ctx.arc(160,160,160,a,a+arc);ctx.fill();ctx.stroke();
     ctx.save();ctx.translate(160,160);ctx.rotate(a+arc/2);ctx.textAlign="right";ctx.fillStyle="#fff";ctx.font="bold 11px sans-serif";ctx.fillText(i+1,146,4);ctx.restore();
 }
-spin.onclick=()=>{
-    if(busy)return;const n=parseInt(bet.value);
-    if(isNaN(n)||n<1||n>32){m1.textContent="⚠️ Numéro invalide";m1.style.color="#e6b800";return}
-    busy=1;spin.disabled=1;m1.textContent="La roue tourne...";m1.style.color="";
+$('spin').onclick=()=>{
+    if(busy)return;const n=parseInt($('bet').value);
+    if(isNaN(n)||n<1||n>32){$('m1').textContent="⚠️ Numéro invalide";$('m1').style.color="#e6b800";return}
+    busy=1;$('spin').disabled=1;$('m1').textContent="La roue tourne...";$('m1').style.color="";
     const win=Math.floor(Math.random()*32)+1,seg=360/32,tgt=270-((win-1)*seg)-(seg/2);
     let d=tgt-(rot%360);if(d<0)d+=360;rot+=2160+d;c.style.transform=`rotate(${rot}deg)`;
     setTimeout(()=>{
-        busy=0;spin.disabled=0;
-        if(win===n){add(100);m1.textContent=`🎉 Bravo ! ${win} (+100 crédits)`;m1.style.color="#2ecc71"}
-        else{m1.textContent=`Dommage ! Tombé sur le ${win}`;m1.style.color="#e74c3c"}
+        busy=0;$('spin').disabled=0;
+        if(win===n){add(100);$('m1').textContent=`🎉 Bravo ! ${win} (+100 crédits)`;$('m1').style.color="#2ecc71"}
+        else{$('m1').textContent=`Dommage ! Tombé sur le ${win}`;$('m1').style.color="#e74c3c"}
     },4000);
 };
-const g1=document.getElementById('g1'),g2=document.getElementById('g2'),coin=document.getElementById('coin'),m2=document.getElementById('m2'),bp=document.getElementById('bp'),bf=document.getElementById('bf'),cmb=document.getElementById('cmb');
-let streak=0;
-document.getElementById('to2').onclick=()=>{if(!busy){g1.classList.add('hid');g2.classList.remove('hid')}};
-document.getElementById('to1').onclick=()=>{if(!busy){g2.classList.add('hid');g1.classList.remove('hid')}};
+$('to2').onclick=()=>{if(!busy){$('g1').classList.add('hid');$('g2').classList.remove('hid')}};
+$('to1').onclick=()=>{if(!busy){$('g2').classList.add('hid');$('g1').classList.remove('hid')}};
 function flip(ch){
-    if(busy)return;
-    if(credits<15){m2.textContent="❌ Pas assez de crédits (15 requis) !";m2.style.color="#e74c3c";return}
-    add(-15);busy=1;bp.disabled=bf.disabled=1;coin.classList.add('flip');m2.textContent="Lancer...";m2.style.color="";
+    if(busy)return;if(credits<15){$('m2').textContent="❌ 15 crédits requis !";$('m2').style.color="#e74c3c";return}
+    add(-15);busy=1;$('bp').disabled=$('bf').disabled=1;$('coin').classList.add('flip');$('m2').textContent="Lancer...";$('m2').style.color="";
     setTimeout(()=>{
-        coin.classList.remove('flip');const r=Math.random()<.5?'PILE':'FACE';coin.textContent=r;busy=0;bp.disabled=bf.disabled=0;
+        $('coin').classList.remove('flip');const r=Math.random()<.5?'PILE':'FACE';$('coin').textContent=r;busy=0;$('bp').disabled=$('bf').disabled=0;
         if(r===ch){
-            streak=Math.min(streak+1,5);
-            const gain=20+(streak-1)*5;
-            add(gain);
-            const lbl=streak>1?` • 🔥 Combot X${streak}${streak===5?' (MAX)':''}`:'';
-            cmb.textContent=streak>1?`🔥 Combot X${streak}${streak===5?' MAX':''}`:'';
-            m2.textContent=`🎉 Gagné ! ${r} (+${gain} crédits)${lbl}`;m2.style.color="#2ecc71";
-        }else{
-            streak=0;cmb.textContent='';
-            m2.textContent=`Perdu ! Tombé sur ${r}`;m2.style.color="#e74c3c";
-        }
+            streak=Math.min(streak+1,5);const g=20+(streak-1)*5;add(g);
+            $('cmb').textContent=streak>1?`🔥 Combot X${streak}${streak===5?' MAX':''}`:'';
+            $('m2').textContent=`🎉 Gagné ! ${r} (+${g} crédits)`;$('m2').style.color="#2ecc71";
+        }else{streak=0;$('cmb').textContent='';$('m2').textContent=`Perdu ! Tombé sur ${r}`;$('m2').style.color="#e74c3c"}
     },600);
 }
-bp.onclick=()=>flip('PILE');bf.onclick=()=>flip('FACE');
-const mod=document.getElementById('mod'),thm=document.getElementById('thm');
-document.getElementById('set').onclick=()=>mod.classList.add('act');
-document.getElementById('cls').onclick=()=>mod.classList.remove('act');
-thm.onclick=()=>{const l=document.body.classList.toggle('light');thm.textContent=l?'🌙 Mode sombre':'☀️ Mode clair'};
+$('bp').onclick=()=>flip('PILE');$('bf').onclick=()=>flip('FACE');
+$('sb-shop').onclick=()=>{
+    if(busy||!$('shop').classList.contains('hid'))return;busy=1;$('fade').classList.add('on');
+    setTimeout(()=>{$('g1').classList.add('hid');$('g2').classList.add('hid');$('shop').classList.remove('hid');$('fade').classList.remove('on');busy=0},3450);
+};
+$('back').onclick=()=>{$('shop').classList.add('hid');$('g1').classList.remove('hid')};
+function buy(cost,name){
+    if(credits<cost){$('ms').textContent=`❌ Manque ${cost-credits} crédits !`;$('ms').style.color="#e74c3c";return}
+    add(-cost);$('ms').textContent=`✅ Acheté : ${name} !`;$('ms').style.color="#2ecc71";
+}
+$('set').onclick=()=>$('mod').classList.add('act');$('cls').onclick=()=>$('mod').classList.remove('act');
+$('thm').onclick=()=>{const l=document.body.classList.toggle('light');$('thm').textContent=l?'🌙 Mode sombre':'☀️ Mode clair'};
 </script>
 </body>
 </html>
