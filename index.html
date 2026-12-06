@@ -8,116 +8,47 @@ body.light{--bg:#f4f6f8;--sb:#fff;--bd:#dcdfe4;--tx:#1a1a1a;--hv:#e8eaed;--ib:#f
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
 body{background:var(--bg);color:var(--tx);display:flex;height:100vh;overflow:hidden;transition:.2s}
 .sb{width:64px;background:var(--sb);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:20px 0;border-right:1px solid var(--bd);z-index:10}
-.g{font-size:26px;font-weight:900;background:linear-gradient(135deg,#4285F4,#34A853,#FBBC05,#EA4335);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:20px}
-.ic{background:0;border:0;color:var(--tx);cursor:pointer;padding:10px;border-radius:50%;font-size:20px}
-.ic:hover{background:var(--hv)}
-.main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:25px 20px 40px}
+.st{display:flex;flex-direction:column;align-items:center;gap:14px}
+.g{font-size:26px;font-weight:900;background:linear-gradient(135deg,#4285F4,#34A853,#FBBC05,#EA4335);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.ic{background:0;border:0;color:var(--tx);cursor:pointer;padding:10px;border-radius:50%;font-size:20px}.ic:hover{background:var(--hv)}
+.mn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:25px 20px 40px}
 .cr{border:2px solid var(--cc);background:var(--cb);color:var(--cc);font-weight:bold;padding:10px 28px;border-radius:25px}
-.view{display:flex;flex-direction:column;align-items:center;justify-content:space-between;flex:1;width:100%}
-.hid{display:none!important}
-.stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:560px;margin:auto 0}
+.vw{display:flex;flex-direction:column;align-items:center;justify-content:space-between;flex:1;width:100%}.hid{display:none!important}
+.sg{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:560px;margin:auto 0}
 .wb{position:relative;width:320px;height:320px}
 .pt{position:absolute;top:-12px;left:50%;transform:translateX(-50%);border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid #f1c40f;z-index:10}
 canvas{border-radius:50%;border:4px solid var(--bd);transition:transform 4s cubic-bezier(.15,.85,.2,1)}
-.arr{position:absolute;background:var(--ib);border:1px solid var(--bd);color:var(--tx);width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
-.arr:hover{background:var(--hv);transform:scale(1.08)}
-.arr-r{right:15px}.arr-l{left:15px}
-.coin{width:140px;height:140px;border-radius:50%;background:#f1c40f;border:6px solid #b7950b;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#2c2614;transition:transform .6s}
-.flip{transform:rotateY(720deg)}
-.cmb{margin-top:16px;font-weight:900;color:#f39c12;font-size:15px;min-height:20px}
-.msg{font-weight:bold;min-height:24px;margin-bottom:15px;text-align:center}
-.ctl{display:flex;align-items:center;gap:12px}
-input{background:var(--ib);border:1px solid var(--bd);color:var(--tx);font-weight:bold;width:70px;padding:10px;border-radius:6px;text-align:center}
-.btn{background:#27ae60;color:#fff;font-weight:bold;padding:11px 22px;border:0;border-radius:6px;cursor:pointer}
-.btn:disabled{background:#6b7280;cursor:not-allowed}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;width:100%;max-width:440px;margin:auto 0}
-.item{background:var(--sb);border:1px solid var(--bd);padding:18px;border-radius:12px;text-align:center}
-.item h4{margin-bottom:8px}.item p{font-size:13px;opacity:.75;margin-bottom:12px}
-.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);align-items:center;justify-content:center;z-index:50}
-.mod.act{display:flex}
-.box{background:var(--sb);border:1px solid var(--bd);padding:24px;border-radius:12px;width:280px;text-align:center}
+.ar{position:absolute;background:var(--ib);border:1px solid var(--bd);color:var(--tx);width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
+.ar-r{right:15px}.ar-l{left:15px}
+.cn{width:140px;height:140px;border-radius:50%;background:#f1c40f;border:6px solid #b7950b;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#2c2614;transition:transform .6s}
+.fl{transform:rotateY(720deg)}.cm{margin-top:16px;font-weight:900;color:#f39c12;font-size:15px;min-height:20px}
+.ms{font-weight:bold;min-height:24px;margin-bottom:15px;text-align:center}.ct{display:flex;align-items:center;gap:12px}
+input{background:var(--ib);border:1px solid var(--bd);color:var(--tx);font-weight:bold;padding:10px;border-radius:6px;text-align:center}#bet{width:70px}
+.bt{background:#27ae60;color:#fff;font-weight:bold;padding:11px 22px;border:0;border-radius:6px;cursor:pointer}.bt:disabled{background:#6b7280}
+.gd{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;width:100%;max-width:440px;margin:auto 0}
+.it,.cd{background:var(--sb);border:1px solid var(--bd);padding:18px;border-radius:12px;text-align:center}
+.cd{width:100%;max-width:360px;margin:auto 0}.cd input{width:100%;margin-bottom:10px;text-align:left}
+.rl{width:100%;max-width:400px;margin:auto 0;background:var(--sb);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.rr{display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--bd);font-weight:bold}.rm{background:var(--cb);color:var(--cc)}
+.md{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);align-items:center;justify-content:center;z-index:50}.md.act{display:flex}
+.bx{background:var(--sb);border:1px solid var(--bd);padding:24px;border-radius:12px;width:280px;text-align:center}
 .mb{display:block;width:100%;padding:10px;margin-top:10px;border:1px solid var(--bd);border-radius:8px;font-weight:bold;cursor:pointer;background:var(--ib);color:var(--tx)}
-.fade{position:fixed;inset:0;background:var(--fd);opacity:0;pointer-events:none;transition:opacity .45s;z-index:100}
-.fade.on{opacity:1;pointer-events:all}
-.ld{position:fixed;bottom:28px;right:28px;width:36px;height:36px;border:4px solid rgba(128,128,128,.3);border-top-color:var(--sp);border-radius:50%;animation:rot .8s linear infinite}
-@keyframes rot{to{transform:rotate(360deg)}}
+.fd{position:fixed;inset:0;background:var(--fd);opacity:0;pointer-events:none;transition:opacity .45s;z-index:100}.fd.on{opacity:1;pointer-events:all}
+.ld{position:fixed;bottom:28px;right:28px;width:36px;height:36px;border:4px solid rgba(128,128,128,.3);border-top-color:var(--sp);border-radius:50%;animation:rt .8s linear infinite}
+@keyframes rt{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
-<aside class="sb">
-    <div style="text-align:center"><div class="g">G</div><button class="ic" id="sb-shop">$</button></div>
-    <button class="ic" id="set">⚙️</button>
-</aside>
-<main class="main">
-    <div class="cr">Crédits : <span id="cr">0</span></div>
-    <div class="view" id="g1">
-        <div class="stage"><div class="wb"><div class="pt"></div><canvas id="w" width="320" height="320"></canvas></div><button class="arr arr-r" id="to2">➔</button></div>
-        <div class="msg" id="m1">Choisissez un numéro et lancez la roue !</div>
-        <div class="ctl"><label>Numéro (1-32) :</label><input type="number" id="bet" min="1" max="32" value="7"><button class="btn" id="spin">Lancer la roue</button></div>
-    </div>
-    <div class="view hid" id="g2">
-        <div class="stage"><button class="arr arr-l" id="to1">⬅</button><div class="coin" id="coin">PILE</div><div class="cmb" id="cmb"></div></div>
-        <div class="msg" id="m2">Mise : 15 crédits • Gain : 20 crédits</div>
-        <div class="ctl"><button class="btn" id="bp">PILE (15)</button><button class="btn" id="bf">FACE (15)</button></div>
-    </div>
-    <div class="view hid" id="shop">
-        <h2 style="margin-top:15px">🛒 Boutique ORVEX</h2>
-        <div class="grid">
-            <div class="item"><h4>Badge VIP</h4><p>Titre exclusif</p><button class="btn" onclick="buy(200,'Badge VIP')">200 Crédits</button></div>
-            <div class="item"><h4>Couronne d'Or</h4><p>Symbole royal</p><button class="btn" onclick="buy(500,'Couronne d\'Or')">500 Crédits</button></div>
-        </div>
-        <div class="msg" id="ms">Dépensez vos crédits ici !</div>
-        <button class="btn" id="back">⬅ Retour</button>
-    </div>
+<aside class="sb"><div class="st"><div class="g">G</div><button class="ic" id="bs">$</button><button class="ic" id="br">🏆</button></div><button class="ic" id="st">⚙️</button></aside>
+<main class="mn">
+<div class="cr">Crédits : <span id="cr">0</span></div>
+<div class="vw" id="g1"><div class="sg"><div class="wb"><div class="pt"></div><canvas id="w" width="320" height="320"></canvas></div><button class="ar ar-r" id="to2">➔</button></div><div class="ms" id="m1">Choisissez un numéro et lancez la roue !</div><div class="ctl"><label>Numéro (1-32) :</label><input type="number" id="bet" min="1" max="32" value="7"><button class="bt" id="sp">Lancer la roue</button></div></div>
+<div class="vw hid" id="g2"><div class="sg"><button class="ar ar-l" id="to1">⬅</button><div class="cn" id="cn">PILE</div><div class="cm" id="cm"></div></div><div class="ms" id="m2">Mise : 15 crédits • Gain : 20 crédits</div><div class="ctl"><button class="bt" id="bp">PILE (15)</button><button class="bt" id="bf">FACE (15)</button></div></div>
+<div class="vw hid" id="shop"><h2 style="margin-top:15px">🛒 Boutique ORVEX</h2><div class="gd"><div class="it"><h4>Badge VIP</h4><p>Titre exclusif</p><button class="bt" onclick="buy(200,'Badge VIP')">200 Crédits</button></div><div class="it"><h4>Couronne d'Or</h4><p>Symbole royal</p><button class="bt" onclick="buy(500,'Couronne d\'Or')">500 Crédits</button></div></div><div class="ms" id="ms">Dépensez vos crédits ici !</div><button class="bt" onclick="go('g1')">⬅ Retour</button></div>
+<div class="vw hid" id="rank"><h2 style="margin-top:15px">🏆 Classement Crédits</h2><div class="cd" id="ab"><p style="margin-bottom:12px;font-weight:bold">Inscription / Connexion</p><input type="text" id="un" placeholder="Votre pseudo"><input type="password" id="up" placeholder="Mot de passe"><button class="bt" style="width:100%" id="abtn">Valider & Rejoindre</button></div><div class="rl hid" id="rl"></div><div class="ms" id="mr">Inscrivez-vous pour apparaître dans le classement !</div><div class="ct"><button class="bt hid" style="background:#e74c3c" id="lo">Déconnexion</button><button class="bt" onclick="go('g1')">⬅ Retour</button></div></div>
 </main>
-<div class="fade" id="fade"><div class="ld"></div></div>
-<div class="mod" id="mod"><div class="box"><h3>Paramètres</h3><button class="mb" id="thm">☀️ Mode clair</button><button class="mb" id="cls">Fermer</button></div></div>
-<script>
-const $=id=>document.getElementById(id),c=$('w'),ctx=c.getContext('2d'),arc=Math.PI/16;
-let credits=parseInt(localStorage.getItem('wheelCredits'))||0,rot=0,busy=0,streak=0;$('cr').textContent=credits;
-function add(n){credits+=n;$('cr').textContent=credits;localStorage.setItem('wheelCredits',credits)}
-for(let i=0;i<32;i++){
-    const a=i*arc;ctx.beginPath();ctx.fillStyle=i%2?'#2c313a':'#e74c3c';ctx.moveTo(160,160);ctx.arc(160,160,160,a,a+arc);ctx.fill();ctx.stroke();
-    ctx.save();ctx.translate(160,160);ctx.rotate(a+arc/2);ctx.textAlign="right";ctx.fillStyle="#fff";ctx.font="bold 11px sans-serif";ctx.fillText(i+1,146,4);ctx.restore();
-}
-$('spin').onclick=()=>{
-    if(busy)return;const n=parseInt($('bet').value);
-    if(isNaN(n)||n<1||n>32){$('m1').textContent="⚠️ Numéro invalide";$('m1').style.color="#e6b800";return}
-    busy=1;$('spin').disabled=1;$('m1').textContent="La roue tourne...";$('m1').style.color="";
-    const win=Math.floor(Math.random()*32)+1,seg=360/32,tgt=270-((win-1)*seg)-(seg/2);
-    let d=tgt-(rot%360);if(d<0)d+=360;rot+=2160+d;c.style.transform=`rotate(${rot}deg)`;
-    setTimeout(()=>{
-        busy=0;$('spin').disabled=0;
-        if(win===n){add(100);$('m1').textContent=`🎉 Bravo ! ${win} (+100 crédits)`;$('m1').style.color="#2ecc71"}
-        else{$('m1').textContent=`Dommage ! Tombé sur le ${win}`;$('m1').style.color="#e74c3c"}
-    },4000);
-};
-$('to2').onclick=()=>{if(!busy){$('g1').classList.add('hid');$('g2').classList.remove('hid')}};
-$('to1').onclick=()=>{if(!busy){$('g2').classList.add('hid');$('g1').classList.remove('hid')}};
-function flip(ch){
-    if(busy)return;if(credits<15){$('m2').textContent="❌ 15 crédits requis !";$('m2').style.color="#e74c3c";return}
-    add(-15);busy=1;$('bp').disabled=$('bf').disabled=1;$('coin').classList.add('flip');$('m2').textContent="Lancer...";$('m2').style.color="";
-    setTimeout(()=>{
-        $('coin').classList.remove('flip');const r=Math.random()<.5?'PILE':'FACE';$('coin').textContent=r;busy=0;$('bp').disabled=$('bf').disabled=0;
-        if(r===ch){
-            streak=Math.min(streak+1,5);const g=20+(streak-1)*5;add(g);
-            $('cmb').textContent=streak>1?`🔥 Combot X${streak}${streak===5?' MAX':''}`:'';
-            $('m2').textContent=`🎉 Gagné ! ${r} (+${g} crédits)`;$('m2').style.color="#2ecc71";
-        }else{streak=0;$('cmb').textContent='';$('m2').textContent=`Perdu ! Tombé sur ${r}`;$('m2').style.color="#e74c3c"}
-    },600);
-}
-$('bp').onclick=()=>flip('PILE');$('bf').onclick=()=>flip('FACE');
-$('sb-shop').onclick=()=>{
-    if(busy||!$('shop').classList.contains('hid'))return;busy=1;$('fade').classList.add('on');
-    setTimeout(()=>{$('g1').classList.add('hid');$('g2').classList.add('hid');$('shop').classList.remove('hid');$('fade').classList.remove('on');busy=0},3450);
-};
-$('back').onclick=()=>{$('shop').classList.add('hid');$('g1').classList.remove('hid')};
-function buy(cost,name){
-    if(credits<cost){$('ms').textContent=`❌ Manque ${cost-credits} crédits !`;$('ms').style.color="#e74c3c";return}
-    add(-cost);$('ms').textContent=`✅ Acheté : ${name} !`;$('ms').style.color="#2ecc71";
-}
-$('set').onclick=()=>$('mod').classList.add('act');$('cls').onclick=()=>$('mod').classList.remove('act');
-$('thm').onclick=()=>{const l=document.body.classList.toggle('light');$('thm').textContent=l?'🌙 Mode sombre':'☀️ Mode clair'};
-</script>
+<div class="fd" id="fd"><div class="ld"></div></div>
+<div class="md" id="md"><div class="bx"><h3>Paramètres</h3><button class="mb" id="th">☀️ Mode clair</button><button class="mb" id="cl">Fermer</button></div></div>
+<script src="script.js"></script>
 </body>
 </html>
