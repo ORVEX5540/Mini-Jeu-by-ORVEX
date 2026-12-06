@@ -92,7 +92,7 @@
 </head>
 <body>
 
-    <div class="credits-box">Crédits : <span id="credit-count">100</span></div>
+    <div class="credits-box">Crédits : <span id="credit-count">0</span></div>
 
     <div class="center-stage">
         <div class="wheel-container">
@@ -118,7 +118,7 @@
 
         const totalSegments = 32;
         const arc = (2 * Math.PI) / totalSegments;
-        let credits = parseInt(localStorage.getItem('wheelCredits')) || 100;
+        let credits = parseInt(localStorage.getItem('wheelCredits')) || 0;
         let currentRotation = 0;
         let isSpinning = false;
 
@@ -159,13 +159,7 @@
                 messageDisplay.style.color = "#f1c40f";
                 return;
             }
-            if (credits < 10) {
-                messageDisplay.textContent = "❌ Crédits insuffisants !";
-                messageDisplay.style.color = "#e74c3c";
-                return;
-            }
 
-            updateCredits(credits - 10);
             isSpinning = true;
             spinBtn.disabled = true;
             messageDisplay.textContent = "La roue tourne...";
