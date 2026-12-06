@@ -20,14 +20,71 @@
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            padding-bottom: 100px; /* Espace pour la barre du bas */
+            padding-left: 68px;
+            padding-bottom: 100px;
             overflow-x: hidden;
         }
 
-        /* Affichage des crédits en haut */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 68px;
+            height: 100vh;
+            background-color: #202327;
+            border-right: 1px solid #2e3238;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            z-index: 20;
+        }
+
+        .sidebar-top, .sidebar-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: #e3e3e3;
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .nav-btn:hover {
+            background-color: #2f3339;
+        }
+
+        .nav-btn:active {
+            transform: scale(0.92);
+        }
+
+        .nav-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
         .header {
             position: fixed;
             top: 20px;
+            left: calc(50% + 34px);
+            transform: translateX(-50%);
             background: #1e1e1e;
             padding: 12px 25px;
             border-radius: 30px;
@@ -36,13 +93,13 @@
             font-weight: bold;
             box-shadow: 0 4px 15px rgba(241, 196, 15, 0.2);
             z-index: 10;
+            white-space: nowrap;
         }
 
         .header span {
             color: #f1c40f;
         }
 
-        /* Conteneur de la roue */
         .wheel-container {
             position: relative;
             width: 340px;
@@ -50,7 +107,6 @@
             margin: 20px auto;
         }
 
-        /* Flèche de sélection en haut */
         .pointer {
             position: absolute;
             top: -15px;
@@ -73,21 +129,20 @@
             transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
         }
 
-        /* Message de résultat */
         #message {
             margin-top: 20px;
             font-size: 1.2rem;
             min-height: 30px;
             text-align: center;
             font-weight: bold;
+            padding: 0 15px;
         }
 
-        /* Barre fixée en bas de l'écran */
         .bottom-bar {
             position: fixed;
             bottom: 0;
-            left: 0;
-            width: 100%;
+            left: 68px;
+            width: calc(100% - 68px);
             background-color: #1e1e1e;
             border-top: 2px solid #333;
             padding: 15px 20px;
@@ -145,9 +200,100 @@
             color: #888;
             cursor: not-allowed;
         }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 30;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: #202327;
+            border: 1px solid #3c4043;
+            border-radius: 16px;
+            padding: 25px;
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .modal h2 {
+            margin-bottom: 12px;
+            color: #f1c40f;
+        }
+
+        .modal p {
+            color: #ccc;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .modal-close {
+            padding: 10px 20px;
+            background: #3c4043;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .modal-close:hover {
+            background: #4e5357;
+        }
     </style>
 </head>
 <body>
+
+    <aside class="sidebar">
+        <div class="sidebar-top">
+            <button class="nav-btn" id="shopBtn" title="Boutique">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 9l2-5h14l2 5"></path>
+                    <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"></path>
+                    <path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"></path>
+                    <path d="M10 21v-5a2 2 0 0 1 4 0v5"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div class="sidebar-bottom">
+            <button class="nav-btn" id="settingsBtn" title="Paramètres">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </button>
+        </div>
+    </aside>
+
+    <div class="modal-overlay" id="shopModal">
+        <div class="modal">
+            <h2>🏪 Boutique</h2>
+            <p>Dépensez vos crédits gagnés à la roulette ici ! (Bientôt disponible)</p>
+            <button class="modal-close" onclick="closeModals()">Fermer</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <h2>⚙️ Paramètres</h2>
+            <p>Ajustez les options de votre jeu de roulette.</p>
+            <button class="modal-close" onclick="closeModals()">Fermer</button>
+        </div>
+    </div>
 
     <div class="header">
         Crédits : <span id="credits">0</span>
@@ -174,97 +320,86 @@
         const messageEl = document.getElementById('message');
         const creditsEl = document.getElementById('credits');
 
-        const totalSegments = 32;
-        const arcSize = (2 * Math.PI) / totalSegments;
-        let currentRotation = 0;
-        let credits = 0;
-        let isSpinning = false;
+        const shopBtn = document.getElementById('shopBtn');
+        const settingsBtn = document.getElementById('settingsBtn');
+        const shopModal = document.getElementById('shopModal');
+        const settingsModal = document.getElementById('settingsModal');
 
-        // Dessiner la roue avec les 32 numéros
-        function drawWheel() {
-            const centerX = canvas.width / 2;
-            const centerY = canvas.height / 2;
-            const radius = canvas.width / 2;
-
-            for (let i = 0; i < totalSegments; i++) {
-                const angle = i * arcSize;
-                const number = i + 1;
-
-                // Alternance de couleurs rouge et noir
-                ctx.beginPath();
-                ctx.moveTo(centerX, centerY);
-                ctx.arc(centerX, centerY, radius, angle, angle + arcSize);
-                ctx.fillStyle = (i % 2 === 0) ? '#e74c3c' : '#2c3e50';
-                ctx.fill();
-                ctx.lineWidth = 2;
-                ctx.strokeStyle = '#121212';
-                ctx.stroke();
-
-                // Écriture des numéros
-                ctx.save();
-                ctx.translate(centerX, centerY);
-                ctx.rotate(angle + arcSize / 2);
-                ctx.textAlign = "right";
-                ctx.fillStyle = "#ffffff";
-                ctx.font = "bold 18px Arial";
-                ctx.fillText(number.toString(), radius - 20, 6);
-                ctx.restore();
-            }
-        }
-
-        drawWheel();
-
-        // Logique de lancement
-        spinBtn.addEventListener('click', () => {
-            if (isSpinning) return;
-
-            const chosenNumber = parseInt(betInput.value);
-
-            // Vérification du numéro entré
-            if (isNaN(chosenNumber) || chosenNumber < 1 || chosenNumber > 32) {
-                messageEl.style.color = '#e74c3c';
-                messageEl.textContent = '⚠️ Entrez un numéro valide entre 1 et 32 !';
-                return;
-            }
-
-            isSpinning = true;
-            spinBtn.disabled = true;
-            betInput.disabled = true;
-            messageEl.style.color = '#ffffff';
-            messageEl.textContent = 'La roue tourne...';
-
-            // Tirage aléatoire entre 1 et 32
-            const winningNumber = Math.floor(Math.random() * totalSegments) + 1;
-            const winningIndex = winningNumber - 1;
-
-            // Calcul de l'angle pour que le numéro gagnant s'arrête sous la flèche (en haut = 270 deg)
-            const segmentAngleDeg = 360 / totalSegments;
-            const targetAngle = 270 - (winningIndex * segmentAngleDeg + segmentAngleDeg / 2);
-            
-            // Ajout de 5 tours complets (1800 deg) pour l'effet visuel
-            const currentMod = currentRotation % 360;
-            let delta = (targetAngle - currentMod + 360) % 360;
-            currentRotation += 1800 + delta;
-
-            canvas.style.transform = `rotate(${currentRotation}deg)`;
-
-            // Attente de la fin de l'animation (4 secondes)
-            setTimeout(() => {
-                isSpinning = false;
-                spinBtn.disabled = false;
-                betInput.disabled = false;
-
-                if (chosenNumber === winningNumber) {
-                    credits += 100;
-                    creditsEl.textContent = credits;
-                    messageEl.style.color = '#2ecc71';
-                    messageEl.textContent = `🎉 Bravo ! C'est tombé sur le ${winningNumber} ! Vous gagnez 100 crédits !`;
-                } else {
-                    messageEl.style.color = '#e74c3c';
-                    messageEl.textContent = `Perdu ! La roue s'est arrêtée sur le ${winningNumber}.`;
-                }
-            }, 4000);
-        });
-    </script>
-</body>
-</html>
+        shopBtn.addEventListener('click', () => shopModal.classList.add('active'));
+        settingsBtn.addEventListener('click', () => settingsModal.classList.add('active'));
+function closeModals() {
+shopModal.classList.remove('active');
+settingsModal.classList.remove('active');
+}
+window.addEventListener('click', (e) => {
+if (e.target === shopModal || e.target === settingsModal) {
+closeModals();
+}
+});
+const totalSegments = 32;
+const arcSize = (2 * Math.PI) / totalSegments;
+let currentRotation = 0;
+let credits = 0;
+let isSpinning = false;
+function drawWheel() {
+const centerX = canvas.width / 2;
+const centerY = canvas.height / 2;
+const radius = canvas.width / 2;
+for (let i = 0; i < totalSegments; i++) {
+const angle = i * arcSize;
+const number = i + 1;
+ctx.beginPath();
+ctx.moveTo(centerX, centerY);
+ctx.arc(centerX, centerY, radius, angle, angle + arcSize);
+ctx.fillStyle = (i % 2 === 0) ? '#e74c3c' : '#2c3e50';
+ctx.fill();
+ctx.lineWidth = 2;
+ctx.strokeStyle = '#121212';
+ctx.stroke();
+ctx.save();
+ctx.translate(centerX, centerY);
+ctx.rotate(angle + arcSize / 2);
+ctx.textAlign = "right";
+ctx.fillStyle = "#ffffff";
+ctx.font = "bold 18px Arial";
+ctx.fillText(number.toString(), radius - 20, 6);
+ctx.restore();
+}
+}
+drawWheel();
+spinBtn.addEventListener('click', () => {
+if (isSpinning) return;
+const chosenNumber = parseInt(betInput.value);
+if (isNaN(chosenNumber) || chosenNumber < 1 || chosenNumber > 32) {
+messageEl.style.color = '#e74c3c';
+messageEl.textContent = '⚠️ Entrez un numéro valide entre 1 et 32 !';
+return;
+}
+isSpinning = true;
+spinBtn.disabled = true;
+betInput.disabled = true;
+messageEl.style.color = '#ffffff';
+messageEl.textContent = 'La roue tourne...';
+const winningNumber = Math.floor(Math.random() * totalSegments) + 1;
+const winningIndex = winningNumber - 1;
+const segmentAngleDeg = 360 / totalSegments;
+const targetAngle = 270 - (winningIndex * segmentAngleDeg + segmentAngleDeg / 2);
+const currentMod = currentRotation % 360;
+let delta = (targetAngle - currentMod + 360) % 360;
+currentRotation += 1800 + delta;
+canvas.style.transform = rotate(${currentRotation}deg);
+setTimeout(() => {
+isSpinning = false;
+spinBtn.disabled = false;
+betInput.disabled = false;
+if (chosenNumber === winningNumber) {
+credits += 100;
+creditsEl.textContent = credits;
+messageEl.style.color = '#2ecc71';
+messageEl.textContent = 🎉 Bravo ! C'est tombé sur le ${winningNumber} ! Vous gagnez 100 crédits !;
+} else {
+messageEl.style.color = '#e74c3c';
+messageEl.textContent = Perdu ! La roue s'est arrêtée sur le ${winningNumber}.;
+}
+}, 4000);
+});
