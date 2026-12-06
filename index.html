@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Roulette 1 - 32</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
-body { background: #121212; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding-left: 68px; padding-bottom: 100px; overflow-x: hidden; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+body { background: #121212; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding-left: 68px; padding-bottom: 100px; overflow: hidden; }
 .sidebar { position: fixed; top: 0; left: 0; width: 68px; height: 100vh; background: #202327; border-right: 1px solid #2e3238; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 20px 0; z-index: 20; }
-.nav-btn { background: transparent; border: none; color: #e3e3e3; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+.nav-btn { background: transparent; border: none; color: #e3e3e3; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
 .nav-btn:hover { background: #2f3339; }
 .nav-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .header { position: fixed; top: 20px; left: calc(50% + 34px); transform: translateX(-50%); background: #1e1e1e; padding: 12px 25px; border-radius: 30px; border: 2px solid #f1c40f; font-size: 1.3rem; font-weight: bold; z-index: 10; }
 .header span { color: #f1c40f; }
 .wheel-container { position: relative; width: 340px; height: 340px; margin: 20px auto; }
 .pointer { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); border-left: 15px solid transparent; border-right: 15px solid transparent; border-top: 30px solid #f1c40f; z-index: 5; }
-canvas { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 25px rgba(0,0,0,0.8), 0 0 0 8px #2c3e50; transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
+#wheel { width: 100%; height: 100%; border-radius: 50%; border: 8px solid #2c3e50; position: relative; transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99); background: repeating-conic-gradient(#e74c3c 0deg 11.25deg, #2c3e50 11.25deg 22.5deg); box-shadow: 0 0 25px rgba(0,0,0,0.8); }
+.num { position: absolute; width: 100%; height: 100%; text-align: center; font-weight: bold; font-size: 13px; padding-top: 10px; }
 #message { margin-top: 20px; font-size: 1.2rem; min-height: 30px; text-align: center; font-weight: bold; }
 .bottom-bar { position: fixed; bottom: 0; left: 68px; width: calc(100% - 68px); background: #1e1e1e; border-top: 2px solid #333; padding: 15px 20px; display: flex; justify-content: center; align-items: center; gap: 15px; z-index: 10; }
 .bottom-bar input { width: 90px; padding: 10px; font-size: 1.1rem; text-align: center; border-radius: 8px; border: 2px solid #444; background: #2c2c2c; color: #fff; }
@@ -26,7 +27,9 @@ canvas { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 25px rgb
 .modal { background: #202327; border: 1px solid #3c4043; border-radius: 16px; padding: 25px; width: 90%; max-width: 380px; text-align: center; }
 .modal h2 { margin-bottom: 12px; color: #f1c40f; }
 .modal p { color: #ccc; margin-bottom: 20px; }
-.modal-close { padding: 10px 20px; background: #3c4043; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+.modal-btn { padding: 10px 20px; background: #2ecc71; color: #121212; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; margin-bottom: 12px; width: 100%; font-size: 1rem; }
+.modal-close { padding: 10px 20px; background: #3c4043; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; }
+#yt-wrap { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; bottom: 0; left: 0; }
 </style>
 </head>
 <body>
@@ -35,43 +38,57 @@ canvas { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 25px rgb
 <button class="nav-btn" id="settingsBtn" title="Paramètres"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 </aside>
 <div class="modal-overlay" id="shopModal"><div class="modal"><h2>🏪 Boutique</h2><p>Dépensez vos crédits gagnés ici ! (Bientôt disponible)</p><button class="modal-close" onclick="closeModals()">Fermer</button></div></div>
-<div class="modal-overlay" id="settingsModal"><div class="modal"><h2>⚙️ Paramètres</h2><p>Options du jeu de roulette.</p><button class="modal-close" onclick="closeModals()">Fermer</button></div></div>
+<div class="modal-overlay" id="settingsModal"><div class="modal"><h2>⚙️ Paramètres</h2><button class="modal-btn" id="musicBtn">🎷 Musique Jazz : ON</button><button class="modal-close" onclick="closeModals()">Fermer</button></div></div>
 <div class="header">Crédits : <span id="credits">0</span></div>
-<div class="wheel-container"><div class="pointer"></div><canvas id="wheel" width="500" height="500"></canvas></div>
+<div class="wheel-container"><div class="pointer"></div><div id="wheel"></div></div>
 <div id="message">Choisissez un numéro entre 1 et 32 en bas !</div>
 <div class="bottom-bar"><label for="betNumber">Votre numéro (1-32) :</label><input type="number" id="betNumber" min="1" max="32" placeholder="1-32"><button id="spinBtn">Lancer la roue</button></div>
+<div id="yt-wrap"><div id="yt-player"></div></div>
+<script src="https://youtube.com"></script>
 <script>
-const canvas = document.getElementById('wheel'), ctx = canvas.getContext('2d');
-const spinBtn = document.getElementById('spinBtn'), betInput = document.getElementById('betNumber');
-const messageEl = document.getElementById('message'), creditsEl = document.getElementById('credits');
+const wheel = document.getElementById('wheel'), spinBtn = document.getElementById('spinBtn'), betInput = document.getElementById('betNumber'), messageEl = document.getElementById('message'), creditsEl = document.getElementById('credits');
 const shopModal = document.getElementById('shopModal'), settingsModal = document.getElementById('settingsModal');
 document.getElementById('shopBtn').onclick = () => shopModal.classList.add('active');
 document.getElementById('settingsBtn').onclick = () => settingsModal.classList.add('active');
 function closeModals() { shopModal.classList.remove('active'); settingsModal.classList.remove('active'); }
 window.onclick = (e) => { if (e.target === shopModal || e.target === settingsModal) closeModals(); };
-const totalSegments = 32, arcSize = (2 * Math.PI) / totalSegments;
-let currentRotation = 0, credits = 0, isSpinning = false;
-for (let i = 0; i < totalSegments; i++) {
-const angle = i * arcSize, r = canvas.width / 2;
-ctx.beginPath(); ctx.moveTo(r, r); ctx.arc(r, r, r, angle, angle + arcSize);
-ctx.fillStyle = (i % 2 === 0) ? '#e74c3c' : '#2c3e50'; ctx.fill();
-ctx.lineWidth = 2; ctx.strokeStyle = '#121212'; ctx.stroke();
-ctx.save(); ctx.translate(r, r); ctx.rotate(angle + arcSize / 2);
-ctx.textAlign = "right"; ctx.fillStyle = "#fff"; ctx.font = "bold 18px Arial";
-ctx.fillText((i + 1).toString(), r - 20, 6); ctx.restore();
+
+let ytPlayer, musicOn = true, started = false;
+function onYouTubeIframeAPIReady() {
+ytPlayer = new YT.Player('yt-player', {
+videoId: 'PaFHwTjy1yE',
+playerVars: { autoplay: 1, loop: 1, playlist: 'PaFHwTjy1yE', controls: 0 },
+events: { onReady: (e) => { e.target.setVolume(50); } }
+});
 }
+document.addEventListener('click', () => {
+if (!started && ytPlayer && ytPlayer.playVideo) { ytPlayer.playVideo(); started = true; }
+}, { once: true });
+const musicBtn = document.getElementById('musicBtn');
+musicBtn.onclick = () => {
+if (!ytPlayer) return;
+musicOn = !musicOn;
+if (musicOn) { ytPlayer.playVideo(); musicBtn.textContent = '🎷 Musique Jazz : ON'; musicBtn.style.background = '#2ecc71'; }
+else { ytPlayer.pauseVideo(); musicBtn.textContent = '🔇 Musique Jazz : OFF'; musicBtn.style.background = '#e74c3c'; }
+};
+
+for (let i = 1; i <= 32; i++) {
+const d = document.createElement('div'); d.className = 'num'; d.textContent = i;
+d.style.transform = `rotate(${(i - 0.5) * 11.25}deg)`; wheel.appendChild(d);
+}
+let rot = 0, credits = 0, spinning = false;
 spinBtn.onclick = () => {
-if (isSpinning) return;
+if (spinning) return;
 const chosen = parseInt(betInput.value);
 if (isNaN(chosen) || chosen < 1 || chosen > 32) { messageEl.style.color = '#e74c3c'; messageEl.textContent = '⚠️ Entrez un numéro entre 1 et 32 !'; return; }
-isSpinning = true; spinBtn.disabled = true; betInput.disabled = true;
+spinning = true; spinBtn.disabled = true; betInput.disabled = true;
 messageEl.style.color = '#fff'; messageEl.textContent = 'La roue tourne...';
-const win = Math.floor(Math.random() * totalSegments) + 1;
-const deg = 360 / totalSegments, target = 270 - ((win - 1) * deg + deg / 2);
-currentRotation += 1800 + ((target - (currentRotation % 360) + 360) % 360);
-canvas.style.transform = `rotate(${currentRotation}deg)`;
+const win = Math.floor(Math.random() * 32) + 1;
+const target = 360 - ((win - 0.5) * 11.25);
+rot += 1800 + ((target - (rot % 360) + 360) % 360);
+wheel.style.transform = `rotate(${rot}deg)`;
 setTimeout(() => {
-isSpinning = false; spinBtn.disabled = false; betInput.disabled = false;
+spinning = false; spinBtn.disabled = false; betInput.disabled = false;
 if (chosen === win) { credits += 100; creditsEl.textContent = credits; messageEl.style.color = '#2ecc71'; messageEl.textContent = `🎉 Bravo ! C'est le ${win} ! +100 crédits !`; }
 else { messageEl.style.color = '#e74c3c'; messageEl.textContent = `Perdu ! C'est tombé sur le ${win}.`; }
 }, 4000);
