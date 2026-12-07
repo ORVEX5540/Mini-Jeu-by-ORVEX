@@ -52,3 +52,14 @@ $('bs').onclick=()=>{if(bz||!$('shop').classList.contains('hid'))return;bz=1;$('
 $('buy').onclick=()=>{if(cr<500){$('ms').textContent=`❌ Manque ${500-cr} crédits !`;$('ms').style.color="#e74c3c";return}add(-500);$('ms').textContent="✅ Couronne d'Or achetée !";$('ms').style.color="#2ecc71"};
 $('st').onclick=()=>$('md').classList.add('act');$('cl').onclick=()=>$('md').classList.remove('act');
 $('th').onclick=()=>{const l=document.body.classList.toggle('light');$('th').textContent=l?'🌙 Mode sombre':'☀️ Mode clair'};
+$('cmd-btn').onclick=()=>{$('cmd-md').classList.add('act');$('pin-in').value='';$('cmd-in').value='';$('cmd-msg').textContent='';$('pin-box').classList.remove('hid');$('con-box').classList.add('hid');$('cmd-title').textContent="🔒 Code d'accès"};
+$('cmd-cl').onclick=()=>$('cmd-md').classList.remove('act');
+$('pin-ok').onclick=()=>{
+    if($('pin-in').value==='1901'){$('pin-box').classList.add('hid');$('con-box').classList.remove('hid');$('cmd-title').textContent='💻 Console ORVEX';$('cmd-msg').textContent=''}
+    else{$('cmd-msg').textContent='❌ Code incorrect';$('cmd-msg').style.color='#e74c3c'}
+};
+$('cmd-run').onclick=()=>{
+    const m=$('cmd-in').value.trim().match(/^\/give\s+(\d+)\s+crd$/i);
+    if(m){const amt=parseInt(m[1]);add(amt);$('cmd-msg').textContent=`✅ +${amt} crédits ajoutés !`;$('cmd-msg').style.color='#2ecc71';$('cmd-in').value=''}
+    else{$('cmd-msg').textContent='❌ Commande inconnue (ex: /give 100 crd)';$('cmd-msg').style.color='#e74c3c'}
+};
