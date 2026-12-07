@@ -1,5 +1,5 @@
 const $=i=>document.getElementById(i),c=$('w'),x=c.getContext('2d'),arc=Math.PI/16;
-let cr=parseInt(localStorage.getItem('wheelCredits'))||0,rt=0,bz=0,sk=0;$('cr').textContent=cr;
+let cr=parseInt(localStorage.getItem('wheelCredits'))||0,rt=0,bz=0,sk=0,tempCrown=false;$('cr').textContent=cr;
 const add=n=>{cr+=n;$('cr').textContent=cr;localStorage.setItem('wheelCredits',cr)};
 for(let i=0;i<32;i++){
     const a=i*arc;x.beginPath();x.fillStyle=i%2?'#2c313a':'#e74c3c';x.moveTo(160,160);x.arc(160,160,160,a,a+arc);x.fill();x.stroke();
@@ -48,12 +48,23 @@ $('bj-stand').onclick=()=>{
     else if(p===d)bjEnd(`🤝 Égalité (${p}) ! Mise rendue (+25)`,"#f1c40f",25);
     else bjEnd(`Perdu ! ${p} contre ${d}`,"#e74c3c",0);
 };
-function syncShop(on){$('shop-soon').classList.toggle('hid',on);$('shop-real').classList.toggle('hid',!on)}
-const early=localStorage.getItem('orvexEarlyShop')==='1';
-$('early-shop').checked=early;syncShop(early);
+let isEarly=localStorage.getItem('orvexEarlyShop')==='1';
+function syncShop(on){
+    isEarly=on;$('shop-soon').classList.toggle('hid',on);$('shop-real').classList.toggle('hid',!on);
+    $('buy').textContent=on?'Gratuit (Test)':'500 Crédits';
+    if(!on){tempCrown=false;document.querySelector('.cr').innerHTML=`Crédits : <span id="cr">${cr}</span>`}
+}
+$('early-shop').checked=isEarly;syncShop(isEarly);
 $('early-shop').onchange=e=>{localStorage.setItem('orvexEarlyShop',e.target.checked?'1':'0');syncShop(e.target.checked)};
 $('bs').onclick=()=>{if(bz||!$('shop').classList.contains('hid'))return;bz=1;$('fd').classList.add('on');setTimeout(()=>{bz=0;go('shop');$('fd').classList.remove('on')},3450)};
-$('buy').onclick=()=>{if(cr<500){$('ms').textContent=`❌ Manque ${500-cr} crédits !`;$('ms').style.color="#e74c3c";return}add(-500);$('ms').textContent="✅ Couronne d'Or achetée !";$('ms').style.color="#2ecc71"};
+$('buy').onclick=()=>{
+    if(isEarly){
+        tempCrown=true;document.querySelector('.cr').innerHTML=`👑 Crédits : <span id="cr">${cr}</span>`;
+        $('ms').textContent="✅ Couronne d'Or équipée (temporaire) !";$('ms').style.color="#2ecc71";return;
+    }
+    if(cr<500){$('ms').textContent=`❌ Manque ${500-cr} crédits !`;$('ms').style.color="#e74c3c";return}
+    add(-500);$('ms').textContent="✅ Couronne d'Or achetée !";$('ms').style.color="#2ecc71";
+};
 $('st').onclick=()=>$('md').classList.add('act');$('cl').onclick=()=>$('md').classList.remove('act');
 $('th').onclick=()=>{const l=document.body.classList.toggle('light');$('th').textContent=l?'🌙 Mode sombre':'☀️ Mode clair'};
 $('cmd-btn').onclick=()=>{$('cmd-md').classList.add('act');$('pin-in').value='';$('cmd-in').value='';$('cmd-msg').textContent='';$('pin-box').classList.remove('hid');$('con-box').classList.add('hid');$('cmd-title').textContent="🔒 Code d'accès"};
