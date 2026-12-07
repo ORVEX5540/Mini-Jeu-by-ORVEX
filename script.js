@@ -55,7 +55,7 @@ $('th').onclick=()=>{const l=document.body.classList.toggle('light');$('th').tex
 $('cmd-btn').onclick=()=>{$('cmd-md').classList.add('act');$('pin-in').value='';$('cmd-in').value='';$('cmd-msg').textContent='';$('pin-box').classList.remove('hid');$('con-box').classList.add('hid');$('cmd-title').textContent="🔒 Code d'accès"};
 $('cmd-cl').onclick=()=>$('cmd-md').classList.remove('act');
 $('pin-ok').onclick=()=>{
-    if($('pin-in').value==='1901'){$('pin-box').classList.add('hid');$('con-box').classList.remove('hid');$('cmd-title').textContent='💻 Console ORVEX';$('cmd-msg').textContent=''}
+    if($('pin-in').value==='1901'){$('pin-box').classList.add('hid');$('con-box').classList.remove('hid');$('cmd-title').textContent='💻 Console ADMIN';$('cmd-msg').textContent=''}
     else{$('cmd-msg').textContent='❌ Code incorrect';$('cmd-msg').style.color='#e74c3c'}
 };
 $('cmd-run').onclick=()=>{
