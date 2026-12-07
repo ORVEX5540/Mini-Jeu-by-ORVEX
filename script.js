@@ -48,6 +48,10 @@ $('bj-stand').onclick=()=>{
     else if(p===d)bjEnd(`🤝 Égalité (${p}) ! Mise rendue (+25)`,"#f1c40f",25);
     else bjEnd(`Perdu ! ${p} contre ${d}`,"#e74c3c",0);
 };
+function syncShop(on){$('shop-soon').classList.toggle('hid',on);$('shop-real').classList.toggle('hid',!on)}
+const early=localStorage.getItem('orvexEarlyShop')==='1';
+$('early-shop').checked=early;syncShop(early);
+$('early-shop').onchange=e=>{localStorage.setItem('orvexEarlyShop',e.target.checked?'1':'0');syncShop(e.target.checked)};
 $('bs').onclick=()=>{if(bz||!$('shop').classList.contains('hid'))return;bz=1;$('fd').classList.add('on');setTimeout(()=>{bz=0;go('shop');$('fd').classList.remove('on')},3450)};
 $('buy').onclick=()=>{if(cr<500){$('ms').textContent=`❌ Manque ${500-cr} crédits !`;$('ms').style.color="#e74c3c";return}add(-500);$('ms').textContent="✅ Couronne d'Or achetée !";$('ms').style.color="#2ecc71"};
 $('st').onclick=()=>$('md').classList.add('act');$('cl').onclick=()=>$('md').classList.remove('act');
