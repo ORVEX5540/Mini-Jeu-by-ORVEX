@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mini-Jeux by ORVEX</title>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <aside class="sb">
@@ -26,7 +26,10 @@
         <div class="ms">Sélectionnez un mode de jeu</div>
     </div>
     <div class="vw hid" id="g1">
-        <button class="bt bk top-menu" id="b1">⬅ Menu</button>
+        <div class="top-right-col">
+            <button class="bt bk" id="b1">⬅ Menu</button>
+            <button class="bt bk tuto-btn" id="rl-tuto">Tutoriel ?</button>
+        </div>
         <div class="rl-wrap">
             <div class="wb"><div class="pt"></div><canvas id="w" width="380" height="380"></canvas></div>
             <div class="rl-right">
@@ -110,6 +113,18 @@
 </main>
 <div class="fd" id="fd"><div class="ld"></div></div>
 <div class="md" id="md"><div class="bx"><h3 style="margin-bottom:12px">Paramètres</h3><button class="mb" id="th">☀️ Mode clair</button><button class="mb" id="cl">Fermer</button></div></div>
+<div class="md" id="tuto-md">
+    <div class="bx" style="width:360px;text-align:left">
+        <h3 style="margin-bottom:12px;text-align:center">🎡 Tutoriel Roulette</h3>
+        <div style="font-size:13px;line-height:1.5;display:flex;flex-direction:column;gap:8px">
+            <p><b>1. Choisis ton pari :</b> clique sur une case du tapis vert (un numéro exact, une couleur, pair/impair, une moitié ou une douzaine).</p>
+            <p><b>2. Choisis ta mise :</b> clique sur un jeton (10, 25, 50, 100) ou tape ton propre montant dans la case.</p>
+            <p><b>3. Les gains :</b><br>• Numéro exact (0 à 36) : <b>x36</b><br>• Douzaine (1-12, 13-24, 25-36) : <b>x3</b><br>• Rouge/Noir, Pair/Impair, 1-18/19-36 : <b>x2</b></p>
+            <p style="opacity:.8">⚠️ <i>Si la bille tombe sur le 0 vert, seuls les paris sur le 0 gagnent.</i></p>
+        </div>
+        <button class="mb" style="background:#27ae60;color:#fff;border:0;margin-top:14px" id="tuto-cl">J'ai compris !</button>
+    </div>
+</div>
 <div class="md" id="cmd-md">
     <div class="bx">
         <h3 id="cmd-title" style="margin-bottom:8px">🔒 Code d'accès</h3>
@@ -126,6 +141,6 @@
         <button class="mb" id="cmd-cl">Fermer</button>
     </div>
 </div>
-<script src="script.js?v=10"></script>
+<script src="script.js?v=12"></script>
 </body>
 </html>
