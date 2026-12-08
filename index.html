@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mini-Jeux by ORVEX</title>
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <aside class="sb">
@@ -28,7 +28,7 @@
     <div class="vw hid" id="g1">
         <div class="top-right-col">
             <button class="bt bk" id="b1">⬅ Menu</button>
-            <button class="bt bk tuto-btn" id="rl-tuto">Tutoriel ?</button>
+            <button class="bt bk tuto-btn" id="rl-tuto" onclick="document.getElementById('tuto-md').classList.add('act')">Tutoriel ?</button>
         </div>
         <div class="rl-wrap">
             <div class="wb"><div class="pt"></div><canvas id="w" width="380" height="380"></canvas></div>
@@ -122,7 +122,7 @@
             <p><b>3. Les gains :</b><br>• Numéro exact (0 à 36) : <b>x36</b><br>• Douzaine (1-12, 13-24, 25-36) : <b>x3</b><br>• Rouge/Noir, Pair/Impair, 1-18/19-36 : <b>x2</b></p>
             <p style="opacity:.8">⚠️ <i>Si la bille tombe sur le 0 vert, seuls les paris sur le 0 gagnent.</i></p>
         </div>
-        <button class="mb" style="background:#27ae60;color:#fff;border:0;margin-top:14px" id="tuto-cl">J'ai compris !</button>
+        <button class="mb" style="background:#27ae60;color:#fff;border:0;margin-top:14px" id="tuto-cl" onclick="document.getElementById('tuto-md').classList.remove('act')">J'ai compris !</button>
     </div>
 </div>
 <div class="md" id="cmd-md">
@@ -141,6 +141,6 @@
         <button class="mb" id="cmd-cl">Fermer</button>
     </div>
 </div>
-<script src="script.js?v=12"></script>
+<script src="script.js?v=13"></script>
 </body>
 </html>
