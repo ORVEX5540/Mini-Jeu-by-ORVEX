@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mini-Jeux by ORVEX</title>
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 <aside class="sb">
     <div class="st"><div class="g" id="logo" title="Menu">O</div><button class="ic" id="bs" title="Shop">$</button></div>
+    <button class="ic" id="stats-btn" title="Statistiques">📊</button>
     <div class="sb-b">
         <button class="ic" id="cmd-btn" title="Console">/</button>
         <button class="ic" id="st" title="Paramètres">⚙️</button>
@@ -112,7 +113,7 @@
     <div class="vw hid" id="g4">
         <button class="bt bk top-menu" id="b5">⬅ Menu</button>
         <div class="slot-box">
-            <div class="slot-title">🎰 JACKPOT ORVEX 🎰</div>
+            <div class="slot-title">🎰 MACHINE A SOUS 🎰</div>
             <div class="slot-reels">
                 <div class="reel" id="r1">🍒</div>
                 <div class="reel" id="r2">💎</div>
@@ -152,6 +153,14 @@
 </main>
 <div class="fd" id="fd"><div class="ld"></div></div>
 <div class="md" id="md"><div class="bx"><h3 style="margin-bottom:12px">Paramètres</h3><button class="mb" id="th">☀️ Mode clair</button><button class="mb" id="cl">Fermer</button></div></div>
+<div class="md" id="stats-md">
+    <div class="bx" style="width:340px">
+        <h3 style="margin-bottom:14px">📊 Vos Statistiques</h3>
+        <div id="stats-body" style="display:flex;flex-direction:column;gap:8px;font-size:14px;text-align:left;background:var(--ib);padding:12px;border-radius:8px;border:1px solid var(--bd)"></div>
+        <button class="mb" style="color:#e74c3c;margin-top:12px" id="stats-rst">Réinitialiser les stats</button>
+        <button class="mb" id="stats-cl">Fermer</button>
+    </div>
+</div>
 <div class="md" id="tuto-md">
     <div class="bx" style="width:360px;text-align:left">
         <h3 style="margin-bottom:12px;text-align:center">🎡 Tutoriel Roulette</h3>
@@ -192,6 +201,6 @@
         <button class="mb" id="cmd-cl">Fermer</button>
     </div>
 </div>
-<script src="script.js?v=19"></script>
+<script src="script.js?v=20"></script>
 </body>
 </html>
