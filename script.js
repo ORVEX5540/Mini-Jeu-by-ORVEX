@@ -28,7 +28,16 @@ function fl(ch){
 $('bp').onclick=()=>fl('PILE');$('bf').onclick=()=>fl('FACE');
 let dk=[],ph=[],dh=[],bjOn=0;
 const sc=h=>{let s=0,a=0;h.forEach(k=>{if(k.v==='A'){a++;s+=11}else s+=['J','Q','K'].includes(k.v)?10:+k.v});while(s>21&&a>0){s-=10;a--}return s};
-const rnd=(h,id,hide,animFrom=0)=>{$(id).innerHTML=h.map((k,i)=>{const st=i>=animFrom?`style="animation-delay:${(i-animFrom)*0.14}s"`:'style="animation:none"';return hide&&i===1?`<div class="pcard" ${st}>?</div>`:`<div class="pcard ${['♥','♦'].includes(k.s)?'red':''}" ${st}>${k.v}${k.s}</div>`}).join('')};
+const rnd=(h,id,hide,animFrom=0)=>{
+    const el=$(id);
+    el.innerHTML=h.map((k,i)=>{
+        const cls=i>=animFrom?'deal-start':'';
+        return hide&&i===1?`<div class="pcard ${cls}">?</div>`:`<div class="pcard ${['♥','♦'].includes(k.s)?'red':''} ${cls}">${k.v}${k.s}</div>`;
+    }).join('');
+    el.querySelectorAll('.deal-start').forEach((card,idx)=>{
+        setTimeout(()=>requestAnimationFrame(()=>card.classList.remove('deal-start')),idx*160+20);
+    });
+};
 function bjEnd(txt,col,win){bjOn=0;$('bj-new').classList.remove('hid');$('bj-hit').classList.add('hid');$('bj-stand').classList.add('hid');rnd(dh,'d-cards',0,1);$('d-sc').textContent=sc(dh);$('m3').textContent=txt;$('m3').style.color=col;if(win)add(win)}
 $('bj-new').onclick=()=>{
     if(cr<25){$('m3').textContent="❌ 25 crédits requis !";$('m3').style.color="#e74c3c";return}
