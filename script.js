@@ -1,7 +1,7 @@
 const $=i=>document.getElementById(i),c=$('w'),x=c.getContext('2d'),arc=(Math.PI*2)/37;
 let cr=parseInt(localStorage.getItem('wheelCredits'))||0,rt=0,bz=0,sk=0,tempCrown=false,hasSlot2=localStorage.getItem('orvexSlot2')==='1',tempSlot2=false;$('cr').textContent=cr;
 const add=n=>{cr+=n;$('cr').textContent=cr;localStorage.setItem('wheelCredits',cr)};
-const reds=new Set();
+const reds=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
 for(let i=0;i<37;i++){
     const a=i*arc;x.beginPath();x.fillStyle=i===0?'#27ae60':reds.has(i)?'#c0392b':'#1e2229';x.moveTo(190,190);x.arc(190,190,190,a,a+arc);x.fill();x.stroke();
     x.save();x.translate(190,190);x.rotate(a+arc/2);x.textAlign="right";x.fillStyle="#fff";x.font="bold 12px sans-serif";x.fillText(i,174,4);x.restore();
@@ -14,8 +14,9 @@ for(let r=3;r>=1;r--)for(let col=0;col<12;col++){
 let activeSlot=0,bets=[{t:'num',v:'0',lbl:'Numéro 0 (x36)'},{t:'col',v:'red',lbl:'ROUGE (x2)'}];
 const slot2On=()=>hasSlot2||tempSlot2;
 const isConflict=(a,b)=>(a.t===b.t&&a.v===b.v)||(a.t===b.t&&['col','par','half'].includes(a.t)&&a.v!==b.v);
+const clampBet=(el,min)=>{let v=parseInt(el.value);if(isNaN(v)||v<min)return min;if(v>10000){v=10000;el.value=10000}return v};
 const updRl=()=>{
-    const s0=Math.max(1,parseInt($('rl-bet-0').value)||1),s1=slot2On()?Math.max(1,parseInt($('rl-bet-1').value)||1):0,tot=s0+s1;
+    const s0=clampBet($('rl-bet-0'),1),s1=slot2On()?clampBet($('rl-bet-1'),1):0,tot=s0+s1;
     $('slbl-0').textContent=bets.at(0).lbl;$('slbl-1').textContent=bets.at(1).lbl;
     $('sp').textContent=`Lancer la roulette (${tot})`;
     $('m1').textContent=slot2On()?`Pari 1 : ${bets.at(0).lbl} (${s0}) • Pari 2 : ${bets.at(1).lbl} (${s1})`:`Pari 1 : ${bets.at(0).lbl} • Mise : ${s0} crédits`;
@@ -36,6 +37,7 @@ document.querySelectorAll('.chip').forEach(ch=>ch.onclick=e=>{
     $(`rl-bet-${s}`).value=ch.dataset.m;updRl();
 });
 document.querySelectorAll('.rl-in').forEach(inp=>inp.oninput=()=>{
+    if(parseInt(inp.value)>10000)inp.value=10000;
     const s=+inp.dataset.s;document.querySelectorAll(`.chip[data-s="${s}"]`).forEach(el=>el.classList.toggle('act',el.dataset.m===inp.value));updRl();
 });
 document.querySelectorAll('.rb').forEach(b=>b.onclick=()=>{
@@ -60,7 +62,7 @@ $('c1').onclick=()=>go('g1');$('c2').onclick=()=>go('g2');$('c3').onclick=()=>go
 $('logo').onclick=$('b1').onclick=$('b2').onclick=$('b3').onclick=$('b4').onclick=$('b5').onclick=()=>go('menu');
 $('sp').onclick=()=>{
     if(bz)return;const s0=parseInt($('rl-bet-0').value),s1=slot2On()?parseInt($('rl-bet-1').value):0;
-    if(isNaN(s0)||s0<1||(slot2On()&&(isNaN(s1)||s1<1))){$('m1').textContent="⚠️ Mise invalide";$('m1').style.color="#e6b800";return}
+    if(isNaN(s0)||s0<1||s0>10000||(slot2On()&&(isNaN(s1)||s1<1||s1>10000))){$('m1').textContent="⚠️ Mise entre 1 et 10 000";$('m1').style.color="#e6b800";return}
     const tot=s0+s1;if(cr<tot){$('m1').textContent=`❌ ${tot} crédits requis !`;$('m1').style.color="#e74c3c";return}
     add(-tot);bz=1;$('sp').disabled=1;$('m1').textContent="Les jeux sont faits, rien ne va plus...";$('m1').style.color="";
     const w=Math.floor(Math.random()*37),sg=360/37,tg=270-(w*sg)-(sg/2);
@@ -91,7 +93,7 @@ const rnd=(h,id,hide=0,af=0)=>{
     el.querySelectorAll('.deal-start').forEach((cd,idx)=>setTimeout(()=>requestAnimationFrame(()=>cd.classList.remove('deal-start')),idx*160+20));
 };
 document.querySelectorAll('.bchip').forEach(b=>b.onclick=()=>{if(!bjOn){document.querySelectorAll('.bchip').forEach(e=>e.classList.remove('act'));b.classList.add('act');$('bj-bet').value=b.dataset.m;$('bj-new').textContent=`Distribuer (${b.dataset.m})`}});
-$('bj-bet').oninput=()=>{const v=Math.max(2,parseInt($('bj-bet').value)||2);document.querySelectorAll('.bchip').forEach(e=>e.classList.toggle('act',e.dataset.m===$('bj-bet').value));$('bj-new').textContent=`Distribuer (${v})`};
+$('bj-bet').oninput=()=>{if(parseInt($('bj-bet').value)>10000)$('bj-bet').value=10000;const v=Math.max(2,parseInt($('bj-bet').value)||2);document.querySelectorAll('.bchip').forEach(e=>e.classList.toggle('act',e.dataset.m===$('bj-bet').value));$('bj-new').textContent=`Distribuer (${v})`};
 function bjEnd(txt,col,win){
     bjOn=0;$('bj-bet-bar').classList.remove('hid');$('bj-act-bar').classList.add('hid');
     rnd(dh,'d-cards',0,1);$('d-sc').textContent=sc(dh);
@@ -99,8 +101,9 @@ function bjEnd(txt,col,win){
     $('m3').textContent=txt;$('m3').style.color=col;if(win>0)add(win);
 }
 $('bj-new').onclick=()=>{
+    if(parseInt($('bj-bet').value)>10000)$('bj-bet').value=10000;
     const stk=parseInt($('bj-bet').value);
-    if(isNaN(stk)||stk<2){$('m3').textContent="⚠️ Mise minimum : 2 crédits";$('m3').style.color="#e6b800";return}
+    if(isNaN(stk)||stk<2||stk>10000){$('m3').textContent="⚠️ Mise entre 2 et 10 000 crédits";$('m3').style.color="#e6b800";return}
     if(cr<stk){$('m3').textContent=`❌ ${stk} crédits requis !`;$('m3').style.color="#e74c3c";return}
     add(-stk);bjBet=stk;bjIns=0;dk=[];['♠','♥','♦','♣'].forEach(s=>['A','2','3','4','5','6','7','8','9','10','J','Q','K'].forEach(v=>dk.push({v,s})));
     dk.sort(()=>Math.random()-.5);ph=[dk.pop(),dk.pop()];dh=[dk.pop(),dk.pop()];bjOn=1;
