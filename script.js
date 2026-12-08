@@ -125,6 +125,7 @@ $('buy').onclick=()=>{
 };
 $('st').onclick=()=>$('md').classList.add('act');$('cl').onclick=()=>$('md').classList.remove('act');
 $('th').onclick=()=>{const l=document.body.classList.toggle('light');$('th').textContent=l?'🌙 Mode sombre':'☀️ Mode clair'};
+$('rl-tuto').onclick=()=>$('tuto-md').classList.add('act');$('tuto-cl').onclick=()=>$('tuto-md').classList.remove('act');
 $('cmd-btn').onclick=()=>{$('cmd-md').classList.add('act');$('pin-in').value='';$('cmd-in').value='';$('cmd-msg').textContent='';$('pin-box').classList.remove('hid');$('con-box').classList.add('hid');$('cmd-title').textContent="🔒 Code d'accès"};
 $('cmd-cl').onclick=()=>$('cmd-md').classList.remove('act');
 $('pin-ok').onclick=()=>{
@@ -133,10 +134,10 @@ $('pin-ok').onclick=()=>{
 };
 $('cmd-run').onclick=()=>{
     const pts=$('cmd-in').value.trim().toLowerCase().split(' ').filter(Boolean);
-const [cIn,aStr,unit]=pts;
-const cmd=String.fromCharCode(47)+'give';
-const amt=parseInt(aStr);
-if(pts.length===3&&cIn===cmd&&unit==='crd'&&amt>0){
-add(amt);$('cmd-msg').textContent=`✅ +${amt} crédits ajoutés !`;$('cmd-msg').style.color='#2ecc71';$('cmd-in').value='';
-}else{$('cmd-msg').textContent=`❌ Commande inconnue (ex: ${cmd} 100 crd)`;$('cmd-msg').style.color='#e74c3c'}
+    const [cIn,aStr,unit]=pts;
+    const cmd=String.fromCharCode(47)+'give';
+    const amt=parseInt(aStr);
+    if(pts.length===3&&cIn===cmd&&unit==='crd'&&amt>0){
+        add(amt);$('cmd-msg').textContent=`✅ +${amt} crédits ajoutés !`;$('cmd-msg').style.color='#2ecc71';$('cmd-in').value='';
+    }else{$('cmd-msg').textContent=`❌ Commande inconnue (ex: ${cmd} 100 crd)`;$('cmd-msg').style.color='#e74c3c'}
 };
