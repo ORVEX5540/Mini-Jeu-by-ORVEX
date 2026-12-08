@@ -13,6 +13,7 @@ for(let r=3;r>=1;r--)for(let col=0;col<12;col++){
 }
 let activeSlot=0,bets=[{t:'num',v:'0',lbl:'Numéro 0 (x36)'},{t:'col',v:'red',lbl:'ROUGE (x2)'}];
 const slot2On=()=>hasSlot2||tempSlot2;
+const isConflict=(a,b)=>(a.t===b.t&&a.v===b.v)||(a.t===b.t&&['col','par','half'].includes(a.t)&&a.v!==b.v);
 const updRl=()=>{
     const s0=Math.max(1,parseInt($('rl-bet-0').value)||1),s1=slot2On()?Math.max(1,parseInt($('rl-bet-1').value)||1):0,tot=s0+s1;
     $('slbl-0').textContent=bets.at(0).lbl;$('slbl-1').textContent=bets.at(1).lbl;
@@ -38,8 +39,11 @@ document.querySelectorAll('.rl-in').forEach(inp=>inp.oninput=()=>{
     const s=+inp.dataset.s;document.querySelectorAll(`.chip[data-s="${s}"]`).forEach(el=>el.classList.toggle('act',el.dataset.m===inp.value));updRl();
 });
 document.querySelectorAll('.rb').forEach(b=>b.onclick=()=>{
-    if(bz)return;const t=b.dataset.t,v=b.dataset.v,lbl=t==='num'?`Numéro ${v} (x36)`:b.textContent;
-    bets[activeSlot]={t,v,lbl};markBoard();updRl();
+    if(bz)return;const t=b.dataset.t,v=b.dataset.v,lbl=t==='num'?`Numéro ${v} (x36)`:b.textContent,cand={t,v,lbl};
+    if(slot2On()&&isConflict(cand,bets.at(1-activeSlot))){
+        $('m1').textContent="⚠️ Impossible : pari identique ou opposé à l'autre case !";$('m1').style.color="#e6b800";return;
+    }
+    bets[activeSlot]=cand;markBoard();updRl();
 });
 const calcMult=(b,w)=>{
     if(b.t==='num'&&w===+b.v)return 36;
