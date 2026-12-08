@@ -5,9 +5,9 @@ for(let i=0;i<32;i++){
     const a=i*arc;x.beginPath();x.fillStyle=i%2?'#2c313a':'#e74c3c';x.moveTo(160,160);x.arc(160,160,160,a,a+arc);x.fill();x.stroke();
     x.save();x.translate(160,160);x.rotate(a+arc/2);x.textAlign="right";x.fillStyle="#fff";x.font="bold 11px sans-serif";x.fillText(i+1,146,4);x.restore();
 }
-const go=v=>{if(!bz)['menu','g1','g2','g3','shop'].forEach(k=>$(k).classList.toggle('hid',k!==v))};
-$('c1').onclick=()=>go('g1');$('c2').onclick=()=>go('g2');$('c3').onclick=()=>go('g3');
-$('logo').onclick=$('b1').onclick=$('b2').onclick=$('b3').onclick=$('b4').onclick=()=>go('menu');
+const go=v=>{if(!bz)['menu','g1','g2','g3','g4','shop'].forEach(k=>$(k).classList.toggle('hid',k!==v))};
+$('c1').onclick=()=>go('g1');$('c2').onclick=()=>go('g2');$('c3').onclick=()=>go('g3');$('c4').onclick=()=>go('g4');
+$('logo').onclick=$('b1').onclick=$('b2').onclick=$('b3').onclick=$('b4').onclick=$('b5').onclick=()=>go('menu');
 $('sp').onclick=()=>{
     if(bz)return;const n=parseInt($('bet').value);
     if(isNaN(n)||n<1||n>32){$('m1').textContent="⚠️ Numéro invalide";$('m1').style.color="#e6b800";return}
@@ -57,6 +57,23 @@ $('bj-stand').onclick=()=>{
     else if(p===d)bjEnd(`🤝 Égalité (${p}) ! Mise rendue (+25)`,"#f1c40f",25);
     else bjEnd(`Perdu ! ${p} contre ${d}`,"#e74c3c",0);
 };
+const syms=['🍒','🍋','🔔','💎','7️⃣'];
+$('sl-btn').onclick=()=>{
+    if(bz)return;if(cr<20){$('m4').textContent="❌ 20 crédits requis !";$('m4').style.color="#e74c3c";return}
+    add(-20);bz=1;$('sl-btn').disabled=1;$('m4').textContent="Les rouleaux tournent...";$('m4').style.color="";
+    const reels=[$('r1'),$('r2'),$('r3')];reels.forEach(r=>r.classList.add('spin'));
+    const res=[0,1,2].map(()=>syms[Math.floor(Math.random()*syms.length)]);
+    const iv=setInterval(()=>reels.forEach((r,i)=>{if(r.classList.contains('spin'))r.textContent=syms[Math.floor(Math.random()*syms.length)]}),80);
+    [700,1150,1600].forEach((t,i)=>setTimeout(()=>{
+        reels[i].classList.remove('spin');reels[i].textContent=res[i];
+        if(i===2){
+            clearInterval(iv);bz=0;$('sl-btn').disabled=0;
+            if(res[0]===res[1]&&res[1]===res[2]){const g=res[0]==='7️⃣'?250:100;add(g);$('m4').textContent=`🎉 JACKPOT ${res.join('')} (+${g})`;$('m4').style.color="#2ecc71"}
+            else if(res[0]===res[1]||res[1]===res[2]||res[0]===res[2]){add(30);$('m4').textContent=`✨ Paire ! (+30 crédits)`;$('m4').style.color="#f1c40f"}
+            else{$('m4').textContent="Perdu ! Retentez votre chance";$('m4').style.color="#e74c3c"}
+        }
+    },t));
+};
 let isEarly=localStorage.getItem('orvexEarlyShop')==='1';
 function syncShop(on){
     isEarly=on;$('shop-soon').classList.toggle('hid',on);$('shop-real').classList.toggle('hid',!on);
@@ -87,4 +104,3 @@ $('cmd-run').onclick=()=>{
     if(m){const amt=parseInt(m[1]);add(amt);$('cmd-msg').textContent=`✅ +${amt} crédits ajoutés !`;$('cmd-msg').style.color='#2ecc71';$('cmd-in').value=''}
     else{$('cmd-msg').textContent='❌ Commande inconnue (ex: /give 100 crd)';$('cmd-msg').style.color='#e74c3c'}
 };
-s
