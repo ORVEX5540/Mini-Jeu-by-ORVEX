@@ -11,18 +11,26 @@ for(let r=3;r>=1;r--)for(let col=0;col<12;col++){
     const n=col*3+r,d=document.createElement('div');
     d.className=`rb ${reds.has(n)?'rb-red':'rb-blk'}`;d.dataset.t='num';d.dataset.v=n;d.textContent=n;numsEl.appendChild(d);
 }
-let rlBet={t:'num',v:'0',lbl:'Numéro 0 (x36)'};
+let rlBet={t:'num',v:'0',lbl:'Numéro 0 (x36)'},rlStake=10;
+const updRl=()=>{const v=Math.max(1,parseInt($('rl-bet').value)||1);rlStake=v;$('sp').textContent=`Lancer la roulette (${v})`;$('m1').textContent=`Pari sélectionné : ${rlBet.lbl} • Mise : ${v} crédits`;$('m1').style.color=''};
+document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
+    if(bz)return;document.querySelectorAll('.chip').forEach(el=>el.classList.remove('act'));ch.classList.add('act');
+    $('rl-bet').value=ch.dataset.m;updRl();
+});
+$('rl-bet').oninput=()=>{document.querySelectorAll('.chip').forEach(el=>el.classList.toggle('act',el.dataset.m===$('rl-bet').value));updRl()};
 document.querySelectorAll('.rb').forEach(b=>b.onclick=()=>{
     if(bz)return;document.querySelectorAll('.rb').forEach(el=>el.classList.remove('act'));b.classList.add('act');
     const t=b.dataset.t,v=b.dataset.v,lbl=t==='num'?`Numéro ${v} (x36)`:b.textContent;
-    rlBet={t,v,lbl};$('m1').textContent=`Pari sélectionné : ${lbl} • Mise : 10 crédits`;$('m1').style.color='';
+    rlBet={t,v,lbl};updRl();
 });
 const go=v=>{if(!bz){['menu','g1','g2','g3','g4','shop'].forEach(k=>$(k).classList.toggle('hid',k!==v));document.querySelector('.mn').classList.toggle('no-bg',v==='shop')}};
 $('c1').onclick=()=>go('g1');$('c2').onclick=()=>go('g2');$('c3').onclick=()=>go('g3');$('c4').onclick=()=>go('g4');
 $('logo').onclick=$('b1').onclick=$('b2').onclick=$('b3').onclick=$('b4').onclick=$('b5').onclick=()=>go('menu');
 $('sp').onclick=()=>{
-    if(bz)return;if(cr<10){$('m1').textContent="❌ 10 crédits requis !";$('m1').style.color="#e74c3c";return}
-    add(-10);bz=1;$('sp').disabled=1;$('m1').textContent="Les jeux sont faits, rien ne va plus...";$('m1').style.color="";
+    if(bz)return;const stk=parseInt($('rl-bet').value);
+    if(isNaN(stk)||stk<1){$('m1').textContent="⚠️ Mise invalide";$('m1').style.color="#e6b800";return}
+    if(cr<stk){$('m1').textContent=`❌ ${stk} crédits requis !`;$('m1').style.color="#e74c3c";return}
+    add(-stk);bz=1;$('sp').disabled=1;$('m1').textContent="Les jeux sont faits, rien ne va plus...";$('m1').style.color="";
     const w=Math.floor(Math.random()*37),sg=360/37,tg=270-(w*sg)-(sg/2);
     let d=tg-(rt%360);if(d<0)d+=360;rt+=2160+d;c.style.transform=`rotate(${rt}deg)`;
     setTimeout(()=>{
@@ -35,7 +43,7 @@ $('sp').onclick=()=>{
             if(t==='doz'&&((v==='1'&&w<=12)||(v==='2'&&w>=13&&w<=24)||(v==='3'&&w>=25)))mult=3;
         }
         const colName=w===0?'Vert':reds.has(w)?'Rouge':'Noir';
-        if(mult>0){const gain=10*mult;add(gain);$('m1').textContent=`🎉 Tombé sur ${w} (${colName}) ! Gagné +${gain} crédits`;$('m1').style.color="#2ecc71"}
+        if(mult>0){const gain=stk*mult;add(gain);$('m1').textContent=`🎉 Tombé sur ${w} (${colName}) ! Gagné +${gain} crédits`;$('m1').style.color="#2ecc71"}
         else{$('m1').textContent=`Perdu ! Tombé sur ${w} (${colName})`;$('m1').style.color="#e74c3c"}
     },4000);
 };
@@ -86,13 +94,14 @@ $('sl-btn').onclick=()=>{
     add(-20);bz=1;$('sl-btn').disabled=1;$('m4').textContent="Les rouleaux tournent...";$('m4').style.color="";
     const reels=[$('r1'),$('r2'),$('r3')];reels.forEach(r=>r.classList.add('spin'));
     const res=[0,1,2].map(()=>syms[Math.floor(Math.random()*syms.length)]);
-    const iv=setInterval(()=>reels.forEach((r,i)=>{if(r.classList.contains('spin'))r.textContent=syms[Math.floor(Math.random()*syms.length)]}),80);
+    const [s1,s2,s3]=res;
+    const iv=setInterval(()=>reels.forEach(r=>{if(r.classList.contains('spin'))r.textContent=syms[Math.floor(Math.random()*syms.length)]}),80);
     [700,1150,1600].forEach((t,i)=>setTimeout(()=>{
-        reels[i].classList.remove('spin');reels[i].textContent=res[i];
+        const rl=reels.at(i);rl.classList.remove('spin');rl.textContent=res.at(i);
         if(i===2){
             clearInterval(iv);bz=0;$('sl-btn').disabled=0;
-            if(res[0]===res[1]&&res[1]===res[2]){const g=res[0]==='7️⃣'?250:100;add(g);$('m4').textContent=`🎉 JACKPOT ${res.join('')} (+${g})`;$('m4').style.color="#2ecc71"}
-            else if(res[0]===res[1]||res[1]===res[2]||res[0]===res[2]){add(30);$('m4').textContent=`✨ Paire ! (+30 crédits)`;$('m4').style.color="#f1c40f"}
+            if(s1===s2&&s2===s3){const g=s1==='7️⃣'?250:100;add(g);$('m4').textContent=`🎉 JACKPOT ${res.join('')} (+${g})`;$('m4').style.color="#2ecc71"}
+            else if(s1===s2||s2===s3||s1===s3){add(30);$('m4').textContent=`✨ Paire ! (+30 crédits)`;$('m4').style.color="#f1c40f"}
             else{$('m4').textContent="Perdu ! Retentez votre chance";$('m4').style.color="#e74c3c"}
         }
     },t));
@@ -123,7 +132,11 @@ $('pin-ok').onclick=()=>{
     else{$('cmd-msg').textContent='❌ Code incorrect';$('cmd-msg').style.color='#e74c3c'}
 };
 $('cmd-run').onclick=()=>{
-    const m=$('cmd-in').value.trim().match(/^\/give\s+(\d+)\s+crd$/i);
-    if(m){const amt=parseInt(m[1]);add(amt);$('cmd-msg').textContent=`✅ +${amt} crédits ajoutés !`;$('cmd-msg').style.color='#2ecc71';$('cmd-in').value=''}
-    else{$('cmd-msg').textContent='❌ Commande inconnue (ex: /give 100 crd)';$('cmd-msg').style.color='#e74c3c'}
+    const pts=$('cmd-in').value.trim().toLowerCase().split(' ').filter(Boolean);
+const [cIn,aStr,unit]=pts;
+const cmd=String.fromCharCode(47)+'give';
+const amt=parseInt(aStr);
+if(pts.length===3&&cIn===cmd&&unit==='crd'&&amt>0){
+add(amt);$('cmd-msg').textContent=`✅ +${amt} crédits ajoutés !`;$('cmd-msg').style.color='#2ecc71';$('cmd-in').value='';
+}else{$('cmd-msg').textContent=`❌ Commande inconnue (ex: ${cmd} 100 crd)`;$('cmd-msg').style.color='#e74c3c'}
 };
