@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mini-Jeux by ORVEX</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <aside class="sb">
@@ -18,7 +18,7 @@
     <div class="vw" id="menu">
         <h2 style="margin-top:20px">🎮 Choisissez un jeu</h2>
         <div class="grid">
-            <div class="card" id="c1"><div style="font-size:40px;margin-bottom:10px">🎡</div><h3>Roulette russe</h3><p style="font-size:13px;opacity:.75">Gratuit • +100 crédits</p></div>
+            <div class="card" id="c1"><div style="font-size:40px;margin-bottom:10px">🎡</div><h3>Roulette Casino</h3><p style="font-size:13px;opacity:.75">Mise : 10 • Jusqu'à x36</p></div>
             <div class="card" id="c2"><div style="font-size:40px;margin-bottom:10px">🪙</div><h3>Pile ou face</h3><p style="font-size:13px;opacity:.75">Mise : 15 • +20 crédits</p></div>
             <div class="card" id="c3"><div style="font-size:40px;margin-bottom:10px">🃏</div><h3>Blackjack</h3><p style="font-size:13px;opacity:.75">Mise : 25 • +50 crédits</p></div>
             <div class="card" id="c4"><div style="font-size:40px;margin-bottom:10px">🎰</div><h3>Machine à sous</h3><p style="font-size:13px;opacity:.75">Mise : 20 • Jusqu'à +250</p></div>
@@ -27,9 +27,26 @@
     </div>
     <div class="vw hid" id="g1">
         <button class="bt bk top-menu" id="b1">⬅ Menu</button>
-        <div class="sg"><div class="wb"><div class="pt"></div><canvas id="w" width="420" height="420"></canvas></div></div>
-        <div class="ms" id="m1">Choisissez un numéro et lancez la roue !</div>
-        <div class="ct"><label style="font-size:17px;font-weight:bold">Numéro :</label><input type="number" id="bet" min="1" max="32" value="7"><button class="bt" id="sp">Lancer</button></div>
+        <div class="rl-wrap">
+            <div class="wb"><div class="pt"></div><canvas id="w" width="380" height="380"></canvas></div>
+            <div class="rl-board">
+                <div class="rb rb-0 act" data-t="num" data-v="0">0 (x36)</div>
+                <div class="rl-nums" id="rl-nums"></div>
+                <div class="rl-outs">
+                    <div class="rb" data-t="doz" data-v="1">1-12 (x3)</div>
+                    <div class="rb" data-t="doz" data-v="2">13-24 (x3)</div>
+                    <div class="rb" data-t="doz" data-v="3">25-36 (x3)</div>
+                    <div class="rb" data-t="half" data-v="1">1-18 (x2)</div>
+                    <div class="rb" data-t="par" data-v="even">PAIR (x2)</div>
+                    <div class="rb rb-red" data-t="col" data-v="red">ROUGE (x2)</div>
+                    <div class="rb rb-blk" data-t="col" data-v="blk">NOIR (x2)</div>
+                    <div class="rb" data-t="par" data-v="odd">IMPAIR (x2)</div>
+                    <div class="rb" data-t="half" data-v="2">19-36 (x2)</div>
+                </div>
+            </div>
+        </div>
+        <div class="ms" id="m1">Pari sélectionné : Numéro 0 (x36) • Mise : 10 crédits</div>
+        <div class="ct"><button class="bt" id="sp">Lancer la roulette (10)</button></div>
     </div>
     <div class="vw hid" id="g2">
         <button class="bt bk top-menu" id="b2">⬅ Menu</button>
@@ -100,6 +117,6 @@
         <button class="mb" id="cmd-cl">Fermer</button>
     </div>
 </div>
-<script src="script.js?v=6"></script>
+<script src="script.js?v=7"></script>
 </body>
 </html>
