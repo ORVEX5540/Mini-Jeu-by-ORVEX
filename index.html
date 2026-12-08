@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mini-Jeux by ORVEX</title>
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <aside class="sb">
@@ -56,7 +56,7 @@
                     <button class="chip" data-s="0" data-m="25">25</button>
                     <button class="chip" data-s="0" data-m="50">50</button>
                     <button class="chip" data-s="0" data-m="100">100</button>
-                    <input type="number" class="rl-in" id="rl-bet-0" data-s="0" min="1" value="10">
+                    <input type="number" class="rl-in" id="rl-bet-0" data-s="0" min="1" max="10000" value="10">
                 </div>
                 <div class="stake-col hid" id="scol-1">
                     <div class="sc-title" style="color:#00e5ff">🔵 PARI 2</div>
@@ -65,7 +65,7 @@
                     <button class="chip" data-s="1" data-m="25">25</button>
                     <button class="chip" data-s="1" data-m="50">50</button>
                     <button class="chip" data-s="1" data-m="100">100</button>
-                    <input type="number" class="rl-in" id="rl-bet-1" data-s="1" min="1" value="10">
+                    <input type="number" class="rl-in" id="rl-bet-1" data-s="1" min="1" max="10000" value="10">
                 </div>
             </div>
         </div>
@@ -90,14 +90,14 @@
             <div class="bj-hand" id="p-cards"></div>
             <div style="font-weight:bold;font-size:15px">Votre main : <span id="p-sc">0</span></div>
         </div>
-        <div class="ms" id="m3">Blackjack paie 3:2 • Le croupier tire à 16 et reste à 17</div>
+        <div class="ms" id="m3">Blackjack paie 3:2 • Mise libre (max 10 000)</div>
         <div class="ct" id="bj-bet-bar">
             <div class="bj-chips">
                 <button class="bchip" data-m="10">10</button>
                 <button class="bchip act" data-m="25">25</button>
                 <button class="bchip" data-m="50">50</button>
                 <button class="bchip" data-m="100">100</button>
-                <input type="number" id="bj-bet" min="2" step="2" value="25">
+                <input type="number" id="bj-bet" min="2" max="10000" value="25">
             </div>
             <button class="bt" id="bj-new">Distribuer (25)</button>
         </div>
@@ -146,7 +146,7 @@
         <h3 style="margin-bottom:12px;text-align:center">🎡 Tutoriel Roulette</h3>
         <div style="font-size:13px;line-height:1.5;display:flex;flex-direction:column;gap:8px">
             <p><b>1. Choisis ton pari :</b> clique sur une case du tapis vert. Si tu as la <b>2ème case de pari</b>, clique sur 🟡 Pari 1 ou 🔵 Pari 2 à droite avant de choisir ta case.</p>
-            <p><b>2. Choisis ta mise :</b> clique sur un jeton ou tape ton montant dans la colonne de droite.</p>
+            <p><b>2. Choisis ta mise :</b> clique sur un jeton ou tape ton montant (max 10 000) dans la colonne de droite.</p>
             <p><b>3. Les gains :</b> Numéro exact <b>x36</b> • Douzaine <b>x3</b> • Rouge/Noir, Pair/Impair, 1-18/19-36 <b>x2</b>.</p>
         </div>
         <button class="mb" style="background:#27ae60;color:#fff;border:0;margin-top:14px" onclick="document.getElementById('tuto-md').classList.remove('act')">J'ai compris !</button>
@@ -181,6 +181,6 @@
         <button class="mb" id="cmd-cl">Fermer</button>
     </div>
 </div>
-<script src="script.js?v=16"></script>
+<script src="script.js?v=17"></script>
 </body>
 </html>
