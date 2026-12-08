@@ -112,8 +112,7 @@ function syncShop(on){
     $('buy').textContent=on?'Gratuit (Test)':'500 Crédits';
     if(!on){tempCrown=false;document.querySelector('.cr').innerHTML=`Crédits : <span id="cr">${cr}</span>`}
 }
-$('early-shop').checked=isEarly;syncShop(isEarly);
-$('early-shop').onchange=e=>{localStorage.setItem('orvexEarlyShop',e.target.checked?'1':'0');syncShop(e.target.checked)};
+if($('early-shop')){$('early-shop').checked=isEarly;syncShop(isEarly);$('early-shop').onchange=e=>{localStorage.setItem('orvexEarlyShop',e.target.checked?'1':'0');syncShop(e.target.checked)}}
 $('bs').onclick=()=>{if(bz||!$('shop').classList.contains('hid'))return;bz=1;$('fd').classList.add('on');setTimeout(()=>{bz=0;go('shop');$('fd').classList.remove('on')},3450)};
 $('buy').onclick=()=>{
     if(isEarly){
@@ -125,7 +124,8 @@ $('buy').onclick=()=>{
 };
 $('st').onclick=()=>$('md').classList.add('act');$('cl').onclick=()=>$('md').classList.remove('act');
 $('th').onclick=()=>{const l=document.body.classList.toggle('light');$('th').textContent=l?'🌙 Mode sombre':'☀️ Mode clair'};
-$('rl-tuto').onclick=()=>$('tuto-md').classList.add('act');$('tuto-cl').onclick=()=>$('tuto-md').classList.remove('act');
+if($('rl-tuto'))$('rl-tuto').onclick=()=>$('tuto-md')?.classList.add('act');
+if($('tuto-cl'))$('tuto-cl').onclick=()=>$('tuto-md')?.classList.remove('act');
 $('cmd-btn').onclick=()=>{$('cmd-md').classList.add('act');$('pin-in').value='';$('cmd-in').value='';$('cmd-msg').textContent='';$('pin-box').classList.remove('hid');$('con-box').classList.add('hid');$('cmd-title').textContent="🔒 Code d'accès"};
 $('cmd-cl').onclick=()=>$('cmd-md').classList.remove('act');
 $('pin-ok').onclick=()=>{
