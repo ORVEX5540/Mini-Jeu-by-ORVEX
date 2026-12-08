@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mini-Jeux by ORVEX</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <aside class="sb">
@@ -21,6 +21,7 @@
             <div class="card" id="c1"><div style="font-size:40px;margin-bottom:10px">🎡</div><h3>Roulette russe</h3><p style="font-size:13px;opacity:.75">Gratuit • +100 crédits</p></div>
             <div class="card" id="c2"><div style="font-size:40px;margin-bottom:10px">🪙</div><h3>Pile ou face</h3><p style="font-size:13px;opacity:.75">Mise : 15 • +20 crédits</p></div>
             <div class="card" id="c3"><div style="font-size:40px;margin-bottom:10px">🃏</div><h3>Blackjack</h3><p style="font-size:13px;opacity:.75">Mise : 25 • +50 crédits</p></div>
+            <div class="card" id="c4"><div style="font-size:40px;margin-bottom:10px">🎰</div><h3>Machine à sous</h3><p style="font-size:13px;opacity:.75">Mise : 20 • Jusqu'à +250</p></div>
         </div>
         <div class="ms">Sélectionnez un mode de jeu</div>
     </div>
@@ -52,6 +53,20 @@
             <button class="bt hid" id="bj-hit">Tirer</button>
             <button class="bt hid" style="background:#e67e22" id="bj-stand">Rester</button>
         </div>
+    </div>
+    <div class="vw hid" id="g4">
+        <button class="bt bk top-menu" id="b5">⬅ Menu</button>
+        <div class="slot-box">
+            <div class="slot-title">🎰 JACKPOT ORVEX 🎰</div>
+            <div class="slot-reels">
+                <div class="reel" id="r1">🍒</div>
+                <div class="reel" id="r2">💎</div>
+                <div class="reel" id="r3">7️⃣</div>
+            </div>
+            <div style="font-size:12px;opacity:.8;margin-top:12px">2 identiques : +30 • 3 identiques : +100 • 7️⃣7️⃣7️⃣ : +250</div>
+        </div>
+        <div class="ms" id="m4">Mise : 20 crédits • Tentez le Jackpot !</div>
+        <div class="ct"><button class="bt" id="sl-btn">Tirer le levier (20)</button></div>
     </div>
     <div class="vw hid" id="shop">
         <button class="bt bk top-menu" id="b4">⬅ Menu</button>
@@ -85,6 +100,6 @@
         <button class="mb" id="cmd-cl">Fermer</button>
     </div>
 </div>
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
