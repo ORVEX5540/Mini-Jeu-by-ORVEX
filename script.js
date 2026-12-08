@@ -1,20 +1,43 @@
-const $=i=>document.getElementById(i),c=$('w'),x=c.getContext('2d'),arc=Math.PI/16;
+const $=i=>document.getElementById(i),c=$('w'),x=c.getContext('2d'),arc=(Math.PI*2)/37;
 let cr=parseInt(localStorage.getItem('wheelCredits'))||0,rt=0,bz=0,sk=0,tempCrown=false;$('cr').textContent=cr;
 const add=n=>{cr+=n;$('cr').textContent=cr;localStorage.setItem('wheelCredits',cr)};
-for(let i=0;i<32;i++){
-    const a=i*arc;x.beginPath();x.fillStyle=i%2?'#2c313a':'#e74c3c';x.moveTo(210,210);x.arc(210,210,210,a,a+arc);x.fill();x.stroke();
-    x.save();x.translate(210,210);x.rotate(a+arc/2);x.textAlign="right";x.fillStyle="#fff";x.font="bold 13px sans-serif";x.fillText(i+1,192,5);x.restore();
+const reds=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+for(let i=0;i<37;i++){
+    const a=i*arc;x.beginPath();x.fillStyle=i===0?'#27ae60':reds.has(i)?'#c0392b':'#1e2229';x.moveTo(190,190);x.arc(190,190,190,a,a+arc);x.fill();x.stroke();
+    x.save();x.translate(190,190);x.rotate(a+arc/2);x.textAlign="right";x.fillStyle="#fff";x.font="bold 12px sans-serif";x.fillText(i,174,4);x.restore();
 }
+const numsEl=$('rl-nums');
+for(let r=3;r>=1;r--)for(let col=0;col<12;col++){
+    const n=col*3+r,d=document.createElement('div');
+    d.className=`rb ${reds.has(n)?'rb-red':'rb-blk'}`;d.dataset.t='num';d.dataset.v=n;d.textContent=n;numsEl.appendChild(d);
+}
+let rlBet={t:'num',v:'0',lbl:'Numéro 0 (x36)'};
+document.querySelectorAll('.rb').forEach(b=>b.onclick=()=>{
+    if(bz)return;document.querySelectorAll('.rb').forEach(el=>el.classList.remove('act'));b.classList.add('act');
+    const t=b.dataset.t,v=b.dataset.v,lbl=t==='num'?`Numéro ${v} (x36)`:b.textContent;
+    rlBet={t,v,lbl};$('m1').textContent=`Pari sélectionné : ${lbl} • Mise : 10 crédits`;$('m1').style.color='';
+});
 const go=v=>{if(!bz){['menu','g1','g2','g3','g4','shop'].forEach(k=>$(k).classList.toggle('hid',k!==v));document.querySelector('.mn').classList.toggle('no-bg',v==='shop')}};
 $('c1').onclick=()=>go('g1');$('c2').onclick=()=>go('g2');$('c3').onclick=()=>go('g3');$('c4').onclick=()=>go('g4');
 $('logo').onclick=$('b1').onclick=$('b2').onclick=$('b3').onclick=$('b4').onclick=$('b5').onclick=()=>go('menu');
 $('sp').onclick=()=>{
-    if(bz)return;const n=parseInt($('bet').value);
-    if(isNaN(n)||n<1||n>32){$('m1').textContent="⚠️ Numéro invalide";$('m1').style.color="#e6b800";return}
-    bz=1;$('sp').disabled=1;$('m1').textContent="La roue tourne...";$('m1').style.color="";
-    const w=Math.floor(Math.random()*32)+1,sg=360/32,tg=270-((w-1)*sg)-(sg/2);
+    if(bz)return;if(cr<10){$('m1').textContent="❌ 10 crédits requis !";$('m1').style.color="#e74c3c";return}
+    add(-10);bz=1;$('sp').disabled=1;$('m1').textContent="Les jeux sont faits, rien ne va plus...";$('m1').style.color="";
+    const w=Math.floor(Math.random()*37),sg=360/37,tg=270-(w*sg)-(sg/2);
     let d=tg-(rt%360);if(d<0)d+=360;rt+=2160+d;c.style.transform=`rotate(${rt}deg)`;
-    setTimeout(()=>{bz=0;$('sp').disabled=0;if(w===n){add(100);$('m1').textContent=`🎉 Bravo ! ${w} (+100)`;$('m1').style.color="#2ecc71"}else{$('m1').textContent=`Dommage ! Tombé sur ${w}`;$('m1').style.color="#e74c3c"}},4000);
+    setTimeout(()=>{
+        bz=0;$('sp').disabled=0;let mult=0;const {t,v}=rlBet;
+        if(t==='num'&&w===+v)mult=36;
+        else if(w>0){
+            if(t==='col'&&((v==='red'&&reds.has(w))||(v==='blk'&&!reds.has(w))))mult=2;
+            if(t==='par'&&((v==='even'&&w%2===0)||(v==='odd'&&w%2===1)))mult=2;
+            if(t==='half'&&((v==='1'&&w<=18)||(v==='2'&&w>=19)))mult=2;
+            if(t==='doz'&&((v==='1'&&w<=12)||(v==='2'&&w>=13&&w<=24)||(v==='3'&&w>=25)))mult=3;
+        }
+        const colName=w===0?'Vert':reds.has(w)?'Rouge':'Noir';
+        if(mult>0){const gain=10*mult;add(gain);$('m1').textContent=`🎉 Tombé sur ${w} (${colName}) ! Gagné +${gain} crédits`;$('m1').style.color="#2ecc71"}
+        else{$('m1').textContent=`Perdu ! Tombé sur ${w} (${colName})`;$('m1').style.color="#e74c3c"}
+    },4000);
 };
 function fl(ch){
     if(bz)return;if(cr<15){$('m2').textContent="❌ 15 crédits requis !";$('m2').style.color="#e74c3c";return}
