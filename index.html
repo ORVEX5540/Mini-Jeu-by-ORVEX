@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mini-Jeux by ORVEX</title>
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
 <aside class="sb">
@@ -22,6 +22,7 @@
             <div class="card" id="c2"><div style="font-size:40px;margin-bottom:10px">🪙</div><h3>Pile ou face</h3><p style="font-size:13px;opacity:.75">Mise : 15 • +20 crédits</p></div>
             <div class="card" id="c3"><div style="font-size:40px;margin-bottom:10px">🃏</div><h3>Blackjack</h3><p style="font-size:13px;opacity:.75">Vraies règles • BJ 3:2</p></div>
             <div class="card" id="c4"><div style="font-size:40px;margin-bottom:10px">🎰</div><h3>Machine à sous</h3><p style="font-size:13px;opacity:.75">Mise : 20 • Jusqu'à +250</p></div>
+            <div class="card" id="c5"><div style="font-size:40px;margin-bottom:10px">🏇</div><h3>Course de Chevaux</h3><p style="font-size:13px;opacity:.75">5 chevaux • Gain x4</p></div>
         </div>
         <div class="ms">Sélectionnez un mode de jeu</div>
     </div>
@@ -122,6 +123,21 @@
         <div class="ms" id="m4">Mise : 20 crédits • Tentez le Jackpot !</div>
         <div class="ct"><button class="bt" id="sl-btn">Tirer le levier (20)</button></div>
     </div>
+    <div class="vw hid" id="g5">
+        <button class="bt bk top-menu" id="b6">⬅ Menu</button>
+        <div class="hr-track" id="hr-track"></div>
+        <div class="ms" id="m5">Cheval choisi : #1 Éclair (Gain x4) • Mise : 25 crédits</div>
+        <div class="ct">
+            <div class="bj-chips">
+                <button class="hchip" data-m="10">10</button>
+                <button class="hchip act" data-m="25">25</button>
+                <button class="hchip" data-m="50">50</button>
+                <button class="hchip" data-m="100">100</button>
+                <input type="number" id="hr-bet" min="1" max="10000" value="25">
+            </div>
+            <button class="bt" id="hr-go">Lancer la course (25)</button>
+        </div>
+    </div>
     <div class="vw hid" id="shop">
         <button class="bt bk top-menu" id="b4">⬅ Menu</button>
         <h2 style="margin-top:15px">🛒 Boutique ORVEX</h2>
@@ -176,6 +192,6 @@
         <button class="mb" id="cmd-cl">Fermer</button>
     </div>
 </div>
-<script src="script.js?v=18"></script>
+<script src="script.js?v=19"></script>
 </body>
 </html>
