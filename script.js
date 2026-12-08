@@ -28,27 +28,27 @@ function fl(ch){
 $('bp').onclick=()=>fl('PILE');$('bf').onclick=()=>fl('FACE');
 let dk=[],ph=[],dh=[],bjOn=0;
 const sc=h=>{let s=0,a=0;h.forEach(k=>{if(k.v==='A'){a++;s+=11}else s+=['J','Q','K'].includes(k.v)?10:+k.v});while(s>21&&a>0){s-=10;a--}return s};
-const rnd=(h,id,hide,animFrom=0)=>{
+const rnd=(h,id,animFrom=0)=>{
     const el=$(id);
     el.innerHTML=h.map((k,i)=>{
         const cls=i>=animFrom?'deal-start':'';
-        return hide&&i===1?`<div class="pcard ${cls}">?</div>`:`<div class="pcard ${['♥','♦'].includes(k.s)?'red':''} ${cls}">${k.v}${k.s}</div>`;
+        return `<div class="pcard ${['♥','♦'].includes(k.s)?'red':''} ${cls}">${k.v}${k.s}</div>`;
     }).join('');
     el.querySelectorAll('.deal-start').forEach((card,idx)=>{
         setTimeout(()=>requestAnimationFrame(()=>card.classList.remove('deal-start')),idx*160+20);
     });
 };
-function bjEnd(txt,col,win){bjOn=0;$('bj-new').classList.remove('hid');$('bj-hit').classList.add('hid');$('bj-stand').classList.add('hid');rnd(dh,'d-cards',0,1);$('d-sc').textContent=sc(dh);$('m3').textContent=txt;$('m3').style.color=col;if(win)add(win)}
+function bjEnd(txt,col,win){bjOn=0;$('bj-new').classList.remove('hid');$('bj-hit').classList.add('hid');$('bj-stand').classList.add('hid');rnd(dh,'d-cards',1);$('d-sc').textContent=sc(dh);$('m3').textContent=txt;$('m3').style.color=col;if(win)add(win)}
 $('bj-new').onclick=()=>{
     if(cr<25){$('m3').textContent="❌ 25 crédits requis !";$('m3').style.color="#e74c3c";return}
     add(-25);dk=[];['♠','♥','♦','♣'].forEach(s=>['A','2','3','4','5','6','7','8','9','10','J','Q','K'].forEach(v=>dk.push({v,s})));
-    dk.sort(()=>Math.random()-.5);ph=[dk.pop(),dk.pop()];dh=[dk.pop(),dk.pop()];bjOn=1;
+    dk.sort(()=>Math.random()-.5);ph=[dk.pop(),dk.pop()];dh=[dk.pop()];bjOn=1;
     $('bj-new').classList.add('hid');$('bj-hit').classList.remove('hid');$('bj-stand').classList.remove('hid');
-    rnd(ph,'p-cards',0,0);rnd(dh,'d-cards',1,0);$('p-sc').textContent=sc(ph);$('d-sc').textContent='?';$('m3').textContent="Tirer ou Rester ?";$('m3').style.color="";
+    rnd(ph,'p-cards',0);rnd(dh,'d-cards',0);$('p-sc').textContent=sc(ph);$('d-sc').textContent=sc(dh);$('m3').textContent="Tirer ou Rester ?";$('m3').style.color="";
     if(sc(ph)===21)bjEnd("🎉 BLACKJACK ! (+50 crédits)","#2ecc71",50);
 };
 $('bj-hit').onclick=()=>{
-    if(!bjOn)return;ph.push(dk.pop());rnd(ph,'p-cards',0,ph.length-1);const p=sc(ph);$('p-sc').textContent=p;
+    if(!bjOn)return;ph.push(dk.pop());rnd(ph,'p-cards',ph.length-1);const p=sc(ph);$('p-sc').textContent=p;
     if(p>21)bjEnd(`💥 Dépassé (${p}) ! Perdu.`,"#e74c3c",0);else if(p===21)$('bj-stand').click();
 };
 $('bj-stand').onclick=()=>{
@@ -75,7 +75,7 @@ $('buy').onclick=()=>{
     add(-500);$('ms').textContent="✅ Couronne d'Or achetée !";$('ms').style.color="#2ecc71";
 };
 $('st').onclick=()=>$('md').classList.add('act');$('cl').onclick=()=>$('md').classList.remove('act');
-$('th').onclick=()=>{const l=document.body.classList.toggle('light');$('th').textContent=l?'🌙 Mode clair':'☀️ Mode clair'};
+$('th').onclick=()=>{const l=document.body.classList.toggle('light');$('th').textContent=l?'🌙 Mode sombre':'☀️ Mode clair'};
 $('cmd-btn').onclick=()=>{$('cmd-md').classList.add('act');$('pin-in').value='';$('cmd-in').value='';$('cmd-msg').textContent='';$('pin-box').classList.remove('hid');$('con-box').classList.add('hid');$('cmd-title').textContent="🔒 Code d'accès"};
 $('cmd-cl').onclick=()=>$('cmd-md').classList.remove('act');
 $('pin-ok').onclick=()=>{
@@ -87,3 +87,4 @@ $('cmd-run').onclick=()=>{
     if(m){const amt=parseInt(m[1]);add(amt);$('cmd-msg').textContent=`✅ +${amt} crédits ajoutés !`;$('cmd-msg').style.color='#2ecc71';$('cmd-in').value=''}
     else{$('cmd-msg').textContent='❌ Commande inconnue (ex: /give 100 crd)';$('cmd-msg').style.color='#e74c3c'}
 };
+s
