@@ -160,7 +160,7 @@ $('hr-go').onclick=()=>{
         }
     },60);
 };
-let isEarly=localStorage.getItem('orvexEarlyShop')==='1';
+let isEarly=localStorage.getItem('orvexEarlyShop')==='1',isAdm=localStorage.getItem('orvexAdmin')==='1';
 function syncShop(on){
     isEarly=on;if(!on){tempCrown=false;tempSlot2=false}
     $('buy').textContent=crownOn()?'✅ Équipée':on?'Gratuit (Admin)':'500 Crédits';
@@ -169,6 +169,14 @@ function syncShop(on){
     $('scol-1').classList.toggle('hid',!slot2On());if(!slot2On()){activeSlot=0;$('scol-0').classList.add('sel');$('scol-1').classList.remove('sel')}
     markBoard();updRl();
 }
+const syncAdm=ok=>{
+    isAdm=ok;localStorage.setItem('orvexAdmin',ok?'1':'0');
+    $('adm-logout').classList.toggle('hid',!ok);
+    $('pin-box').classList.toggle('hid',ok);$('con-box').classList.toggle('hid',!ok);
+    $('cmd-title').textContent=ok?'💻 Console ADMIN':"🔒 Code d'accès";
+    if(!ok&&isEarly){$('early-shop').checked=false;localStorage.setItem('orvexEarlyShop','0');syncShop(false)}
+};
+syncAdm(isAdm);
 if($('early-shop')){$('early-shop').checked=isEarly;syncShop(isEarly);$('early-shop').onchange=e=>{localStorage.setItem('orvexEarlyShop',e.target.checked?'1':'0');syncShop(e.target.checked)}}else syncShop(false);
 $('bs').onclick=()=>{if(bz||!$('shop').classList.contains('hid'))return;bz=1;$('fd').classList.add('on');setTimeout(()=>{bz=0;go('shop');$('fd').classList.remove('on')},3450)};
 $('buy').onclick=()=>{if(crownOn()){$('ms').textContent="✅ Déjà équipée !";$('ms').style.color="#f1c40f";return}if(isEarly){tempCrown=true;syncShop(true);$('ms').textContent="✅ Couronne d'Or équipée (test Admin) !";$('ms').style.color="#2ecc71";return}if(cr<500){$('ms').textContent=`❌ Manque ${500-cr} crédits !`;$('ms').style.color="#e74c3c";return}add(-500);hasCrown=true;localStorage.setItem('orvexCrown','1');syncShop(false);$('ms').textContent="✅ Couronne d'Or achetée !";$('ms').style.color="#2ecc71"};
@@ -178,9 +186,10 @@ $('stats-btn').onclick=()=>{showStats();$('stats-md').classList.add('act')};$('s
 $('stats-rst').onclick=()=>{stData={p:0,w:0,best:0,won:0};localStorage.setItem('orvexStats',JSON.stringify(stData));showStats()};
 $('st').onclick=()=>$('md').classList.add('act');$('cl').onclick=()=>$('md').classList.remove('act');
 $('th').onclick=()=>{const l=document.body.classList.toggle('light');$('th').textContent=l?'🌙 Mode sombre':'☀️ Mode clair'};
-$('cmd-btn').onclick=()=>{$('cmd-md').classList.add('act');$('pin-in').value='';$('cmd-in').value='';$('cmd-msg').textContent='';$('pin-box').classList.remove('hid');$('con-box').classList.add('hid');$('cmd-title').textContent="🔒 Code d'accès"};
+$('cmd-btn').onclick=()=>{$('cmd-md').classList.add('act');$('pin-in').value='';$('cmd-in').value='';$('cmd-msg').textContent='';syncAdm(isAdm)};
 $('cmd-cl').onclick=()=>$('cmd-md').classList.remove('act');
-$('pin-ok').onclick=()=>{if($('pin-in').value==='1901'){$('pin-box').classList.add('hid');$('con-box').classList.remove('hid');$('cmd-title').textContent='💻 Console ADMIN';$('cmd-msg').textContent=''}else{$('cmd-msg').textContent='❌ Code incorrect';$('cmd-msg').style.color='#e74c3c'}};
+$('adm-logout').onclick=()=>{syncAdm(false);$('cmd-md').classList.remove('act')};
+$('pin-ok').onclick=()=>{if($('pin-in').value==='1901'){syncAdm(true);$('cmd-msg').textContent=''}else{$('cmd-msg').textContent='❌ Code incorrect';$('cmd-msg').style.color='#e74c3c'}};
 $('cmd-run').onclick=()=>{
     const pts=$('cmd-in').value.trim().toLowerCase().split(' ').filter(Boolean),sl=String.fromCharCode(47),gCmd=sl+'give',rCmd=sl+'reset';
     if(pts.length===3&&pts[0]===gCmd&&pts[2]==='crd'&&parseInt(pts[1])>0){
