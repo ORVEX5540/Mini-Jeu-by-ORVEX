@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mini-Jeux by ORVEX</title>
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <aside class="sb">
@@ -28,33 +28,44 @@
     <div class="vw hid" id="g1">
         <div class="top-right-col">
             <button class="bt bk" id="b1">⬅ Menu</button>
-            <button class="bt bk tuto-btn" id="rl-tuto" onclick="document.getElementById('tuto-md').classList.add('act')">Tutoriel ?</button>
+            <button class="bt bk tuto-btn" onclick="document.getElementById('tuto-md').classList.add('act')">Tutoriel ?</button>
         </div>
         <div class="rl-wrap">
             <div class="wb"><div class="pt"></div><canvas id="w" width="380" height="380"></canvas></div>
-            <div class="rl-right">
-                <div class="rl-board">
-                    <div class="rb rb-0 act" data-t="num" data-v="0">0 (x36)</div>
-                    <div class="rl-nums" id="rl-nums"></div>
-                    <div class="rl-outs">
-                        <div class="rb" data-t="doz" data-v="1">1-12 (x3)</div>
-                        <div class="rb" data-t="doz" data-v="2">13-24 (x3)</div>
-                        <div class="rb" data-t="doz" data-v="3">25-36 (x3)</div>
-                        <div class="rb" data-t="half" data-v="1">1-18 (x2)</div>
-                        <div class="rb" data-t="par" data-v="even">PAIR (x2)</div>
-                        <div class="rb rb-red" data-t="col" data-v="red">ROUGE (x2)</div>
-                        <div class="rb rb-blk" data-t="col" data-v="blk">NOIR (x2)</div>
-                        <div class="rb" data-t="par" data-v="odd">IMPAIR (x2)</div>
-                        <div class="rb" data-t="half" data-v="2">19-36 (x2)</div>
-                    </div>
-                    <div class="rl-info" id="m1">Pari sélectionné : Numéro 0 (x36) • Mise : 10 crédits</div>
+            <div class="rl-board">
+                <div class="rb rb-0 act" data-t="num" data-v="0">0 (x36)</div>
+                <div class="rl-nums" id="rl-nums"></div>
+                <div class="rl-outs">
+                    <div class="rb" data-t="doz" data-v="1">1-12 (x3)</div>
+                    <div class="rb" data-t="doz" data-v="2">13-24 (x3)</div>
+                    <div class="rb" data-t="doz" data-v="3">25-36 (x3)</div>
+                    <div class="rb" data-t="half" data-v="1">1-18 (x2)</div>
+                    <div class="rb" data-t="par" data-v="even">PAIR (x2)</div>
+                    <div class="rb rb-red" data-t="col" data-v="red">ROUGE (x2)</div>
+                    <div class="rb rb-blk" data-t="col" data-v="blk">NOIR (x2)</div>
+                    <div class="rb" data-t="par" data-v="odd">IMPAIR (x2)</div>
+                    <div class="rb" data-t="half" data-v="2">19-36 (x2)</div>
                 </div>
-                <div class="chip-bar">
-                    <button class="chip act" data-m="10">10</button>
-                    <button class="chip" data-m="25">25</button>
-                    <button class="chip" data-m="50">50</button>
-                    <button class="chip" data-m="100">100</button>
-                    <input type="number" id="rl-bet" min="1" value="10" title="Mise personnalisée">
+                <div class="rl-info" id="m1">Pari 1 : Numéro 0 (x36) • Mise : 10 crédits</div>
+            </div>
+            <div class="rl-stakes">
+                <div class="stake-col sel" id="scol-0">
+                    <div class="sc-title" style="color:#f1c40f">🟡 PARI 1</div>
+                    <div class="sc-sub" id="slbl-0">Numéro 0 (x36)</div>
+                    <button class="chip act" data-s="0" data-m="10">10</button>
+                    <button class="chip" data-s="0" data-m="25">25</button>
+                    <button class="chip" data-s="0" data-m="50">50</button>
+                    <button class="chip" data-s="0" data-m="100">100</button>
+                    <input type="number" class="rl-in" id="rl-bet-0" data-s="0" min="1" value="10">
+                </div>
+                <div class="stake-col hid" id="scol-1">
+                    <div class="sc-title" style="color:#00e5ff">🔵 PARI 2</div>
+                    <div class="sc-sub" id="slbl-1">ROUGE (x2)</div>
+                    <button class="chip act" data-s="1" data-m="10">10</button>
+                    <button class="chip" data-s="1" data-m="25">25</button>
+                    <button class="chip" data-s="1" data-m="50">50</button>
+                    <button class="chip" data-s="1" data-m="100">100</button>
+                    <input type="number" class="rl-in" id="rl-bet-1" data-s="1" min="1" value="10">
                 </div>
             </div>
         </div>
@@ -106,7 +117,10 @@
             <p style="font-size:13px;opacity:.7;margin-top:8px">La boutique ouvrira bientôt ses portes...</p>
         </div>
         <div id="shop-real" class="shop-box hid">
-            <div class="card" style="cursor:default"><h4>Couronne d'Or</h4><p style="font-size:13px;opacity:.75;margin:8px 0 12px">Symbole royal</p><button class="bt" id="buy">500 Crédits</button></div>
+            <div class="shop-grid">
+                <div class="card" style="cursor:default"><h4>👑 Couronne d'Or</h4><p style="font-size:13px;opacity:.75;margin:8px 0 12px">Symbole royal</p><button class="bt" id="buy">500 Crédits</button></div>
+                <div class="card" style="cursor:default"><h4>🎡 2ème Case de Pari</h4><p style="font-size:13px;opacity:.75;margin:8px 0 12px">2 paris simultanés à la roulette</p><button class="bt" id="buy-slot">100 000 Crédits</button></div>
+            </div>
             <div class="ms" id="ms" style="margin-top:16px">Accès anticipé Admin activé !</div>
         </div>
     </div>
@@ -117,12 +131,11 @@
     <div class="bx" style="width:360px;text-align:left">
         <h3 style="margin-bottom:12px;text-align:center">🎡 Tutoriel Roulette</h3>
         <div style="font-size:13px;line-height:1.5;display:flex;flex-direction:column;gap:8px">
-            <p><b>1. Choisis ton pari :</b> clique sur une case du tapis vert (un numéro exact, une couleur, pair/impair, une moitié ou une douzaine).</p>
-            <p><b>2. Choisis ta mise :</b> clique sur un jeton (10, 25, 50, 100) ou tape ton propre montant dans la case.</p>
+            <p><b>1. Choisis ton pari :</b> clique sur une case du tapis vert. Si tu as la <b>2ème case de pari</b>, clique sur la colonne 🟡 Pari 1 ou 🔵 Pari 2 à droite avant de choisir ta case.</p>
+            <p><b>2. Choisis ta mise :</b> clique sur un jeton (10, 25, 50, 100) ou tape ton montant dans la colonne de droite.</p>
             <p><b>3. Les gains :</b><br>• Numéro exact (0 à 36) : <b>x36</b><br>• Douzaine (1-12, 13-24, 25-36) : <b>x3</b><br>• Rouge/Noir, Pair/Impair, 1-18/19-36 : <b>x2</b></p>
-            <p style="opacity:.8">⚠️ <i>Si la bille tombe sur le 0 vert, seuls les paris sur le 0 gagnent.</i></p>
         </div>
-        <button class="mb" style="background:#27ae60;color:#fff;border:0;margin-top:14px" id="tuto-cl" onclick="document.getElementById('tuto-md').classList.remove('act')">J'ai compris !</button>
+        <button class="mb" style="background:#27ae60;color:#fff;border:0;margin-top:14px" onclick="document.getElementById('tuto-md').classList.remove('act')">J'ai compris !</button>
     </div>
 </div>
 <div class="md" id="cmd-md">
@@ -141,6 +154,6 @@
         <button class="mb" id="cmd-cl">Fermer</button>
     </div>
 </div>
-<script src="script.js?v=13"></script>
+<script src="script.js?v=14"></script>
 </body>
 </html>
