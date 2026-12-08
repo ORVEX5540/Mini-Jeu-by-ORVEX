@@ -1,7 +1,7 @@
 const $=i=>document.getElementById(i),c=$('w'),x=c.getContext('2d'),arc=(Math.PI*2)/37;
 let cr=parseInt(localStorage.getItem('wheelCredits'))||0,rt=0,bz=0,sk=0,hasCrown=localStorage.getItem('orvexCrown')==='1',tempCrown=false,hasSlot2=localStorage.getItem('orvexSlot2')==='1',tempSlot2=false;$('cr').textContent=cr;
 const add=n=>{cr+=n;$('cr').textContent=cr;localStorage.setItem('wheelCredits',cr)};
-const reds=new Set();
+const reds=new Set('1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36'.split(',').map(Number));
 for(let i=0;i<37;i++){
     const a=i*arc;x.beginPath();x.fillStyle=i===0?'#27ae60':reds.has(i)?'#c0392b':'#1e2229';x.moveTo(190,190);x.arc(190,190,190,a,a+arc);x.fill();x.stroke();
     x.save();x.translate(190,190);x.rotate(a+arc/2);x.textAlign="right";x.fillStyle="#fff";x.font="bold 12px sans-serif";x.fillText(i,174,4);x.restore();
@@ -100,7 +100,23 @@ function bjEnd(txt,col,win){
     if(bjIns>0&&isBJ(dh)){const ig=bjIns*3;add(ig);txt+=` • 🛡️ Assurance +${ig}`}
     $('m3').textContent=txt;$('m3').style.color=col;if(win>0)add(win);
 }
-const syms=['🍒','🍋','🔔','💎','7️⃣'];
+$('bj-new').onclick=()=>{
+    if(parseInt($('bj-bet').value)>10000)$('bj-bet').value=10000;
+    const stk=parseInt($('bj-bet').value);
+    if(isNaN(stk)||stk<2||stk>10000){$('m3').textContent="⚠️ Mise entre 2 et 10 000 crédits";$('m3').style.color="#e6b800";return}
+    if(cr<stk){$('m3').textContent=`❌ ${stk} crédits requis !`;$('m3').style.color="#e74c3c";return}
+    add(-stk);bjBet=stk;bjIns=0;dk=[];['♠','♥','♦','♣'].forEach(s=>['A','2','3','4','5','6','7','8','9','10','J','Q','K'].forEach(v=>dk.push({v,s})));
+    dk.sort(()=>Math.random()-.5);ph=[dk.pop(),dk.pop()];dh=[dk.pop(),dk.pop()];bjOn=1;
+    $('bj-bet-bar').classList.add('hid');$('bj-act-bar').classList.remove('hid');
+    $('bj-dbl').classList.toggle('hid',cr<stk);
+    const up=dh.at(0),showIns=up.v==='A'&&cr>=Math.floor(stk/2);
+    $('bj-ins').classList.toggle('hid',!showIns);if(showIns)$('bj-ins').textContent=`Assurance (${Math.floor(stk/2)})`;
+    rnd(ph,'p-cards',0,0);rnd(dh,'d-cards',1,0);$('p-sc').textContent=sc(ph);$('d-sc').textContent=sc([up]);
+    $('m3').textContent=showIns?"As du croupier ! Assurance, Doubler, Tirer ou Rester ?":"Tirer, Rester ou Doubler ?";$('m3').style.color="";
+    if(isBJ(ph)){
+        if(isBJ(dh))bjEnd(`🤝 Double Blackjack ! Égalité (+${stk})`,"#f1c40f",stk);
+        else{const w=Math.floor(stk*2.5);bjEnd(`🎉 BLACKJACK NATUREL (3:2) ! +${w} crédits`,"#2ecc71",w)}
+    }const syms=['🍒','🍋','🔔','💎','7️⃣'];
 $('sl-btn').onclick=()=>{
     if(bz)return;if(cr<20){$('m4').textContent="❌ 20 crédits requis !";$('m4').style.color="#e74c3c";return}
     add(-20);bz=1;$('sl-btn').disabled=1;$('m4').textContent="Les rouleaux tournent...";$('m4').style.color="";
@@ -150,3 +166,13 @@ $('cmd-btn').onclick=()=>{$('cmd-md').classList.add('act');$('pin-in').value='';
 $('cmd-cl').onclick=()=>$('cmd-md').classList.remove('act');
 $('pin-ok').onclick=()=>{if($('pin-in').value==='1901'){$('pin-box').classList.add('hid');$('con-box').classList.remove('hid');$('cmd-title').textContent='💻 Console ADMIN';$('cmd-msg').textContent=''}else{$('cmd-msg').textContent='❌ Code incorrect';$('cmd-msg').style.color='#e74c3c'}};
 $('cmd-run').onclick=()=>{const pts=$('cmd-in').value.trim().toLowerCase().split(' ').filter(Boolean),[cIn,aStr,unit]=pts,cmd=String.fromCharCode(47)+'give',amt=parseInt(aStr);if(pts.length===3&&cIn===cmd&&unit==='crd'&&amt>0){add(amt);$('cmd-msg').textContent=`✅ +${amt} crédits ajoutés !`;$('cmd-msg').style.color='#2ecc71';$('cmd-in').value=''}else{$('cmd-msg').textContent=`❌ Commande inconnue (ex: ${cmd} 100 crd)`;$('cmd-msg').style.color='#e74c3c'}};
+
+};
+$('bj-ins').onclick=()=>{
+    const cost=Math.floor(bjBet/2);if(!bjOn||bjIns>0||cr<cost)return;
+    add(-cost);bjIns=cost;$('bj-ins').classList.add('hid');
+    $('m3').textContent=`🛡️ Assurance prise (${cost} crédits). Tirer ou Rester ?`;$('m3').style.color="#00e5ff";
+};
+$('bj-hit').onclick=()=>{if(!bjOn)return;$('bj-dbl').classList.add('hid');$('bj-ins').classList.add('hid');ph.push(dk.pop());rnd(ph,'p-cards',0,ph.length-1);const p=sc(ph);$('p-sc').textContent=p;if(p>21)bjEnd(`💥 Dépassé (${p}) ! Vous perdez.`,"#e74c3c",0);else if(p===21)$('bj-stand').click()};
+$('bj-dbl').onclick=()=>{if(!bjOn||ph.length!==2||cr<bjBet)return;add(-bjBet);bjBet*=2;$('bj-dbl').classList.add('hid');$('bj-ins').classList.add('hid');ph.push(dk.pop());rnd(ph,'p-cards',0,2);const p=sc(ph);$('p-sc').textContent=p;if(p>21)bjEnd(`💥 Dépassé (${p}) après avoir doublé !`,"#e74c3c",0);else $('bj-stand').click()};
+$('bj-stand').onclick=()=>{if(!bjOn)return;while(sc(dh)<17)dh.push(dk.pop());const p=sc(ph),d=sc(dh),dBJ=isBJ(dh);if(dBJ)bjEnd(`🂡 Blackjack du croupier ! Perdu.`,"#e74c3c",0);else if(d>21||p>d)bjEnd(`🎉 Gagné ! ${p} contre ${d} (+${bjBet*2})`,"#2ecc71",bjBet*2);else if(p===d)bjEnd(`🤝 Égalité (${p}) ! Mise rendue (+${bjBet})`,"#f1c40f",bjBet);else bjEnd(`Perdu ! ${p} contre ${d}`,"#e74c3c",0)};
