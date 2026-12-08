@@ -1,8 +1,8 @@
 const $=i=>document.getElementById(i),c=$('w'),x=c.getContext('2d'),arc=(Math.PI*2)/37;
-let cr=parseInt(localStorage.getItem('wheelCredits'))||0,rt=0,bz=0,sk=0,hasCrown=localStorage.getItem('orvexCrown')==='1',tempCrown=false,hasSlot2=localStorage.getItem('orvexSlot2')==='1',tempSlot2=false;$('cr').textContent=cr;
+let cr=parseInt(localStorage.getItem('wheelCredits'))||0,rt=0,bz=0,sk=0,hasCrown=localStorage.getItem('orvexCrown')==='1',tempCrown=false,hasSlot2=localStorage.getItem('orvexSlot2')==='1',tempSlot2=false,admX2=false;$('cr').textContent=cr;
 let stData=JSON.parse(localStorage.getItem('orvexStats')||'null')||{p:0,w:0,best:0,won:0};
 const recStat=gain=>{stData.p++;if(gain>0){stData.w++;stData.won+=gain;if(gain>stData.best)stData.best=gain}localStorage.setItem('orvexStats',JSON.stringify(stData))};
-const add=n=>{cr+=n;$('cr').textContent=cr;localStorage.setItem('wheelCredits',cr)};
+const add=n=>{if(n>0&&admX2)n*=2;cr+=n;$('cr').textContent=cr;localStorage.setItem('wheelCredits',cr)};
 const reds=new Set('1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36'.split(',').map(Number));
 const wheelOrder='0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26'.split(',').map(Number);
 wheelOrder.forEach((num,i)=>{
@@ -73,7 +73,7 @@ $('sp').onclick=()=>{
     setTimeout(()=>{
         bz=0;$('sp').disabled=0;const gain=s0*calcMult(bets.at(0),w)+(slot2On()?s1*calcMult(bets.at(1),w):0);
         const col=w===0?'Vert':reds.has(w)?'Rouge':'Noir';recStat(gain);
-        if(gain>0){add(gain);$('m1').textContent=`🎉 Tombé sur ${w} (${col}) ! Gagné +${gain} crédits`;$('m1').style.color="#2ecc71"}
+        if(gain>0){add(gain);$('m1').textContent=`🎉 Tombé sur ${w} (${col}) ! Gagné +${gain*(admX2?2:1)} crédits`;$('m1').style.color="#2ecc71"}
         else{$('m1').textContent=`Perdu ! Tombé sur ${w} (${col})`;$('m1').style.color="#e74c3c"}
     },4000);
 };
@@ -82,7 +82,7 @@ function fl(ch){
     add(-15);bz=1;$('bp').disabled=$('bf').disabled=1;$('cn').classList.add('fl');$('m2').textContent="Lancer...";$('m2').style.color="";
     setTimeout(()=>{
         $('cn').classList.remove('fl');const r=Math.random()<.5?'PILE':'FACE';$('cn').textContent=r;bz=0;$('bp').disabled=$('bf').disabled=0;
-        if(r===ch){sk=Math.min(sk+1,5);const g=20+(sk-1)*5;add(g);recStat(g);$('cm').textContent=sk>1?`🔥 Combot X${sk}${sk===5?' MAX':''}`:'';$('m2').textContent=`🎉 Gagné ! ${r} (+${g})`;$('m2').style.color="#2ecc71"}
+        if(r===ch){sk=Math.min(sk+1,5);const g=20+(sk-1)*5;add(g);recStat(g);$('cm').textContent=sk>1?`🔥 Combot X${sk}${sk===5?' MAX':''}`:'';$('m2').textContent=`🎉 Gagné ! ${r} (+${g*(admX2?2:1)})`;$('m2').style.color="#2ecc71"}
         else{sk=0;recStat(0);$('cm').textContent='';$('m2').textContent=`Perdu ! Tombé sur ${r}`;$('m2').style.color="#e74c3c"}
     },600);
 }
@@ -138,7 +138,7 @@ $('sl-btn').onclick=()=>{
     const iv=setInterval(()=>reels.forEach(r=>{if(r.classList.contains('spin'))r.textContent=syms[Math.floor(Math.random()*syms.length)]}),80);
     [700,1150,1600].forEach((t,i)=>setTimeout(()=>{
         const rl=reels.at(i);rl.classList.remove('spin');rl.textContent=res.at(i);
-        if(i===2){clearInterval(iv);bz=0;$('sl-btn').disabled=0;if(s1===s2&&s2===s3){const g=s1==='7️⃣'?250:100;add(g);recStat(g);$('m4').textContent=`🎉 JACKPOT ${res.join('')} (+${g})`;$('m4').style.color="#2ecc71"}else if(s1===s2||s2===s3||s1===s3){add(30);recStat(30);$('m4').textContent=`✨ Paire ! (+30 crédits)`;$('m4').style.color="#f1c40f"}else{recStat(0);$('m4').textContent="Perdu ! Retentez votre chance";$('m4').style.color="#e74c3c"}}
+        if(i===2){clearInterval(iv);bz=0;$('sl-btn').disabled=0;if(s1===s2&&s2===s3){const g=s1==='7️⃣'?250:100;add(g);recStat(g);$('m4').textContent=`🎉 JACKPOT ${res.join('')} (+${g*(admX2?2:1)})`;$('m4').style.color="#2ecc71"}else if(s1===s2||s2===s3||s1===s3){add(30);recStat(30);$('m4').textContent=`✨ Paire ! (+${30*(admX2?2:1)} crédits)`;$('m4').style.color="#f1c40f"}else{recStat(0);$('m4').textContent="Perdu ! Retentez votre chance";$('m4').style.color="#e74c3c"}}
     },t));
 };
 const horses=[{n:'Éclair',c:'#e74c3c'},{n:'Tonnerre',c:'#3498db'},{n:'Comète',c:'#2ecc71'},{n:'Tornade',c:'#f1c40f'},{n:'Ouragan',c:'#9b59b6'}];
@@ -155,7 +155,7 @@ $('hr-go').onclick=()=>{
         let win=-1;pos.forEach((p,i)=>{pos.splice(i,1,Math.min(88,p+Math.random()*3.2+0.6));$(`hi-${i}`).style.left=pos.at(i)+'%';if(pos.at(i)>=88&&win===-1)win=i});
         if(win!==-1){
             clearInterval(iv);bz=0;$('hr-go').disabled=0;const h=horses.at(win);
-            if(win===selH){const g=stk*4;add(g);recStat(g);$('m5').textContent=`🎉 Victoire de #${win+1} ${h.n} ! +${g} crédits`;$('m5').style.color="#2ecc71"}
+            if(win===selH){const g=stk*4;add(g);recStat(g);$('m5').textContent=`🎉 Victoire de #${win+1} ${h.n} ! +${g*(admX2?2:1)} crédits`;$('m5').style.color="#2ecc71"}
             else{recStat(0);$('m5').textContent=`Perdu ! #${win+1} ${h.n} remporte la course`;$('m5').style.color="#e74c3c"}
         }
     },60);
@@ -171,12 +171,11 @@ function syncShop(on){
 }
 const syncAdm=ok=>{
     isAdm=ok;localStorage.setItem('orvexAdmin',ok?'1':'0');
-    $('adm-logout').classList.toggle('hid',!ok);
     $('pin-box').classList.toggle('hid',ok);$('con-box').classList.toggle('hid',!ok);
-    $('cmd-title').textContent=ok?'💻 Console ADMIN':"🔒 Code d'accès";
-    if(!ok&&isEarly){$('early-shop').checked=false;localStorage.setItem('orvexEarlyShop','0');syncShop(false)}
+    if(!ok){admX2=false;$('adm-x2').checked=false;if(isEarly){$('early-shop').checked=false;localStorage.setItem('orvexEarlyShop','0');syncShop(false)}}
 };
 syncAdm(isAdm);
+$('adm-x2').onchange=e=>{admX2=e.target.checked};
 if($('early-shop')){$('early-shop').checked=isEarly;syncShop(isEarly);$('early-shop').onchange=e=>{localStorage.setItem('orvexEarlyShop',e.target.checked?'1':'0');syncShop(e.target.checked)}}else syncShop(false);
 $('bs').onclick=()=>{if(bz||!$('shop').classList.contains('hid'))return;bz=1;$('fd').classList.add('on');setTimeout(()=>{bz=0;go('shop');$('fd').classList.remove('on')},3450)};
 $('buy').onclick=()=>{if(crownOn()){$('ms').textContent="✅ Déjà équipée !";$('ms').style.color="#f1c40f";return}if(isEarly){tempCrown=true;syncShop(true);$('ms').textContent="✅ Couronne d'Or équipée (test Admin) !";$('ms').style.color="#2ecc71";return}if(cr<500){$('ms').textContent=`❌ Manque ${500-cr} crédits !`;$('ms').style.color="#e74c3c";return}add(-500);hasCrown=true;localStorage.setItem('orvexCrown','1');syncShop(false);$('ms').textContent="✅ Couronne d'Or achetée !";$('ms').style.color="#2ecc71"};
@@ -186,14 +185,14 @@ $('stats-btn').onclick=()=>{showStats();$('stats-md').classList.add('act')};$('s
 $('stats-rst').onclick=()=>{stData={p:0,w:0,best:0,won:0};localStorage.setItem('orvexStats',JSON.stringify(stData));showStats()};
 $('st').onclick=()=>$('md').classList.add('act');$('cl').onclick=()=>$('md').classList.remove('act');
 $('th').onclick=()=>{const l=document.body.classList.toggle('light');$('th').textContent=l?'🌙 Mode sombre':'☀️ Mode clair'};
-$('cmd-btn').onclick=()=>{$('cmd-md').classList.add('act');$('pin-in').value='';$('cmd-in').value='';$('cmd-msg').textContent='';syncAdm(isAdm)};
-$('cmd-cl').onclick=()=>$('cmd-md').classList.remove('act');
+$('cmd-btn').onclick=()=>{$('cmd-md').classList.add('act');$('pin-in').value='';$('cmd-in').value='';$('pin-msg').textContent='';$('cmd-msg').textContent='';syncAdm(isAdm)};
+$('pin-cl').onclick=$('cmd-cl').onclick=()=>$('cmd-md').classList.remove('act');
 $('adm-logout').onclick=()=>{syncAdm(false);$('cmd-md').classList.remove('act')};
-$('pin-ok').onclick=()=>{if($('pin-in').value==='1901'){syncAdm(true);$('cmd-msg').textContent=''}else{$('cmd-msg').textContent='❌ Code incorrect';$('cmd-msg').style.color='#e74c3c'}};
+$('pin-ok').onclick=()=>{if($('pin-in').value==='1901'){syncAdm(true);$('pin-msg').textContent=''}else{$('pin-msg').textContent='❌ Code incorrect'}};
 $('cmd-run').onclick=()=>{
     const pts=$('cmd-in').value.trim().toLowerCase().split(' ').filter(Boolean),sl=String.fromCharCode(47),gCmd=sl+'give',rCmd=sl+'reset';
     if(pts.length===3&&pts[0]===gCmd&&pts[2]==='crd'&&parseInt(pts[1])>0){
-        const amt=parseInt(pts[1]);add(amt);$('cmd-msg').textContent=`✅ +${amt} crédits ajoutés !`;$('cmd-msg').style.color='#2ecc71';$('cmd-in').value='';
+        const amt=parseInt(pts[1]);add(amt);$('cmd-msg').textContent=`✅ +${amt*(admX2?2:1)} crédits ajoutés !`;$('cmd-msg').style.color='#2ecc71';$('cmd-in').value='';
     }else if(pts.length===2&&pts[0]===rCmd&&pts[1]==='crd'){
         add(-cr);$('cmd-msg').textContent='✅ Crédits réinitialisés à 0 !';$('cmd-msg').style.color='#2ecc71';$('cmd-in').value='';
     }else{$('cmd-msg').textContent=`❌ Ex: ${gCmd} 100 crd ou ${rCmd} crd`;$('cmd-msg').style.color='#e74c3c'}
