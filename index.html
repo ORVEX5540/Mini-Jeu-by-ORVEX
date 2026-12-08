@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mini-Jeux by ORVEX</title>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <aside class="sb">
@@ -27,9 +27,9 @@
     </div>
     <div class="vw hid" id="g1">
         <button class="bt bk top-menu" id="b1">⬅ Menu</button>
-        <div class="sg"><div class="wb"><div class="pt"></div><canvas id="w" width="320" height="320"></canvas></div></div>
+        <div class="sg"><div class="wb"><div class="pt"></div><canvas id="w" width="420" height="420"></canvas></div></div>
         <div class="ms" id="m1">Choisissez un numéro et lancez la roue !</div>
-        <div class="ct"><label>Numéro :</label><input type="number" id="bet" min="1" max="32" value="7"><button class="bt" id="sp">Lancer</button></div>
+        <div class="ct"><label style="font-size:17px;font-weight:bold">Numéro :</label><input type="number" id="bet" min="1" max="32" value="7"><button class="bt" id="sp">Lancer</button></div>
     </div>
     <div class="vw hid" id="g2">
         <button class="bt bk top-menu" id="b2">⬅ Menu</button>
@@ -41,11 +41,11 @@
         <button class="bt bk top-menu" id="b3">⬅ Menu</button>
         <div class="bj-table">
             <div class="bj-deck">Mini jeu<br>by<br>ORVEX</div>
-            <div style="font-weight:bold;font-size:14px">Main croupier : <span id="d-sc">0</span></div>
+            <div style="font-weight:bold;font-size:15px">Main croupier : <span id="d-sc">0</span></div>
             <div class="bj-hand" id="d-cards"></div>
             <div class="bj-line"></div>
             <div class="bj-hand" id="p-cards"></div>
-            <div style="font-weight:bold;font-size:14px">Votre main : <span id="p-sc">0</span></div>
+            <div style="font-weight:bold;font-size:15px">Votre main : <span id="p-sc">0</span></div>
         </div>
         <div class="ms" id="m3">Mise : 25 crédits • Gain : 50 crédits</div>
         <div class="ct">
@@ -100,6 +100,6 @@
         <button class="mb" id="cmd-cl">Fermer</button>
     </div>
 </div>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
