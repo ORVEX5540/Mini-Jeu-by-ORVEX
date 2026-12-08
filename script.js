@@ -2,8 +2,8 @@ const $=i=>document.getElementById(i),c=$('w'),x=c.getContext('2d'),arc=Math.PI/
 let cr=parseInt(localStorage.getItem('wheelCredits'))||0,rt=0,bz=0,sk=0,tempCrown=false;$('cr').textContent=cr;
 const add=n=>{cr+=n;$('cr').textContent=cr;localStorage.setItem('wheelCredits',cr)};
 for(let i=0;i<32;i++){
-    const a=i*arc;x.beginPath();x.fillStyle=i%2?'#2c313a':'#e74c3c';x.moveTo(160,160);x.arc(160,160,160,a,a+arc);x.fill();x.stroke();
-    x.save();x.translate(160,160);x.rotate(a+arc/2);x.textAlign="right";x.fillStyle="#fff";x.font="bold 11px sans-serif";x.fillText(i+1,146,4);x.restore();
+    const a=i*arc;x.beginPath();x.fillStyle=i%2?'#2c313a':'#e74c3c';x.moveTo(210,210);x.arc(210,210,210,a,a+arc);x.fill();x.stroke();
+    x.save();x.translate(210,210);x.rotate(a+arc/2);x.textAlign="right";x.fillStyle="#fff";x.font="bold 13px sans-serif";x.fillText(i+1,192,5);x.restore();
 }
 const go=v=>{if(!bz){['menu','g1','g2','g3','g4','shop'].forEach(k=>$(k).classList.toggle('hid',k!==v));document.querySelector('.mn').classList.toggle('no-bg',v==='shop')}};
 $('c1').onclick=()=>go('g1');$('c2').onclick=()=>go('g2');$('c3').onclick=()=>go('g3');$('c4').onclick=()=>go('g4');
