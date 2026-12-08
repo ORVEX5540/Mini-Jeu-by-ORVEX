@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mini-Jeux by ORVEX</title>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <aside class="sb">
@@ -18,7 +18,7 @@
     <div class="vw" id="menu">
         <h2 style="margin-top:20px">🎮 Choisissez un jeu</h2>
         <div class="grid">
-            <div class="card" id="c1"><div style="font-size:40px;margin-bottom:10px">🎡</div><h3>Roulette Casino</h3><p style="font-size:13px;opacity:.75">Mise : 10 • Jusqu'à x36</p></div>
+            <div class="card" id="c1"><div style="font-size:40px;margin-bottom:10px">🎡</div><h3>Roulette Casino</h3><p style="font-size:13px;opacity:.75">Mise libre • Jusqu'à x36</p></div>
             <div class="card" id="c2"><div style="font-size:40px;margin-bottom:10px">🪙</div><h3>Pile ou face</h3><p style="font-size:13px;opacity:.75">Mise : 15 • +20 crédits</p></div>
             <div class="card" id="c3"><div style="font-size:40px;margin-bottom:10px">🃏</div><h3>Blackjack</h3><p style="font-size:13px;opacity:.75">Mise : 25 • +50 crédits</p></div>
             <div class="card" id="c4"><div style="font-size:40px;margin-bottom:10px">🎰</div><h3>Machine à sous</h3><p style="font-size:13px;opacity:.75">Mise : 20 • Jusqu'à +250</p></div>
@@ -46,7 +46,16 @@
             </div>
         </div>
         <div class="ms" id="m1">Pari sélectionné : Numéro 0 (x36) • Mise : 10 crédits</div>
-        <div class="ct"><button class="bt" id="sp">Lancer la roulette (10)</button></div>
+        <div class="ct">
+            <div class="chip-bar">
+                <button class="chip act" data-m="10">10</button>
+                <button class="chip" data-m="25">25</button>
+                <button class="chip" data-m="50">50</button>
+                <button class="chip" data-m="100">100</button>
+                <input type="number" id="rl-bet" min="1" value="10" title="Mise personnalisée">
+            </div>
+            <button class="bt" id="sp">Lancer la roulette (10)</button>
+        </div>
     </div>
     <div class="vw hid" id="g2">
         <button class="bt bk top-menu" id="b2">⬅ Menu</button>
@@ -117,6 +126,6 @@
         <button class="mb" id="cmd-cl">Fermer</button>
     </div>
 </div>
-<script src="script.js?v=7"></script>
+<script src="script.js?v=8"></script>
 </body>
 </html>
