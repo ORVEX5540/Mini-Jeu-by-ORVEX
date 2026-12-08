@@ -1,5 +1,5 @@
 const $=i=>document.getElementById(i),c=$('w'),x=c.getContext('2d'),arc=(Math.PI*2)/37;
-let cr=parseInt(localStorage.getItem('wheelCredits'))||0,rt=0,bz=0,sk=0,tempCrown=false,hasSlot2=localStorage.getItem('orvexSlot2')==='1',tempSlot2=false;$('cr').textContent=cr;
+let cr=parseInt(localStorage.getItem('wheelCredits'))||0,rt=0,bz=0,sk=0,hasCrown=localStorage.getItem('orvexCrown')==='1',tempCrown=false,hasSlot2=localStorage.getItem('orvexSlot2')==='1',tempSlot2=false;$('cr').textContent=cr;
 const add=n=>{cr+=n;$('cr').textContent=cr;localStorage.setItem('wheelCredits',cr)};
 const reds=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
 for(let i=0;i<37;i++){
@@ -12,7 +12,7 @@ for(let r=3;r>=1;r--)for(let col=0;col<12;col++){
     d.className=`rb ${reds.has(n)?'rb-red':'rb-blk'}`;d.dataset.t='num';d.dataset.v=n;d.textContent=n;numsEl.appendChild(d);
 }
 let activeSlot=0,bets=[{t:'num',v:'0',lbl:'Numéro 0 (x36)'},{t:'col',v:'red',lbl:'ROUGE (x2)'}];
-const slot2On=()=>hasSlot2||tempSlot2;
+const slot2On=()=>hasSlot2||tempSlot2,crownOn=()=>hasCrown||tempCrown;
 const isConflict=(a,b)=>(a.t===b.t&&a.v===b.v)||(a.t===b.t&&['col','par','half'].includes(a.t)&&a.v!==b.v);
 const clampBet=(el,min)=>{let v=parseInt(el.value);if(isNaN(v)||v<min)return min;if(v>10000){v=10000;el.value=10000}return v};
 const updRl=()=>{
@@ -47,6 +47,7 @@ document.querySelectorAll('.rb').forEach(b=>b.onclick=()=>{
     }
     bets.splice(activeSlot,1,cand);markBoard();updRl();
 });
+
 const calcMult=(b,w)=>{
     if(b.t==='num'&&w===+b.v)return 36;
     if(w>0){
@@ -156,20 +157,26 @@ $('sl-btn').onclick=()=>{
 };
 let isEarly=localStorage.getItem('orvexEarlyShop')==='1';
 function syncShop(on){
-    isEarly=on;$('shop-soon').classList.toggle('hid',on);$('shop-real').classList.toggle('hid',!on);
-    $('buy').textContent=on?'Gratuit (Test)':'500 Crédits';
-    $('buy-slot').textContent=slot2On()?'✅ Débloqué':on?'Gratuit (Test)':'100 000 Crédits';
-    if(!on){tempCrown=false;tempSlot2=false;document.querySelector('.cr').innerHTML=`Crédits : <span id="cr">${cr}</span>`}
+    isEarly=on;
+    if(!on){tempCrown=false;tempSlot2=false}
+    $('buy').textContent=crownOn()?'✅ Équipée':on?'Gratuit (Admin)':'500 Crédits';
+    $('buy-slot').textContent=slot2On()?'✅ Débloqué':on?'Gratuit (Admin)':'100 000 Crédits';
+    document.querySelector('.cr').innerHTML=`${crownOn()?'👑 ':''}Crédits : <span id="cr">${cr}</span>`;
     $('scol-1').classList.toggle('hid',!slot2On());if(!slot2On()){activeSlot=0;$('scol-0').classList.add('sel');$('scol-1').classList.remove('sel')}
     markBoard();updRl();
 }
 if($('early-shop')){$('early-shop').checked=isEarly;syncShop(isEarly);$('early-shop').onchange=e=>{localStorage.setItem('orvexEarlyShop',e.target.checked?'1':'0');syncShop(e.target.checked)}}
 else syncShop(false);
 $('bs').onclick=()=>{if(bz||!$('shop').classList.contains('hid'))return;bz=1;$('fd').classList.add('on');setTimeout(()=>{bz=0;go('shop');$('fd').classList.remove('on')},3450)};
-$('buy').onclick=()=>{if(isEarly){tempCrown=true;document.querySelector('.cr').innerHTML=`👑 Crédits : <span id="cr">${cr}</span>`;$('ms').textContent="✅ Couronne d'Or équipée (temporaire) !";$('ms').style.color="#2ecc71";return}if(cr<500){$('ms').textContent=`❌ Manque ${500-cr} crédits !`;$('ms').style.color="#e74c3c";return}add(-500);$('ms').textContent="✅ Couronne d'Or achetée !";$('ms').style.color="#2ecc71"};
+$('buy').onclick=()=>{
+    if(crownOn()){$('ms').textContent="✅ Déjà équipée !";$('ms').style.color="#f1c40f";return}
+    if(isEarly){tempCrown=true;syncShop(true);$('ms').textContent="✅ Couronne d'Or équipée (test Admin) !";$('ms').style.color="#2ecc71";return}
+    if(cr<500){$('ms').textContent=`❌ Manque ${500-cr} crédits !`;$('ms').style.color="#e74c3c";return}
+    add(-500);hasCrown=true;localStorage.setItem('orvexCrown','1');syncShop(false);$('ms').textContent="✅ Couronne d'Or achetée !";$('ms').style.color="#2ecc71";
+};
 $('buy-slot').onclick=()=>{
     if(slot2On()){$('ms').textContent="✅ Déjà débloqué !";$('ms').style.color="#f1c40f";return}
-    if(isEarly){tempSlot2=true;syncShop(true);$('ms').textContent="✅ 2ème Case de Pari débloquée (temporaire) !";$('ms').style.color="#2ecc71";return}
+    if(isEarly){tempSlot2=true;syncShop(true);$('ms').textContent="✅ 2ème Case de Pari débloquée (test Admin) !";$('ms').style.color="#2ecc71";return}
     if(cr<100000){$('ms').textContent=`❌ Manque ${100000-cr} crédits !`;$('ms').style.color="#e74c3c";return}
     add(-100000);hasSlot2=true;localStorage.setItem('orvexSlot2','1');syncShop(false);$('ms').textContent="✅ 2ème Case de Pari achetée !";$('ms').style.color="#2ecc71";
 };
