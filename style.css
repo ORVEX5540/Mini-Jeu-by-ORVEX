@@ -34,11 +34,12 @@ canvas{border-radius:50%;border:5px solid #5c3a21;box-shadow:0 10px 28px rgba(0,
 #scol-1.sel{border-color:#00e5ff;box-shadow:0 0 12px rgba(0,229,255,.4)}
 .sc-title{font-weight:900;font-size:11px;letter-spacing:.5px}
 .sc-sub{font-size:10px;opacity:.85;text-align:center;min-height:24px;display:flex;align-items:center}
-.chip,.bchip{width:38px;height:38px;border-radius:50%;border:3px dashed #fff;background:#c0392b;color:#fff;font-weight:900;font-size:12px;cursor:pointer;transition:.15s}
+.chip,.bchip{width:38px;height:38px;min-width:38px;flex-shrink:0;border-radius:50%;border:3px dashed #fff;background:#c0392b;color:#fff;font-weight:900;font-size:11px;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:.15s}
 .chip:nth-of-type(2),.bchip:nth-child(2){background:#2980b9}.chip:nth-of-type(3),.bchip:nth-child(3){background:#27ae60}.chip:nth-of-type(4),.bchip:nth-child(4){background:#8e44ad}
 .chip:hover,.bchip:hover{transform:scale(1.08)}.chip.act,.bchip.act{box-shadow:0 0 10px #f1c40f;border-color:#f1c40f;transform:scale(1.12)}
-.rl-in,#bj-bet{width:76px;padding:7px 4px;font-size:14px}
-.bj-chips{display:flex;align-items:center;gap:8px;background:var(--sb);padding:6px 12px;border-radius:12px;border:1px solid var(--bd)}
+.rl-in{width:76px;padding:7px 4px;font-size:14px}
+#bj-bet{width:92px;padding:8px 6px;font-size:15px}
+.bj-chips{display:flex;align-items:center;gap:10px;background:var(--sb);padding:8px 14px;border-radius:14px;border:1px solid var(--bd)}
 .cn{width:140px;height:140px;border-radius:50%;background:#f1c40f;border:6px solid #b7950b;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#2c2614;transition:transform .6s}
 .fl{transform:rotateY(720deg)}.cm{margin-top:16px;font-weight:900;color:#f39c12;font-size:15px;min-height:20px}
 .bj-table{position:relative;background:radial-gradient(circle,#1f618d,#154360);border:9px solid #5c3a21;box-shadow:0 16px 40px rgba(0,0,0,.7),inset 0 0 35px rgba(0,0,0,.5);border-radius:42px;padding:32px 150px 32px 42px;width:95%;max-width:780px;min-height:410px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#fff;margin:auto 0}
