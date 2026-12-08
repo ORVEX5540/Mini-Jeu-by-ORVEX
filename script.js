@@ -181,4 +181,11 @@ $('th').onclick=()=>{const l=document.body.classList.toggle('light');$('th').tex
 $('cmd-btn').onclick=()=>{$('cmd-md').classList.add('act');$('pin-in').value='';$('cmd-in').value='';$('cmd-msg').textContent='';$('pin-box').classList.remove('hid');$('con-box').classList.add('hid');$('cmd-title').textContent="🔒 Code d'accès"};
 $('cmd-cl').onclick=()=>$('cmd-md').classList.remove('act');
 $('pin-ok').onclick=()=>{if($('pin-in').value==='1901'){$('pin-box').classList.add('hid');$('con-box').classList.remove('hid');$('cmd-title').textContent='💻 Console ADMIN';$('cmd-msg').textContent=''}else{$('cmd-msg').textContent='❌ Code incorrect';$('cmd-msg').style.color='#e74c3c'}};
-$('cmd-run').onclick=()=>{const pts=$('cmd-in').value.trim().toLowerCase().split(' ').filter(Boolean),[cIn,aStr,unit]=pts,cmd=String.fromCharCode(47)+'give',amt=parseInt(aStr);if(pts.length===3&&cIn===cmd&&unit==='crd'&&amt>0){add(amt);$('cmd-msg').textContent=`✅ +${amt} crédits ajoutés !`;$('cmd-msg').style.color='#2ecc71';$('cmd-in').value=''}else{$('cmd-msg').textContent=`❌ Commande inconnue (ex: ${cmd} 100 crd)`;$('cmd-msg').style.color='#e74c3c'}};
+$('cmd-run').onclick=()=>{
+    const pts=$('cmd-in').value.trim().toLowerCase().split(' ').filter(Boolean),sl=String.fromCharCode(47),gCmd=sl+'give',rCmd=sl+'reset';
+    if(pts.length===3&&pts[0]===gCmd&&pts[2]==='crd'&&parseInt(pts[1])>0){
+        const amt=parseInt(pts[1]);add(amt);$('cmd-msg').textContent=`✅ +${amt} crédits ajoutés !`;$('cmd-msg').style.color='#2ecc71';$('cmd-in').value='';
+    }else if(pts.length===2&&pts[0]===rCmd&&pts[1]==='crd'){
+        add(-cr);$('cmd-msg').textContent='✅ Crédits réinitialisés à 0 !';$('cmd-msg').style.color='#2ecc71';$('cmd-in').value='';
+    }else{$('cmd-msg').textContent=`❌ Ex: ${gCmd} 100 crd ou ${rCmd} crd`;$('cmd-msg').style.color='#e74c3c'}
+};
